@@ -1,0 +1,7 @@
+shot_id: shot_14
+---
+PROMPT:
+the crowd breaks apart. People shove past each other and scatter in all directions across the metal plaza. Some look back over their shoulders.
+---
+NEGATIVE:
+vegetation, blue sky, calm crowd, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

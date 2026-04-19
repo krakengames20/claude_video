@@ -1,0 +1,29 @@
+{
+  "shot_id": "shot_21",
+  "overall": "warn",
+  "grade": "C",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "warn",
+      "evidence": [
+        "The 'Ambient: multiple drones filling the air, urgent mechanical energy' specified in the expected audio is not distinctly present; the audio is primarily focused on the single drone's engine sounds."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": true,
+  "reject_reason": "",
+  "reprompt_suggestion": "",
+  "graded_path": "WORK\\VIDEOS\\C\\shot_21.mp4"
+}

@@ -1,0 +1,7 @@
+shot_id: shot_13
+---
+PROMPT:
+the crowd watches and listens. Some nod slowly. A few shift on their feet.
+---
+NEGATIVE:
+vegetation, blue sky, wooden buildings, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

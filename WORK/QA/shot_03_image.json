@@ -1,0 +1,57 @@
+{
+  "shot_id": "shot_03",
+  "overall": "fail",
+  "checks": {
+    "intent_match": {
+      "status": "fail",
+      "note": "The shot intent is 'Parents secure the child first to the metal ladder'. While the child is holding the ladder, the father is shown clipping carabiners to the child's harness, not directly from the child's harness to a ladder rung, which was the implied method of securing 'to the ladder' given other instructions."
+    },
+    "must_show": [
+      {
+        "item": "carabiner being clipped to ladder rung",
+        "status": "fail",
+        "note": "The father is shown clipping carabiners to the child's harness, not to a ladder rung. A cable from the child's harness appears to connect to the father, indicating a connection to him, not directly to the ladder."
+      },
+      {
+        "item": "child being attached to ladder",
+        "status": "fail",
+        "note": "While the child is gripping the ladder, the primary method of mechanical 'attachment' specified by the carabiner action in the prompt (carabiner from harness to ladder rung) is not present. The child is being secured via harness, but not mechanically attached directly to the ladder as implied."
+      },
+      {
+        "item": "parent hands working harness",
+        "status": "pass",
+        "note": "The father's hands are clearly working on the child's harness."
+      },
+      {
+        "item": "child's feet lifting off ground",
+        "status": "pass",
+        "note": "The child's feet are visibly off the ground, consistent with reduced gravity."
+      }
+    ],
+    "must_not_show": [
+      {
+        "item": "child already fully secured and static",
+        "status": "pass",
+        "note": "The securing process is actively ongoing, and the child is not static."
+      },
+      {
+        "item": "normal gravity with feet on ground",
+        "status": "pass",
+        "note": "The child's feet are lifted off the ground, indicating reduced gravity."
+      }
+    ],
+    "composition": {
+      "status": "pass",
+      "note": "The shot is a medium close-up, with a slight low angle and shallow depth of field on the harness and hands. The composition is dynamic and consistent with the requested cinematography."
+    },
+    "character_lock": {
+      "status": "pass",
+      "note": "All described characters (stocky man, young girl, mother's hands) match their visual descriptions in the image."
+    },
+    "style_consistency": {
+      "status": "pass",
+      "note": "The visual style, color palette, lighting rules, and mood are consistent with the project style bible."
+    }
+  },
+  "suggested_prompt_amendment": "Ensure the father is clearly shown clipping a carabiner from the child's harness directly to one of the metal ladder rungs, in addition to any existing connections."
+}

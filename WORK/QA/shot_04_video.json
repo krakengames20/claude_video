@@ -1,0 +1,27 @@
+{
+  "shot_id": "shot_04",
+  "overall": "warn",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "warn",
+      "evidence": [
+        "00:03.0-00:08.0: While the man clearly has two visible attachment points, the woman only has one carabiner clearly visible and secured to the ladder. Her actions suggest she is still in the process of climbing or securing, and a second, distinct attachment point is not visible as specified in 'two attachment points per person visible'."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The woman does not clearly display two visible attachment points to the ladder, as specified in the must-show criteria.",
+  "reprompt_suggestion": "Ensure both adults clearly show two separate attachment points to the ladder throughout the duration of the shot, particularly for the woman."
+}

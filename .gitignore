@@ -1,0 +1,17 @@
+# Stashed / graded-out videos — keep locally, don't publish
+WORK/VIDEOS/C/
+WORK/VIDEOS/D/
+WORK/VIDEOS/F/
+WORK/VIDEOS/stash/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Environment secrets
+.env
+
+# Temp runner scripts
+WORK/run_*.py
+WORK/temp_*

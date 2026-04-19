@@ -1,0 +1,7 @@
+shot_id: shot_04
+---
+PROMPT:
+the characters hold on to the ladder and look at each other and around while debris floats slowly upward around them (as if in outer space).
+---
+NEGATIVE:
+photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

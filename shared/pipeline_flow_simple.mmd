@@ -1,0 +1,78 @@
+flowchart LR
+    H["fa:fa-user Human<br/>brief / feedback"] --> C["fa:fa-robot Claude<br/>reads shot_list.json<br/>+ config.py + STYLESHEET.md"]
+
+    C --> REFS{"Claude checks:<br/>char refs exist<br/>in WORK/FRAMES/REFS/?"}
+    REFS -- "No" --> P0["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>char portraits + style ref<br/>from Locations/.../cinematic.jpg"]
+    P0 -- "saves to<br/>WORK/FRAMES/REFS/" --> REFS
+    REFS -- "Yes" --> P1
+
+    P1["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>storyboard frame<br/>+ style ref + char refs<br/>+ cfg.augment_prompt()"] --> QA1
+
+    QA1{"Image QA<br/><b>gemini-2.5-flash</b><br/>6 checks"}
+    QA1 -- "Fail<br/>(intent/must-show/<br/>character)" --> P1
+    QA1 -- "Warn<br/>(composition/style)" --> HUMAN_IMG
+    QA1 -- "Pass" --> HUMAN_IMG
+
+    HUMAN_IMG{"fa:fa-user HUMAN GATE<br/>User reviews<br/>all frames"}
+    HUMAN_IMG -- "Approved" --> PROMPT
+    HUMAN_IMG -- "Changes<br/>requested" --> P1
+
+    PROMPT["fa:fa-robot Claude<br/>1. looks at frame<br/>2. user gives prompt direction<br/>3. translates intent →<br/>physical action<br/>4. situation THEN event"]
+
+    PROMPT --> VEO["<b>Veo 3.1</b><br/>image_to_video<br/>base image ALWAYS attached<br/>simple literal prompt<br/>no auto-augmentation"]
+
+    VEO --> SUBMIT["<b>veo-3.1-generate-001</b><br/>Vertex AI us-central1<br/>--backend vertex<br/>720p, 16:9, 8s"]
+
+    SUBMIT --> SAVE["Saves:<br/>WORK/VIDEOS/shot_XX.mp4<br/>WORK/VIDEOS/shot_XX.txt"]
+
+    SAVE --> QA2{"Video QA<br/><b>gemini-2.5-flash</b><br/>4 axes + grade A-F"}
+    QA2 -- "A/B/C = keep" --> GRADE["Copies to<br/>WORK/VIDEOS/{grade}/"]
+    QA2 -- "D/F = reject<br/>retry up to 3x" --> PROMPT
+
+    GRADE --> NEXT{"Claude:<br/>more shots?"}
+    NEXT -- "Yes" --> P1
+    NEXT -- "No" --> OUT["fa:fa-film Deliver<br/>keepers.json<br/>+ grade folders<br/>+ reject list"]
+
+    %% ── Node styles ──
+    classDef human fill:#4a9eff,color:#fff,stroke:#2d7ad4,stroke-width:2px
+    classDef claude fill:#d4a574,color:#000,stroke:#b8864e,stroke-width:2px
+    classDef nanoBanana fill:#7ecb7e,color:#000,stroke:#5da85d,stroke-width:2px
+    classDef veo fill:#e07070,color:#fff,stroke:#c05050,stroke-width:2px
+    classDef qa fill:#c9a0dc,color:#000,stroke:#a87dbf,stroke-width:2px
+    classDef output fill:#555,color:#fff,stroke:#333,stroke-width:2px
+    classDef decision fill:#ffd966,color:#000,stroke:#d4b84a,stroke-width:2px
+    classDef gate fill:#ff9f43,color:#000,stroke:#e17d23,stroke-width:3px
+
+    class H human
+    class C,NEXT,PROMPT claude
+    class P0,P1 nanoBanana
+    class VEO,SUBMIT veo
+    class QA1,QA2 qa
+    class SAVE,GRADE,OUT output
+    class REFS decision
+    class HUMAN_IMG gate
+
+    %% ── Arrow colors ──
+    %% Link indices: H→C=0, C→REFS=1, REFS→P0=2, P0→REFS=3, REFS→P1=4,
+    %%   P1→QA1=5, QA1→P1=6, QA1→HUMAN(warn)=7, QA1→HUMAN(pass)=8,
+    %%   HUMAN→PROMPT=9, HUMAN→P1=10, PROMPT→VEO=11, VEO→SUBMIT=12,
+    %%   SUBMIT→SAVE=13, SAVE→QA2=14, QA2→GRADE=15, QA2→PROMPT=16,
+    %%   GRADE→NEXT=17, NEXT→P1=18, NEXT→OUT=19
+
+    %% Red = fail / no / reject / changes requested
+    linkStyle 2 stroke:#e74c3c,stroke-width:2px
+    linkStyle 6 stroke:#e74c3c,stroke-width:2px
+    linkStyle 10 stroke:#e74c3c,stroke-width:2px
+    linkStyle 16 stroke:#e74c3c,stroke-width:2px
+
+    %% Green = yes / pass / approved / keep
+    linkStyle 3 stroke:#2ecc71,stroke-width:2px
+    linkStyle 4 stroke:#2ecc71,stroke-width:2px
+    linkStyle 8 stroke:#2ecc71,stroke-width:2px
+    linkStyle 9 stroke:#2ecc71,stroke-width:2px
+    linkStyle 15 stroke:#2ecc71,stroke-width:2px
+    linkStyle 19 stroke:#2ecc71,stroke-width:2px
+
+    %% Orange = warn / loop
+    linkStyle 7 stroke:#f39c12,stroke-width:2px
+    linkStyle 18 stroke:#f39c12,stroke-width:2px

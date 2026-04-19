@@ -1,0 +1,7 @@
+shot_id: shot_15
+---
+PROMPT:
+he turns away from the railing and walks into the corridor. His cloak sweeps behind him as he disappears into shadow.
+---
+NEGATIVE:
+vegetation, blue sky, modern firearms, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

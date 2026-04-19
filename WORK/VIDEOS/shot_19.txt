@@ -1,0 +1,7 @@
+shot_id: shot_19
+---
+PROMPT:
+he walks steadily away from the buildings toward the open desert. His cloak billows gently. The searchlights fade behind him.
+---
+NEGATIVE:
+vegetation, blue sky, sand dunes, Earth-like desert, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

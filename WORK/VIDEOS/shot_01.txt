@@ -1,0 +1,7 @@
+shot_id: shot_01
+---
+PROMPT:
+the family is playing ball. At some point there is a gravity shift, and the family starts to float in the air, looking amused.
+---
+NEGATIVE:
+an Earth-like city with vegetation and blue sky and wooden buildings and green grass, more than one child, extra children, twins, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

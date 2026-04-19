@@ -1,0 +1,7 @@
+shot_id: shot_22
+---
+PROMPT:
+the cloaked man steps out from the doorway alcove, swings his crossbow up and takes aim at the drone above him in the alley
+---
+NEGATIVE:
+vegetation, blue sky, modern firearms, relaxed pose, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

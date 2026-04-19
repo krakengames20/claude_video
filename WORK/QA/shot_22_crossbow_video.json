@@ -1,0 +1,35 @@
+{
+  "shot_id": "shot_22",
+  "overall": "fail",
+  "grade": "F",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "00:01.5 - 00:05.0: The expected action states Alastair 'flattens himself into a recessed doorway alcove... pressing into the shadow, trying to slip past', but for the majority of the clip, he steps out of the alcove and aims a weapon, contradicting the hiding intent.",
+        "00:00.0 - 00:05.0: The character's armor and weapons continuously change throughout the clip (from light armor to heavy plate to segmented armor, and from no weapon to a rifle, then a shotgun, then a crossbow), which is not specified and breaks character consistency.",
+        "00:01.5 - 00:05.0: The 'Alastair pressed against building wall' must-show is only observed at the very beginning; for most of the clip, he is standing out from the wall."
+      ]
+    },
+    "physics_continuity": {
+      "status": "fail",
+      "evidence": [
+        "00:01.5 - 00:02.0: The character's armor and weapon instantaneously change from a light cloak/armor with no visible weapon to heavy armor and a rifle.",
+        "00:02.5 - 00:03.0: The character's armor and weapon instantaneously change from heavy armor and a rifle to different heavy armor and a shotgun-like weapon.",
+        "00:03.5 - 00:04.0: The character's armor and weapon instantaneously change again from the shotgun-like weapon and armor to a crossbow and different heavy armor."
+      ]
+    }
+  },
+  "keep": false,
+  "reject_reason": "The character's action completely deviates from the prompt's intent of hiding, as he steps out and aims a weapon, and his armor and weapon continuously morph throughout the clip.",
+  "reprompt_suggestion": "Ensure the character remains pressed against the wall, actively hiding, and that the character's armor and weapon remain consistent throughout the entire clip without any morphing.",
+  "graded_path": "WORK\\VIDEOS\\F\\shot_22_crossbow.mp4"
+}

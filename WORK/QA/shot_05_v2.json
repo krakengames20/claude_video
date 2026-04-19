@@ -1,0 +1,28 @@
+{
+  "shot_id": "shot_05",
+  "overall": "warn",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "warn",
+      "evidence": [
+        "00:00 - 00:07: The video duration is 7 seconds, not the requested 8 seconds.",
+        "00:00 - 00:03: The siren sound effect is prominent and clear, not 'faint and distant' as specified in the ambient audio."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The video duration is 7 seconds instead of the requested 8 seconds, and the initial siren audio is not faint and distant.",
+  "reprompt_suggestion": "Ensure the video is exactly 8 seconds long and that the siren sound effect is faint and distant from the beginning of the clip."
+}

@@ -1,0 +1,27 @@
+{
+  "shot_id": "shot_04",
+  "overall": "warn",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "warn",
+      "evidence": [
+        "Audio cues for 'siren', 'wind rushing upward', 'creak of the metal ladder under weight', and 'multiple metallic clicks of carabiners locking into place' were either absent or not distinctly identifiable as described in the prompt's 'EXPECTED AUDIO' specification."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": true,
+  "reject_reason": "",
+  "reprompt_suggestion": ""
+}

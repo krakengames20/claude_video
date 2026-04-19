@@ -1,0 +1,39 @@
+{
+  "shot_id": "shot_01",
+  "overall": "fail",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "fail",
+      "evidence": [
+        "00:00.6 - 00:01.0: The first child's legs and feet are very blurry and distorted while running, and her left arm motion is unnatural.",
+        "00:02.8: The ball briefly appears to be held by an extra, distorted hand/arm attached to the father's torso.",
+        "00:03.5: The ball glitches out of the father's hands and then back in.",
+        "00:04.2 - 00:05.8: A second child appears in the frame with a very blurry and distorted face and slightly unnatural right arm, indicating a generative artifact.",
+        "00:04.8: The father's right hand holding the ball appears to merge with his chest."
+      ]
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "The 'EXPECTED SUBJECT' specified a 'family of three', but a second child unexpectedly appears at 00:04.2, making it a family of four.",
+        "The 'EXPECTED DURATION' was 8 seconds, but the video is only 6 seconds long.",
+        "The woman's coverall is gray, not 'dark-blue' as specified in the 'EXPECTED SUBJECT' description."
+      ]
+    },
+    "physics_continuity": {
+      "status": "fail",
+      "evidence": [
+        "00:02.8: The ball briefly appears to be held by an extra, distorted hand/arm attached to the father's torso, indicating a physics glitch during interaction.",
+        "00:03.5: The ball momentarily glitches out of the father's hands and then back in.",
+        "00:04.2: A second child abruptly appears in the scene, which is an impossible transformation not implied by the action."
+      ]
+    }
+  },
+  "keep": false,
+  "reject_reason": "The shot fails to adhere to the prompt by introducing an unexpected second child and exhibits significant anatomical and physics glitches.",
+  "reprompt_suggestion": "Ensure only three family members are present as specified (one child), that the duration is 8 seconds, and address anatomical integrity issues and physics glitches, particularly regarding the ball and character appearance."
+}

@@ -1,0 +1,27 @@
+{
+  "shot_id": "shot_07",
+  "overall": "fail",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "The video's style is live-action, which directly contradicts the 'hand-painted digital art style' specified in the prompt."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The video's live-action style significantly deviates from the requested 'hand-painted digital art style' specified in the prompt.",
+  "reprompt_suggestion": "Adjust the 'EXPECTED STYLE' field to reflect a live-action or realistic style if a different artistic approach is desired, or regenerate the video with an artistic style closer to 'hand-painted digital art'."
+}

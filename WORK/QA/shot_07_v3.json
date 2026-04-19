@@ -1,0 +1,28 @@
+{
+  "shot_id": "shot_07",
+  "overall": "fail",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "00:00 - 00:07: The video does not adhere to the 'hand-painted digital art style'; it is a realistic, live-action aesthetic.",
+        "00:00 - 00:07: The video contains dialogue ('We're falling! Help me!', 'Hold on, hold on tight, sweetie') when the 'EXPECTED AUDIO' for dialogue was an empty string."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The shot fails to adhere to the requested visual style (hand-painted digital art) and includes dialogue when none was expected.",
+  "reprompt_suggestion": "Modify the 'EXPECTED STYLE' to reflect a realistic, live-action aesthetic and update the 'EXPECTED AUDIO' to include the specific dialogue present in the clip, or remove dialogue from the clip."
+}

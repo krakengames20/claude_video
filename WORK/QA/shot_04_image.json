@@ -1,0 +1,57 @@
+{
+  "shot_id": "shot_04",
+  "overall": "fail",
+  "checks": {
+    "intent_match": {
+      "status": "fail",
+      "note": "The intent specifies 'two attachments each' for the parents, but only one carabiner/attachment point is clearly visible or implied for each parent connected to the ladder rungs. The safety line from their waist leads to a single carabiner held by or attached near their hand, not two separate ones."
+    },
+    "must_show": [
+      {
+        "item": "two adults clipping to ladder at different heights",
+        "status": "pass",
+        "note": "Both adults are visible at different heights on the ladder, appearing to clip or having just clipped onto it."
+      },
+      {
+        "item": "two attachment points per person visible",
+        "status": "fail",
+        "note": "Only one carabiner/attachment point is clearly visible per person being used to clip to the ladder rungs. The safety line from their harness leads to a single carabiner, not two distinct ones as specified."
+      },
+      {
+        "item": "hair and clothing floating upward",
+        "status": "pass",
+        "note": "The woman's ponytail and the straps from the man's harness are visibly drifting upward, consistent with reduced gravity."
+      },
+      {
+        "item": "child visible below on the ladder",
+        "status": "pass",
+        "note": "A child is clearly visible on the ladder below the two adults."
+      }
+    ],
+    "must_not_show": [
+      {
+        "item": "panic or rushed movement",
+        "status": "pass",
+        "note": "The expressions and postures of the parents convey calm and focus, without any indication of panic or rushed movement."
+      },
+      {
+        "item": "vegetation",
+        "status": "pass",
+        "note": "There is no vegetation visible in the image."
+      }
+    ],
+    "composition": {
+      "status": "pass",
+      "note": "The shot size is a medium shot, the camera angle is eye-level from the side with a slight upward tilt, and the depth of field is medium, all aligning with the cinematography specification."
+    },
+    "character_lock": {
+      "status": "pass",
+      "note": "The man and woman accurately match the descriptions for 'char_father' and 'char_mother' respectively, including age range, hair, skin tone, and attire. The child is also present as expected."
+    },
+    "style_consistency": {
+      "status": "pass",
+      "note": "The visual style, color palette, lighting rules (warm metallic highlights, cold atmospheric fill), and mood are consistent with the project style bible and specified ambiance."
+    }
+  },
+  "suggested_prompt_amendment": "Ensure each parent is depicted with two distinct carabiners visibly clipped to two separate rungs of the ladder to show 'two attachment points per person'."
+}

@@ -1,0 +1,7 @@
+shot_id: shot_22
+---
+PROMPT:
+the cloaked man bursts from the doorway alcove and sprints down the alley away from the drone, his cloak flying behind him as he runs toward the far end of the narrow passage
+---
+NEGATIVE:
+vegetation, blue sky, modern firearms, relaxed pose, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

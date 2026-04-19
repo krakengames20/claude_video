@@ -1,0 +1,30 @@
+{
+  "shot_id": "shot_07",
+  "overall": "fail",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "00:00.0-00:07.0: The man's clothing does not match 'worn gray utility jumpsuit'; he wears a khaki jacket and pants.",
+        "00:00.0-00:07.0: The woman's coverall is dark green, not 'dark-blue'.",
+        "00:00.0-00:07.0: The child is a boy, not a 'young girl', and wears a striped t-shirt and jeans, not an 'oversized gray children's jumpsuit'.",
+        "00:00.0-00:07.0: The 'child hiding face' must-show item is not present; the boy is looking forward with a surprised expression."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The clip fails prompt adherence because the child does not hide their face as required, and there are multiple discrepancies in the subjects' descriptions, including gender and clothing.",
+  "reprompt_suggestion": "Adjust the subject descriptions to accurately reflect a man in a khaki jacket, a woman in a dark green coverall, and a boy in a striped t-shirt and jeans. Ensure the child's action of 'hiding face' is clearly depicted if it remains a must-show."
+}

@@ -1,0 +1,27 @@
+{
+  "shot_id": "shot_04",
+  "overall": "fail",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "00:00.0-00:08.0: The expected action specifies 'both parents clip themselves to the metal ladder at two different heights, each attaching two separate carabiners to two separate rungs'. The man is shown holding the ladder but not actively clipping carabiners, nor are his carabiners visibly attached to the ladder. The 'must-show' item 'two adults securing themselves to ladder at different heights' is not fully met for the man."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The man is not shown securing himself to the ladder with carabiners as specified in the prompt's expected action and must-show criteria.",
+  "reprompt_suggestion": "Ensure both adults are clearly depicted in the act of clipping carabiners to the ladder or have carabiners visibly secured to the ladder, each with two attachments."
+}

@@ -1,0 +1,7 @@
+shot_id: shot_22
+---
+PROMPT:
+the cloaked man turns and runs toward the camera, fleeing down the alley away from the drone searchlight behind him, his cloak billowing as he sprints
+---
+NEGATIVE:
+vegetation, blue sky, modern firearms, relaxed pose, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

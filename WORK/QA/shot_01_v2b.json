@@ -1,0 +1,27 @@
+{
+  "shot_id": "shot_01",
+  "overall": "fail",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "00:01 - 00:07: The expected action states 'the child tosses a small rubber ball to the father'. In the video, the father repeatedly tosses the ball to the child, who catches it. The child never initiates a toss to the father."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The child does not perform the expected action of tossing the ball to the father; instead, the father tosses the ball to the child.",
+  "reprompt_suggestion": "Change 'EXPECTED ACTION' to: 'the father tosses a small rubber ball to the child, who catches it, while the mother watches, leaning against the building's metal facade near a ladder bolted to the wall'."
+}

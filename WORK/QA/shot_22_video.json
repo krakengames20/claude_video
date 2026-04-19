@@ -1,0 +1,32 @@
+{
+  "shot_id": "shot_22",
+  "overall": "fail",
+  "grade": "D",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "fail",
+      "evidence": [
+        "00:00.0 - The drone is depicted as distant down the alley, not \"very close\" or \"rounding the building corner above him\" as specified in the MUST-SHOW and EXPECTED ACTION.",
+        "00:00.0 - The searchlight beam sweeps the building wall near Alastair, not the \"alley floor just meters from where he hides\" as described in the EXPECTED ACTION.",
+        "00:00.0 - Alastair's cloak lacks the specified \"dried blood red and rust orange accent tones\"; it appears muted brown/grey.",
+        "00:00.0 - The audio lacks a distinct \"searchlight motor panning\" sound and a \"distant city alarm\" is not audible."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The drone is not depicted as \"very close\" to Alastair, and key action details regarding the drone's movement and searchlight beam location were not followed.",
+  "reprompt_suggestion": "Ensure the drone is rendered at close range, actively rounding the building corner above Alastair, with the searchlight beam sweeping the alley floor directly in front of him, and include dried blood red and rust orange accent tones on Alastair's cloak.",
+  "graded_path": "WORK\\VIDEOS\\D\\shot_22.mp4"
+}

@@ -1,0 +1,7 @@
+shot_id: shot_12
+---
+PROMPT:
+he rushes onto the platform and drops to his knees beside her. He carefully lifts her up with one arm and looks around urgently.
+---
+NEGATIVE:
+graphic gore, excessive blood, vegetation, blue sky, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

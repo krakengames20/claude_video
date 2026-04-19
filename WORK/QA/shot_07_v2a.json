@@ -1,0 +1,28 @@
+{
+  "shot_id": "shot_07",
+  "overall": "warn",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "pass",
+      "evidence": []
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "warn",
+      "evidence": [
+        "The child is shown gripping the ladder tightly and looking down with eyes closed (00:02-00:07), conveying fear, but does not explicitly 'bury her face against the rung' as described in the expected action.",
+        "A 'sudden cold shift in lighting' as gravity snaps back is not distinctly visible; the overall desaturated style is present throughout."
+      ]
+    },
+    "physics_continuity": {
+      "status": "pass",
+      "evidence": []
+    }
+  },
+  "keep": false,
+  "reject_reason": "The child is distressed and gripping the ladder but does not explicitly bury her face against the rung as specified, and a distinct sudden cold shift in lighting is not evident.",
+  "reprompt_suggestion": "Emphasize the child burying her face against the rung, perhaps by having her hands cover part of her face or pressing her head closer to the rung. Ensure a distinct, sudden cold shift in lighting at the moment gravity snaps back."
+}

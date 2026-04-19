@@ -1,0 +1,47 @@
+{
+  "shot_id": "shot_16",
+  "overall": "warn",
+  "checks": {
+    "intent_match": {
+      "status": "pass",
+      "note": "Kess is accurately depicted activating a comm device while kneeling, with his hand supporting a woman (FoxKilo) beside him on a platform. The action and context match the intent."
+    },
+    "must_show": [
+      {
+        "item": "man in blue uniform with comm device",
+        "status": "pass",
+        "note": "A man in a dark blue uniform is prominently shown, holding and speaking into a comm device."
+      },
+      {
+        "item": "platform with admin hub behind",
+        "status": "pass",
+        "note": "The characters are on a raised platform, with large, industrial-looking structures consistent with an 'admin hub' in the background."
+      }
+    ],
+    "must_not_show": [
+      {
+        "item": "vegetation",
+        "status": "pass",
+        "note": "No vegetation is present in the image."
+      },
+      {
+        "item": "blue sky",
+        "status": "pass",
+        "note": "The sky is black and filled with stars, not blue."
+      }
+    ],
+    "composition": {
+      "status": "warn",
+      "note": "The shot is closer to a medium shot, as Kess is visible from the knees/waist up, which is wider than a typical medium close-up. While Kess is clearly in focus, the depth of field is moderate rather than distinctly shallow as specified."
+    },
+    "character_lock": {
+      "status": "pass",
+      "note": "Kess largely matches his description: athletic, mid-aged appearance, dark hair with some gray, light olive skin, green eyes, dark blue uniform with silver trim, and a duty belt. The small scar on his chin is not distinctly visible. The woman (FoxKilo) is supported beside him, fitting the action, though 'collapsed' might be a slight overstatement as she appears more distressed and leaning on him."
+    },
+    "style_consistency": {
+      "status": "fail",
+      "note": "The image is a night scene with a 'black sky with stars' as per the shot's context. This directly contradicts the PROJECT STYLE BIBLE's 'lighting_rules' specifying 'warm golden directional sunlight from low angle catching metal surfaces' and its 'color_palette' mentioning 'warm golden-amber sun accents', which are absent in this night setting."
+    }
+  },
+  "suggested_prompt_amendment": "Update the 'STYLE/AMBIANCE' for this shot to explicitly define night-time illumination, such as 'cold ambient night lighting with localized warm oxidized amber accents from artificial sources', to resolve the conflict with the project style bible's sun-based lighting rules."
+}

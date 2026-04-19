@@ -1,0 +1,36 @@
+{
+  "shot_id": "shot_01",
+  "overall": "fail",
+  "axes": {
+    "anatomical_integrity": {
+      "status": "warn",
+      "evidence": [
+        "00:01.8 - 00:02.2: The ball slightly stretches and morphs as the man catches it.",
+        "00:04.0 - 00:04.5: The ball subtly morphs and distorts as the man throws it upwards."
+      ]
+    },
+    "lip_sync": {
+      "status": "n/a",
+      "evidence": []
+    },
+    "prompt_adherence": {
+      "status": "warn",
+      "evidence": [
+        "The woman's coverall is described as 'dark-blue' but appears gray in the video.",
+        "The child's hair is described as 'curly dark hair' but appears straight black hair in a ponytail.",
+        "The 'reflective safety strips on the arms and legs' of the child's jumpsuit are not clearly visible.",
+        "The child's action of running to retrieve the ball involves a significant jump cut, not a smooth continuous action as implied by 'tosses a small rubber ball to the father while the mother watches'."
+      ]
+    },
+    "physics_continuity": {
+      "status": "fail",
+      "evidence": [
+        "00:02.5 - 00:03.0: The child character abruptly jumps forward, appearing to teleport or execute a jump cut, rather than running smoothly.",
+        "00:04.0 - 00:04.5: The ball hangs unnaturally in the air after the man throws it, defying realistic gravity."
+      ]
+    }
+  },
+  "keep": false,
+  "reject_reason": "The video contains a significant jump cut in the child's movement and exhibits unrealistic physics for the ball.",
+  "reprompt_suggestion": "Ensure continuous and realistic character movement, especially for actions like running and throwing, and maintain consistent object physics. Clarify character details if important (e.g., 'straight dark hair' instead of 'curly dark hair' for the child)."
+}

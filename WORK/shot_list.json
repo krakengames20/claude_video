@@ -1,0 +1,1047 @@
+{
+  "project": {
+    "title": "Metal Moon \u00e2\u20ac\u201d Opening: Gravity Event",
+    "premise": "A family in New-Rhode moves through a routine gravity event with practiced calm, until an unsecured man falls past them, revealing the lethal reality beneath the routine.",
+    "dramatic_question": "Is gravity just an inconvenience, or a killer?",
+    "target_duration_s": 56,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "style_bible": {
+      "visual_style": "sgraffito illustrated cinematic, heavy painterly texture with layered impasto brushwork, gritty industrial sci-fi, Moebius meets Syd Mead, muted metallic earth tones with oxidized warmth",
+      "color_palette": "metallic silver and rhodium gray with warm golden-amber sun accents, cold blue-white atmospheric light, desaturated earth tones",
+      "lighting_rules": "cold ambient fill from thin atmosphere, warm golden directional sunlight from low angle catching metal surfaces, illustrated light with strong rim-light edges and painterly shadows",
+      "mood": "gritty domestic warmth, routine danger normalized, lived-in sci-fi with undercurrent of menace"
+    },
+    "stylesheet": "shared/STYLESHEET.md",
+    "style_config": {
+      "technique": "sgraffito industrial expressionism, thick impasto paint layers scraped away to reveal metallic textures, bold confident brushstrokes",
+      "texture": "scratched metal, chipped paint revealing metal beneath, oxidized surfaces, Widmanstaetten meteoritic patterns",
+      "palette": "industrial grays from charcoal to light steel, metallic undertones of rhodium silver and iron gray, no bright saturated colors",
+      "lighting": "stark hard-edged shadows, no atmospheric diffusion, extreme contrast between illuminated and shadowed areas, black sky even during day, stars visible always",
+      "mood": "dark gritty industrial oppressive yet beautiful, isolation and resilience in hostile environment",
+      "negative_style": "photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering"
+    },
+    "style_reference_image": "Locations/TrailBlazer_Camp/TrailBlazer_Camp_cinematic_001.jpg",
+    "character_bible": [
+      {
+        "id": "char_father",
+        "name": "Father",
+        "description": "a stocky man in his mid-30s with close-cropped dark hair and light brown skin, wearing a worn gray utility jumpsuit with magnetic boot clips and a metal carabiner harness across his chest",
+        "reference_image_path": "WORK/FRAMES/REFS/char_father.png"
+      },
+      {
+        "id": "char_mother",
+        "name": "Mother",
+        "description": "a lean woman in her early 30s with shoulder-length black hair tied back in a low ponytail, olive skin, wearing a practical dark-blue coverall with a climbing harness clipped at her waist",
+        "reference_image_path": "WORK/FRAMES/REFS/char_mother.png"
+      },
+      {
+        "id": "char_child",
+        "name": "Child",
+        "description": "a young girl around 6 years old with curly dark hair and light brown skin, wearing an oversized gray children's jumpsuit with reflective safety strips on the arms and legs",
+        "reference_image_path": "WORK/FRAMES/REFS/char_child.png"
+      },
+      {
+        "id": "char_falling_man",
+        "name": "Falling Man",
+        "description": "a thin man in his 40s with disheveled brown hair, wearing loose civilian clothing with no harness or safety gear, arms outstretched in panic",
+        "reference_image_path": "WORK/FRAMES/REFS/char_falling_man.png"
+      },
+      {
+        "id": "liliane_foxkilo",
+        "name": "Liliane FoxKilo",
+        "description": "a slender woman appearing 37 with pale skin from indoor work, dark brown hair in a strict bun, hazel eyes with warmth but weariness, FK-382 tattoo visible on wrist, wearing a gray bureaucratic Desk Admin jacket with a Governor's rhodium insignia pin",
+        "reference_image_path": "WORK/FRAMES/REFS/liliane_foxkilo.jpg"
+      },
+      {
+        "id": "alastair_redhand",
+        "name": "Alastair Redhand",
+        "description": "a lean wiry man, 38 years old, with weathered sun-damaged skin, sandy brown shoulder-length unkempt hair with premature gray streaks, pale blue intense haunted eyes with dark circles, thin sharp features, wearing a dust-camouflage cloak over modified Deployed Admin armor with insignia removed, carrying a worn crossbow, burn scars on hands",
+        "reference_image_path": "WORK/FRAMES/REFS/alastair_redhand.jpg"
+      },
+      {
+        "id": "kess_brightshield",
+        "name": "Kess Brightshield",
+        "description": "an athletic man, 42 years old, with light olive skin, short dark hair graying at the temples, warm green eyes, a small scar on his chin, wearing a dark blue Deployed Admin uniform with silver trim and a duty belt with equipment",
+        "reference_image_path": "WORK/FRAMES/REFS/kess_brightshield.jpg"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "beat_role": "setup",
+      "scene_type": "atmospheric",
+      "intent": "Establish the family, the metal city of New-Rhode, and the normality of daily life before the gravity event.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "wide shot",
+        "camera_movement": "slow dolly along street level",
+        "angle": "slightly low angle",
+        "lens_focus": "deep focus"
+      },
+      "subject": "a stocky man in his mid-30s with close-cropped dark hair and light brown skin, wearing a worn gray utility jumpsuit with magnetic boot clips and a metal carabiner harness across his chest, a lean woman in her early 30s with shoulder-length black hair tied back in a low ponytail, olive skin, wearing a practical dark-blue coverall with a climbing harness clipped at her waist, and a young girl around 6 years old with curly dark hair and light brown skin, wearing an oversized gray children's jumpsuit with reflective safety strips on the arms and legs",
+      "action": "the family plays with a small rubber ball near the building, tossing it between them, the mother leans against the building's metal facade near a ladder bolted to the wall",
+      "context": "base of a brutalist all-metal residential building in the city of New-Rhode on the moon TerraLuna, metal ladders bolted to the exterior wall, other metallic buildings visible in the background with ladders on their facades, metallic dust underfoot, mining mechas visible in the far distance",
+      "style_ambiance": "warm golden evening sunlight from a low sun angle casting long amber shadows across metal surfaces, bright stars scattered across the dark sky giving it life and depth, gritty lived-in sci-fi, cinematic illustration, hand-painted digital art style, slight desaturation with metallic sheen",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: the hollow bounce of a rubber ball on metal ground",
+        "ambient": "Ambient: distant hum of mining mechas, faint metallic wind"
+      },
+      "continuity": {
+        "workflow": "ingredients_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_01_first.png",
+        "last_frame_image": "",
+        "reference_images": [
+          "WORK/FRAMES/shot_01_first.png",
+          "WORK/FRAMES/REFS/char_father.png",
+          "WORK/FRAMES/REFS/char_mother.png"
+        ],
+        "links_to_prev": ""
+      },
+      "negative_prompt": "an Earth-like city with vegetation and blue sky and wooden buildings and green grass, more than one child, extra children, twins",
+      "qa_expectations": {
+        "must_show": [
+          "family of three near a metal building",
+          "metal ladder on building exterior",
+          "metallic cityscape in background",
+          "child with a ball"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "Earth-like blue sky",
+          "wooden structures"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_02",
+      "beat_role": "catalyst",
+      "scene_type": "transformation",
+      "intent": "The gravity event begins \u00e2\u20ac\u201d objects start floating, the family reacts with practiced calm, not panic.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "slow push-in",
+        "angle": "eye level",
+        "lens_focus": "shallow depth of field on family"
+      },
+      "subject": "a stocky man in his mid-30s with close-cropped dark hair and light brown skin, wearing a worn gray utility jumpsuit with magnetic boot clips and a metal carabiner harness across his chest, a lean woman in her early 30s with shoulder-length black hair tied back in a low ponytail, olive skin, wearing a practical dark-blue coverall with a climbing harness clipped at her waist, and a young girl around 6 years old with curly dark hair and light brown skin, wearing an oversized gray children's jumpsuit with reflective safety strips on the arms and legs",
+      "action": "dust particles and small debris begin drifting upward, the ball floats from the child's hands, the parents exchange a calm knowing glance and look toward the metal ladder on the building",
+      "context": "beside the same brutalist metal residential building, metal ladder bolted to the wall, metallic dust lifting off the ground, faint golden sunlight on TerraLuna",
+      "style_ambiance": "warm golden evening sunlight from a low sun angle on metal surfaces, bright stars visible in the dark sky overhead giving it life and depth, gritty sci-fi, cinematic illustration, hand-painted digital art style, slight desaturation, objects beginning to defy gravity",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: a low-frequency rumble building, the gravity-event alarm siren wailing in the distance",
+        "ambient": "Ambient: metallic wind intensifying, small objects clinking as they lift"
+      },
+      "continuity": {
+        "workflow": "ingredients_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_02_first.png",
+        "last_frame_image": "",
+        "reference_images": [
+          "WORK/FRAMES/shot_02_first.png",
+          "WORK/FRAMES/REFS/char_father.png",
+          "WORK/FRAMES/REFS/char_mother.png"
+        ],
+        "links_to_prev": "continues directly from shot_01, same location, same characters, gravity now shifting"
+      },
+      "negative_prompt": "a calm scene with all objects resting firmly on the ground with no floating debris",
+      "qa_expectations": {
+        "must_show": [
+          "objects floating upward",
+          "family of three reacting calmly",
+          "ball drifting upward",
+          "metal building with ladder"
+        ],
+        "must_not_show": [
+          "panic or screaming",
+          "vegetation"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_03",
+      "beat_role": "rising_action",
+      "scene_type": "action",
+      "intent": "Parents secure the child first to the metal ladder \u00e2\u20ac\u201d showing practiced competence and parental instinct.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium close-up",
+        "camera_movement": "handheld, slight movement",
+        "angle": "slight low angle looking up",
+        "lens_focus": "shallow depth of field on harness and hands"
+      },
+      "subject": "a stocky man in his mid-30s with close-cropped dark hair and light brown skin, wearing a worn gray utility jumpsuit with magnetic boot clips and a metal carabiner harness across his chest, clipping a carabiner to the harness of a young girl around 6 years old with curly dark hair and light brown skin, wearing an oversized gray children's jumpsuit with reflective safety strips on the arms and legs",
+      "action": "the father clips a metal carabiner from the child's harness to a rung of the metal ladder bolted to the building, while the mother guides the child's hands to grip the rung, the child's feet lifting slightly off the ground",
+      "context": "exterior metal ladder on the side of a brutalist building on TerraLuna, metallic dust floating upward around them, gravity visibly reduced",
+      "style_ambiance": "warm golden evening highlights on metal ladder rungs and carabiners, bright stars scattered across the dark sky giving it life and depth, gritty tactile detail on harness gear, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: the sharp metallic click of a carabiner locking, the scrape of boots on metal ladder rungs",
+        "ambient": "Ambient: the gravity-event siren continuing in the distance, wind picking up"
+      },
+      "continuity": {
+        "workflow": "ingredients_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_03_first.png",
+        "last_frame_image": "",
+        "reference_images": [
+          "WORK/FRAMES/shot_03_first.png",
+          "WORK/FRAMES/REFS/char_father.png",
+          "WORK/FRAMES/REFS/char_mother.png"
+        ],
+        "links_to_prev": "continues from shot_02, family now at the ladder, child being secured first"
+      },
+      "negative_prompt": "",
+      "qa_expectations": {
+        "must_show": [
+          "carabiner being clipped to ladder rung",
+          "child being attached to ladder",
+          "parent hands working harness",
+          "child's feet lifting off ground"
+        ],
+        "must_not_show": [
+          "child already fully secured and static",
+          "normal gravity with feet on ground"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_04",
+      "beat_role": "rising_action",
+      "scene_type": "action",
+      "intent": "Parents secure themselves to the ladder at two different levels with two attachments each \u00e2\u20ac\u201d methodical, calm, experienced.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "slight tilt up following the action",
+        "angle": "eye level from the side",
+        "lens_focus": "medium depth of field"
+      },
+      "subject": "a stocky man in his mid-30s with close-cropped dark hair and light brown skin, wearing a worn gray utility jumpsuit, and a lean woman in her early 30s with shoulder-length black hair tied back in a low ponytail, olive skin, wearing a practical dark-blue coverall",
+      "action": "both parents climb and secure themselves to the metal ladder at different heights, gripping the rungs firmly, their hair and loose clothing drifting upward in reduced gravity",
+      "context": "metal ladder on the exterior of a brutalist building on TerraLuna, metallic debris floating upward in the background, golden sun catching the ladder's metal surface",
+      "style_ambiance": "warm golden evening metallic highlights from a low sun angle, bright stars scattered across the dark sky giving it life and depth, gritty practical detail, cinematic illustration, hand-painted digital art style, floating hair and fabric conveying weightlessness",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: multiple metallic clicks of carabiners locking into place, the creak of the metal ladder under weight",
+        "ambient": "Ambient: the siren, wind rushing upward, a distant mecha rumble"
+      },
+      "continuity": {
+        "workflow": "ingredients_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_04_first.png",
+        "last_frame_image": "",
+        "reference_images": [
+          "WORK/FRAMES/shot_04_first.png",
+          "WORK/FRAMES/REFS/char_father.png",
+          "WORK/FRAMES/REFS/char_mother.png"
+        ],
+        "links_to_prev": "continues from shot_03, child secured below, parents now securing themselves above"
+      },
+      "negative_prompt": "",
+      "qa_expectations": {
+        "must_show": [
+          "two adults on the ladder",
+          "gripping ladder firmly",
+          "hair and clothing floating upward"
+        ],
+        "must_not_show": [
+          "panic or rushed movement",
+          "vegetation"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_05",
+      "beat_role": "midpoint",
+      "scene_type": "atmospheric",
+      "intent": "A moment of warmth \u00e2\u20ac\u201d the child watches her ball float and laughs, capturing the normalized joy children find in gravity events.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "close-up",
+        "camera_movement": "locked off",
+        "angle": "eye level with the child",
+        "lens_focus": "shallow depth of field, child sharp, floating ball soft"
+      },
+      "subject": "a young girl around 6 years old with curly dark hair and light brown skin, wearing an oversized gray children's jumpsuit with reflective safety strips on the arms and legs, secured to a metal ladder rung by a carabiner harness",
+      "action": "the child grips the ladder with both hands, head turned to watch her rubber ball floating slowly upward past her, laughing with pure delight",
+      "context": "on the exterior of a metal building on TerraLuna, the metal ladder rungs framing the shot, the ball drifting gently upward in the foreground, blurred metallic cityscape in the background",
+      "style_ambiance": "warm golden light on the child's face, soft metallic bokeh in the background, intimate and tender mood despite the danger, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: the child's laughter, bright and genuine",
+        "ambient": "Ambient: a distant siren, wind whistling past the ladder"
+      },
+      "continuity": {
+        "workflow": "ingredients_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_05_first.png",
+        "last_frame_image": "",
+        "reference_images": [
+          "WORK/FRAMES/shot_05_first.png",
+          "WORK/FRAMES/REFS/char_child.png"
+        ],
+        "links_to_prev": "continues from shot_04, all family members secured, the child's attention shifts to the floating ball"
+      },
+      "negative_prompt": "",
+      "qa_expectations": {
+        "must_show": [
+          "child secured to ladder looking at floating ball",
+          "child laughing or delighted",
+          "ball floating upward"
+        ],
+        "must_not_show": [
+          "tears or distress",
+          "ball on the ground"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_06",
+      "beat_role": "climax",
+      "scene_type": "atmospheric",
+      "intent": "Reveal the full scale of New-Rhode and TerraLuna \u00e2\u20ac\u201d a panoramic view of the metallic city alive with mechas and golden light during the gravity event.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "extreme wide shot",
+        "camera_movement": "slow pan right across the cityscape",
+        "angle": "slightly elevated, looking across the city",
+        "lens_focus": "deep focus with atmospheric perspective"
+      },
+      "subject": "the metallic skyline of New-Rhode on the moon TerraLuna",
+      "action": "slow panoramic reveal of the city with mining mechas equipped with large drill arms working between buildings, small mining drones about one meter in diameter carrying debris and ore through the air, dust particles floating upward during the gravity event",
+      "context": "the full cityscape of New-Rhode built on rhodium deposits, brutalist metal buildings with ladders on every facade, irregular metallic terrain beyond the city edge, the gas giant visible low on the horizon, bright stars overhead in a sky alive with starlight",
+      "style_ambiance": "golden metallic hue from the sun catching every metal surface, cold atmospheric haze in the distance, industrial beauty, awe-inspiring scale, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: deep mechanical groans of mining mechas, metal structures flexing under gravity shift",
+        "ambient": "Ambient: wind across metal surfaces, the hum of a living industrial city, faint distant siren"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_06_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "camera pulls away from the family's building, transitioning to the wider cityscape view"
+      },
+      "negative_prompt": "an Earth-like city with vegetation and blue sky and wooden buildings and lakes and rivers",
+      "qa_expectations": {
+        "must_show": [
+          "metallic city buildings with ladders on facades",
+          "mining mechas in the distance",
+          "golden sunlight on metal surfaces",
+          "floating debris",
+          "gas giant on horizon"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue Earth-like sky",
+          "wooden or brick buildings",
+          "water bodies"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_07",
+      "beat_role": "resolution",
+      "scene_type": "reveal_suspense",
+      "intent": "Gravity snaps back \u00e2\u20ac\u201d everything that was floating crashes down, and an unsecured man plummets past the family, shattering the calm and revealing the lethal reality of gravity events.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "locked off",
+        "angle": "low angle looking upward along the ladder",
+        "lens_focus": "deep focus, both family and falling figure sharp"
+      },
+      "subject": "the family secured to the ladder \u00e2\u20ac\u201d a stocky man in his mid-30s with close-cropped dark hair and light brown skin, wearing a worn gray utility jumpsuit, a lean woman in her early 30s with shoulder-length black hair tied back in a low ponytail, olive skin, wearing a practical dark-blue coverall, and a young girl around 6 years old with curly dark hair and light brown skin, wearing an oversized gray children's jumpsuit \u00e2\u20ac\u201d and a thin man in his 40s with disheveled brown hair, wearing loose civilian clothing with no harness or safety gear, arms outstretched in panic",
+      "action": "gravity snaps back suddenly, the unsecured man at the top of the frame plummets downward past the family secured on the ladder below, arms flailing in panic, all floating debris crashes down around them, the family grips the ladder tight, the child looks away in fear",
+      "context": "on the exterior of the metal building on TerraLuna, the family still secured to the ladder by their carabiners, debris that was floating now falls violently, the man plunging past them as gravity returns with full force",
+      "style_ambiance": "sgraffito illustrated cinematic, heavy painterly texture with impasto brushwork, sudden cold desaturated lighting, motion blur on the falling figure and debris, muted metallic earth tones, gritty industrial sci-fi, Moebius meets Syd Mead",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: a sudden heavy whoosh of air rushing downward, metallic debris clattering and crashing to the ground, a sickening distant impact",
+        "ambient": "Ambient: the roar of everything falling at once, then sudden silence, then the distant siren resumes"
+      },
+      "continuity": {
+        "workflow": "ingredients_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_07_first.png",
+        "last_frame_image": "",
+        "reference_images": [
+          "WORK/FRAMES/shot_07_first.png",
+          "WORK/FRAMES/REFS/char_father.png",
+          "WORK/FRAMES/REFS/char_falling_man.png"
+        ],
+        "links_to_prev": "cuts back from the panorama to the family on the ladder, gravity suddenly returns to full force, all floating objects and the unsecured man plummet"
+      },
+      "negative_prompt": "a scene with graphic gore or blood, photorealistic, live-action, spoken dialogue, talking",
+      "qa_expectations": {
+        "must_show": [
+          "family secured to ladder gripping tight",
+          "man falling past without safety gear",
+          "debris falling downward as gravity returns"
+        ],
+        "must_not_show": [
+          "graphic gore",
+          "the family falling",
+          "vegetation"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_08",
+      "beat_role": "setup",
+      "scene_type": "atmospheric",
+      "intent": "Establish FoxKilo giving a public speech outside the Administrative Hub, crowd gathered, the seat of power visible behind her.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "wide shot",
+        "camera_movement": "locked off",
+        "angle": "slightly low angle",
+        "lens_focus": "deep focus"
+      },
+      "subject": "a slender woman appearing 37 with pale skin from indoor work, dark brown hair in a strict bun, hazel eyes with warmth but weariness, FK-382 tattoo visible on wrist, wearing a gray bureaucratic Desk Admin jacket with a Governor's rhodium insignia pin, standing on a raised metal platform addressing a gathered crowd",
+      "action": "FoxKilo stands at a metal podium on a raised platform, one hand gesturing outward to the crowd, the other resting on the podium, a crowd of workers and citizens gathered below facing her",
+      "context": "the plaza outside the Administrative Hub of New-Rhode, brutalist rhodium-clad towers rising behind her connected by enclosed walkways, cold clinical lighting from the buildings mixing with starlight, metallic ground underfoot, black sky with bright stars overhead",
+      "style_ambiance": "cold rhodium silver light from the admin hub reflecting off every metal surface, bright stars in a living sky, institutional authority, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: murmur of a crowd, metallic echo of voice across the plaza",
+        "ambient": "Ambient: hum of the admin hub machinery, distant mining sounds"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_08_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": ""
+      },
+      "negative_prompt": "vegetation, blue sky, wooden buildings, Earth-like environment",
+      "qa_expectations": {
+        "must_show": [
+          "woman at podium on raised platform",
+          "crowd gathered below",
+          "brutalist rhodium buildings behind",
+          "black sky with stars"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "wooden structures"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_09",
+      "beat_role": "rising_action",
+      "scene_type": "dramatic",
+      "intent": "Close on FoxKilo mid-speech -- dignified, earnest, the weight of leadership visible in her expression.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium close-up",
+        "camera_movement": "locked off",
+        "angle": "slightly low angle",
+        "lens_focus": "shallow depth of field on FoxKilo"
+      },
+      "subject": "a slender woman appearing 37 with pale skin from indoor work, dark brown hair in a strict bun, hazel eyes with warmth but weariness, FK-382 tattoo visible on wrist, wearing a gray bureaucratic Desk Admin jacket with a Governor's rhodium insignia pin",
+      "action": "FoxKilo speaks with conviction, one hand raised in a measured gesture, her rhodium insignia pin catching the light, her expression dignified but tired",
+      "context": "at the podium outside the Administrative Hub, blurred crowd in the background, rhodium-clad tower facade behind her, cold institutional lighting",
+      "style_ambiance": "cold blue and rhodium silver highlights on her face and jacket, stark contrast between lit and shadowed areas, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "",
+        "ambient": "Ambient: crowd murmur, metallic resonance"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_09_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "continues from shot_08, closer framing on FoxKilo"
+      },
+      "negative_prompt": "vegetation, blue sky, smiling broadly, casual clothing",
+      "qa_expectations": {
+        "must_show": [
+          "FoxKilo medium close-up",
+          "rhodium insignia pin",
+          "gray bureaucratic jacket",
+          "dignified expression"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_10",
+      "beat_role": "climax",
+      "scene_type": "suspense",
+      "intent": "Reveal Alastair in an elevated position, crossbow raised, targeting FoxKilo -- the assassin moments before the shot.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "locked off",
+        "angle": "eye level",
+        "lens_focus": "shallow depth of field on Alastair"
+      },
+      "subject": "a lean wiry man, 38 years old, with weathered sun-damaged skin, sandy brown shoulder-length unkempt hair with premature gray streaks, pale blue intense haunted eyes with dark circles, thin sharp features, wearing a dust-camouflage cloak over modified Deployed Admin armor with insignia removed, carrying a worn crossbow, burn scars on hands",
+      "action": "Alastair crouches on an elevated metal walkway overlooking the plaza, crossbow raised and aimed downward toward the podium, his pale blue eyes locked on the target, cloak pulled tight around him",
+      "context": "on an enclosed walkway connecting two rhodium-clad admin hub towers, looking down at the plaza and crowd below, cold blue light from the building interior behind him, black sky visible through gaps in the structure",
+      "style_ambiance": "dried blood red and rust orange accent tones on his cloak and scars contrasting with the cold blue institutional surroundings, dramatic shadow on his face, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: the creak of crossbow string drawn taut",
+        "ambient": "Ambient: muffled crowd noise from below, wind through the walkway"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_10_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "intercuts with shot_09, reveals the threat above"
+      },
+      "negative_prompt": "vegetation, blue sky, modern firearms, guns",
+      "qa_expectations": {
+        "must_show": [
+          "man with crossbow on elevated position",
+          "aiming downward",
+          "dust-camouflage cloak",
+          "walkway between buildings"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "modern weapons"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_11",
+      "beat_role": "resolution",
+      "scene_type": "action",
+      "intent": "The crossbow bolt strikes FoxKilo -- she staggers, the crowd erupts in chaos.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "locked off",
+        "angle": "eye level",
+        "lens_focus": "medium depth of field"
+      },
+      "subject": "a slender woman appearing 37 with pale skin from indoor work, dark brown hair in a strict bun, wearing a gray bureaucratic Desk Admin jacket with a Governor's rhodium insignia pin, at a metal podium",
+      "action": "FoxKilo staggers backward from the podium, a crossbow bolt embedded in her shoulder, her hand reaching for the wound, the crowd below scattering in panic",
+      "context": "the raised platform outside the Administrative Hub, rhodium towers behind, the crowd breaking apart in shock and confusion, metallic ground, black sky",
+      "style_ambiance": "sudden desaturated cold tones, motion blur on the staggering figure and scattering crowd, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style, dried blood red accent where the bolt strikes",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: the thud of the bolt impact, gasps from the crowd, metallic footsteps scattering",
+        "ambient": "Ambient: screams, chaos, metal surfaces ringing"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_09_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_10, the result of the crossbow shot"
+      },
+      "negative_prompt": "graphic gore, excessive blood, vegetation, blue sky",
+      "qa_expectations": {
+        "must_show": [
+          "FoxKilo staggering at podium",
+          "crossbow bolt visible",
+          "crowd reacting in panic"
+        ],
+        "must_not_show": [
+          "graphic gore",
+          "excessive blood",
+          "vegetation"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_12",
+      "beat_role": "resolution",
+      "scene_type": "action",
+      "intent": "Kess Brightshield rushes to FoxKilo's side on the platform, shielding her and taking command of the chaotic scene.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "locked off",
+        "angle": "slightly low angle",
+        "lens_focus": "medium depth of field"
+      },
+      "subject": "an athletic man, 42 years old, with light olive skin, short dark hair graying at the temples, warm green eyes, a small scar on his chin, wearing a dark blue Deployed Admin uniform with silver trim and a duty belt with equipment, kneeling beside a slender woman appearing 37 with pale skin, dark brown hair in a strict bun, wearing a gray bureaucratic Desk Admin jacket with a Governor's rhodium insignia pin",
+      "action": "Kess kneels beside the wounded FoxKilo on the platform, one arm bracing her shoulder to support her, his other hand raised signaling for help, his expression urgent and protective",
+      "context": "on the raised platform outside the Administrative Hub, the podium knocked aside, panicked crowd visible below, rhodium-clad towers behind, black sky with stars, a short crossbow bolt visible in FoxKilo's shoulder",
+      "style_ambiance": "warm oxidized amber and rust tones on metal surfaces, cold blue institutional lighting from the admin hub, deep cobalt blue of Kess's uniform contrasting with the gray of FoxKilo's jacket, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style, heavy painterly texture",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: urgent shouts, boots on metal platform, crowd panic",
+        "ambient": "Ambient: chaos subsiding, distant alarms"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_12_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_11, Kess arrives at FoxKilo's side"
+      },
+      "negative_prompt": "graphic gore, excessive blood, vegetation, blue sky",
+      "qa_expectations": {
+        "must_show": [
+          "man in blue uniform kneeling beside wounded woman",
+          "crossbow bolt in shoulder",
+          "raised platform with admin hub behind",
+          "panicked crowd below"
+        ],
+        "must_not_show": [
+          "graphic gore",
+          "excessive blood",
+          "vegetation"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_13",
+      "beat_role": "rising_action",
+      "scene_type": "atmospheric",
+      "intent": "The crowd listens to FoxKilo's speech \u2014 attentive faces, workers invested in her words. The calm before the storm.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "slow pan across faces",
+        "angle": "eye level",
+        "lens_focus": "shallow depth of field"
+      },
+      "subject": "a crowd of workers and citizens in gray utility jumpsuits and coveralls",
+      "action": "workers stand shoulder to shoulder listening intently, some nodding, some with arms crossed, faces lit by the cold blue light from the admin hub behind them, watching the podium",
+      "context": "the plaza outside the Administrative Hub, crowd gathered facing the raised platform, rhodium-clad brutalist towers in the background, black sky with bright stars overhead",
+      "style_ambiance": "cold rhodium silver light on workers' faces, warm oxidized amber tones on metal surfaces, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "",
+        "ambient": "Ambient: crowd murmur, attentive silence"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_13_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "reverse angle from shot_09, showing the crowd FoxKilo addresses"
+      },
+      "negative_prompt": "vegetation, blue sky, wooden buildings",
+      "qa_expectations": {
+        "must_show": [
+          "crowd of workers listening",
+          "attentive faces",
+          "admin hub buildings"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "panic"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_14",
+      "beat_role": "climax",
+      "scene_type": "action",
+      "intent": "Ground-level crowd panic after FoxKilo collapses \u2014 people scattering, shoving, the moment of chaos.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium wide shot",
+        "camera_movement": "locked off",
+        "angle": "eye level from within the crowd",
+        "lens_focus": "medium depth of field"
+      },
+      "subject": "workers and citizens in gray utility jumpsuits scattering in panic",
+      "action": "people shove past each other running away from the platform, some look back over their shoulders, some crouch low, the crowd breaks apart in all directions across the metal plaza",
+      "context": "the plaza outside the Administrative Hub at ground level, the raised platform visible in the background, rhodium-clad towers behind, metallic ground underfoot, black sky",
+      "style_ambiance": "cold desaturated tones, harsh shadows, motion energy in the crowd, warm oxidized amber on metal surfaces, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: screams, boots on metal, shoving",
+        "ambient": "Ambient: chaos, distant alarms"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_14_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_11, ground-level perspective of the panic"
+      },
+      "negative_prompt": "vegetation, blue sky, calm crowd",
+      "qa_expectations": {
+        "must_show": [
+          "people running/scattering",
+          "panic on faces",
+          "metal plaza"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "calm standing crowd"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_15",
+      "beat_role": "resolution",
+      "scene_type": "suspense",
+      "intent": "Alastair withdraws into the shadows of the walkway after the shot \u2014 his arc closes with ambiguity. Did he succeed? Will he escape?",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "locked off",
+        "angle": "eye level",
+        "lens_focus": "shallow depth of field on Alastair"
+      },
+      "subject": "a lean wiry man, 38 years old, with weathered sun-damaged skin, sandy brown shoulder-length unkempt hair with premature gray streaks, pale blue intense haunted eyes with dark circles, thin sharp features, wearing a dust-camouflage cloak over modified Deployed Admin armor",
+      "action": "Alastair steps back from the railing of the walkway into the darker interior of the enclosed passage, lowering the crossbow to his side, his face half in shadow, expression unreadable",
+      "context": "on the enclosed walkway between two rhodium-clad admin hub towers, the bright plaza visible through the railing behind him growing smaller as he retreats into the dark corridor, cold blue light from the building interior",
+      "style_ambiance": "dramatic half-shadow on his face, dried blood red and rust orange accent tones on his cloak contrasting with cold blue walkway light, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: distant screams from the plaza below, his footsteps on metal grating",
+        "ambient": "Ambient: muffled chaos fading as he retreats"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_15_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "returns to Alastair's position from shot_10, he withdraws after the act"
+      },
+      "negative_prompt": "vegetation, blue sky, modern firearms",
+      "qa_expectations": {
+        "must_show": [
+          "man retreating into shadow",
+          "walkway corridor",
+          "crossbow lowered"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "modern weapons"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_16",
+      "beat_role": "rising_action",
+      "scene_type": "action",
+      "intent": "Kess activates security drones via his comm device while kneeling beside FoxKilo on the platform.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium close-up",
+        "camera_movement": "locked off",
+        "angle": "slightly low angle",
+        "lens_focus": "shallow depth of field on Kess"
+      },
+      "subject": "an athletic man, 42 years old, with light olive skin, short dark hair graying at the temples, warm green eyes, a small scar on his chin, wearing a dark blue Deployed Admin uniform with silver trim and a duty belt",
+      "action": "Kess holds a metal comm device to his mouth and speaks urgently into it, his other hand still supporting the collapsed woman beside him on the platform",
+      "context": "on the raised platform outside the Administrative Hub, rhodium-clad towers behind, panicked crowd visible in the background, black sky with stars",
+      "style_ambiance": "cold blue and rhodium silver highlights, deep cobalt blue of his uniform prominent, warm oxidized amber tones on metal surfaces, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: crackle of comm device, urgent voice",
+        "ambient": "Ambient: crowd chaos, distant alarms"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_16_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_12, Kess calls for drone support"
+      },
+      "negative_prompt": "vegetation, blue sky",
+      "qa_expectations": {
+        "must_show": [
+          "man in blue uniform with comm device",
+          "platform with admin hub behind"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_17",
+      "beat_role": "climax",
+      "scene_type": "atmospheric",
+      "intent": "Security drones launch and sweep over the admin hub plaza, scanning the area with searchlights after the assassination attempt.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "wide shot",
+        "camera_movement": "slow pan",
+        "angle": "slightly elevated looking across the plaza",
+        "lens_focus": "deep focus"
+      },
+      "subject": "security drones flying over the plaza outside the Administrative Hub",
+      "action": "multiple small angular metal drones rise from the rooftops of the admin hub buildings and fan out over the plaza, bright searchlight beams sweeping the ground and walkways above",
+      "context": "the plaza outside the Administrative Hub of New-Rhode, rhodium-clad brutalist towers, enclosed walkways connecting the towers above, scattered crowd below, metallic ground, black sky with bright stars",
+      "style_ambiance": "cold blue searchlight beams cutting through the dark, rhodium silver reflections on drone hulls, warm oxidized amber on building surfaces, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: high-pitched drone whine, searchlight hum",
+        "ambient": "Ambient: distant screams fading, drone engines filling the air"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_17_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_16, drones respond to Kess's call"
+      },
+      "negative_prompt": "vegetation, blue sky, modern Earth city",
+      "qa_expectations": {
+        "must_show": [
+          "drones flying",
+          "searchlight beams",
+          "admin hub buildings",
+          "plaza"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_18",
+      "beat_role": "rising_action",
+      "scene_type": "action",
+      "intent": "Alastair flees through the narrow alleys of New-Rhode, drone searchlights sweeping the sky behind him.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "medium shot",
+        "camera_movement": "locked off",
+        "angle": "eye level",
+        "lens_focus": "medium depth of field"
+      },
+      "subject": "a lean wiry man with weathered skin, sandy brown shoulder-length unkempt hair with gray streaks, wearing a gray-brown dusty cloak wrapped tightly around him",
+      "action": "Alastair moves quickly through a narrow metal alley between brutalist buildings, glancing back over his shoulder, searchlight beams cutting across the sky above the alley walls behind him",
+      "context": "a narrow alley in New-Rhode, tall brutalist metal buildings on both sides with ladders bolted to their facades, metallic ground underfoot, searchlight beams from drones visible sweeping the sky above, black sky with stars between the building tops",
+      "style_ambiance": "cold blue searchlight glow reflected off alley walls, deep shadow in the alley, warm oxidized amber on rusty metal surfaces, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: boots on metal, distant drone whine",
+        "ambient": "Ambient: muffled city alarm, wind through alley"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_18_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_15, Alastair flees through the city"
+      },
+      "negative_prompt": "vegetation, blue sky, modern Earth city",
+      "qa_expectations": {
+        "must_show": [
+          "cloaked man in alley",
+          "metal buildings",
+          "searchlights in sky"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_19",
+      "beat_role": "climax",
+      "scene_type": "atmospheric",
+      "intent": "Alastair reaches the city edge -- brutalist buildings give way to the raw metallic desert. He crosses the threshold from city to wilderness.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "wide shot",
+        "camera_movement": "locked off",
+        "angle": "slightly elevated",
+        "lens_focus": "deep focus"
+      },
+      "subject": "a lone cloaked figure at the edge of the city, silhouetted against the metallic desert beyond",
+      "action": "Alastair walks away from the last row of brutalist metal buildings toward the open metallic desert, his cloak billowing slightly, the city lights and drone searchlights behind him, the vast empty desert ahead",
+      "context": "the boundary where New-Rhode ends and the dust desert begins, brutalist metal buildings with ladders on the left edge of frame, vast metallic dust plain stretching into darkness on the right, black sky with stars and the gas giant Typhon low on the horizon",
+      "style_ambiance": "warm city light behind contrasting with cold dark desert ahead, metallic silver dust underfoot, the gas giant casting faint light, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: footsteps crunching on metallic dust",
+        "ambient": "Ambient: city sounds fading, wind picking up, vast silence"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_19_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_18, Alastair reaches the city edge"
+      },
+      "negative_prompt": "vegetation, blue sky, sand dunes, Earth-like desert",
+      "qa_expectations": {
+        "must_show": [
+          "cloaked figure at city edge",
+          "buildings behind",
+          "metallic desert ahead",
+          "gas giant on horizon"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "sand dunes"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_20",
+      "beat_role": "resolution",
+      "scene_type": "atmospheric",
+      "intent": "Alastair alone in the dust desert -- a tiny figure dwarfed by the alien metallic landscape, gas giant looming. Isolation and escape.",
+      "duration_s": 8,
+      "cinematography": {
+        "shot_size": "extreme wide shot",
+        "camera_movement": "locked off",
+        "angle": "worm's eye, extreme low angle looking upward",
+        "lens_focus": "deep focus"
+      },
+      "subject": "a tiny lone cloaked figure walking across the metallic dust desert",
+      "action": "Alastair walks alone across the vast metallic desert, a small solitary figure among towering metallic spires and crystalline formations rising from the desert floor",
+      "context": "the dust desert of TerraLuna, dramatic vertical metallic formations and crystalline outcroppings rising like spires, fine metallic dust covering the hard iron substrate, the gas giant Typhon dominating the horizon, black void sky with stars, no atmosphere, alien and hostile",
+      "style_ambiance": "metallic silver and rust tones on the formations, faint light from the gas giant, deep shadows, alien beauty, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "",
+        "ambient": "Ambient: vast silence, faint metallic wind, footsteps on iron dust"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_20_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_19, Alastair deep in the desert"
+      },
+      "negative_prompt": "vegetation, blue sky, sand dunes, Earth-like desert, city buildings",
+      "qa_expectations": {
+        "must_show": [
+          "tiny figure in vast desert",
+          "metallic formations",
+          "gas giant on horizon",
+          "black sky with stars"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "city buildings",
+          "sand dunes"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_21",
+      "beat_role": "rising_action",
+      "scene_type": "action",
+      "intent": "Security drones power up and launch from rooftops with urgent frenetic energy — searchlights snapping on, engines whining, scattering in all directions to hunt the assassin.",
+      "duration_s": 6,
+      "cinematography": {
+        "shot_size": "medium wide shot",
+        "camera_movement": "locked off",
+        "angle": "low angle looking upward at rooftops",
+        "lens_focus": "medium depth of field"
+      },
+      "subject": "a single angular metal security drone lifting off from a rooftop of a rhodium-clad admin hub building",
+      "action": "one angular metal drone lifts off from a rooftop perch on the admin hub building, its searchlight beam snapping on and sweeping downward across the building facade as it rises into the black sky",
+      "context": "rooftop edge of the Administrative Hub of New-Rhode, brutalist rhodium-clad tower facade filling the frame with industrial detail, enclosed walkway visible connecting to an adjacent tower, black sky with bright stars, cold blue light from building interior windows",
+      "style_ambiance": "cold blue searchlight beam cutting through darkness, bright engine flare on the drone underside, rhodium silver reflections on its angular metal hull, warm oxidized amber on building surfaces, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: sharp mechanical whine of drone engines powering up, metallic clatter of landing gear retracting",
+        "ambient": "Ambient: multiple drones filling the air, urgent mechanical energy"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_21_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "follows shot_16, drones respond to Kess's call — the mechanical launch moment"
+      },
+      "negative_prompt": "vegetation, blue sky, modern Earth city",
+      "qa_expectations": {
+        "must_show": [
+          "one drone taking off or in flight near rooftop",
+          "searchlight beam",
+          "admin hub building facade",
+          "black sky with stars"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    },
+    {
+      "id": "shot_22",
+      "beat_role": "climax",
+      "scene_type": "suspense",
+      "intent": "A drone hunts Alastair at close range — the searchlight beam raking the wall inches from him as he presses flat against a building corner, trying to slip past.",
+      "duration_s": 6,
+      "cinematography": {
+        "shot_size": "medium wide shot",
+        "camera_movement": "locked off",
+        "angle": "low angle looking slightly upward",
+        "lens_focus": "deep focus, full environment sharp"
+      },
+      "subject": "a lean wiry man, 38 years old, with weathered sun-damaged skin, sandy brown shoulder-length unkempt hair with premature gray streaks, pale blue intense haunted eyes with dark circles, thin sharp features, wearing a dust-camouflage cloak over modified Deployed Admin armor with insignia removed, burn scars on hands",
+      "action": "Alastair flattens himself into a recessed doorway alcove on the side of a towering brutalist metal building, pressing into the shadow, while an angular security drone rounds the building corner above him, its searchlight beam sweeping the alley floor just meters from where he hides",
+      "context": "a towering brutalist metal building facade rising several stories high with metal ladders and industrial piping bolted to the exterior, deep recessed doorways and structural alcoves in the wall, a narrow alley between massive metal structures in New-Rhode, the drone's searchlight casting a harsh cone of cold blue-white light across the alley ground, black sky with stars visible between the building tops above",
+      "style_ambiance": "extreme contrast between the drone's cold blue-white searchlight and the deep architectural shadows Alastair hides in, the massive building facade dominating the frame with industrial detail and scale, dried blood red and rust orange accent tones on his cloak, sgraffito industrial expressionism, cinematic illustration, hand-painted digital art style",
+      "audio": {
+        "dialogue": "",
+        "sfx": "SFX: close drone engine hum, the whir of searchlight motor panning",
+        "ambient": "Ambient: tense silence, distant city alarm"
+      },
+      "continuity": {
+        "workflow": "image_to_video",
+        "first_frame_image": "WORK/FRAMES/shot_22_first.png",
+        "last_frame_image": "",
+        "reference_images": [],
+        "links_to_prev": "intercuts with shot_21 and shot_18, close-up on the hunted man"
+      },
+      "negative_prompt": "vegetation, blue sky, modern firearms, relaxed pose",
+      "qa_expectations": {
+        "must_show": [
+          "Alastair pressed against building wall",
+          "drone very close",
+          "searchlight beam on wall near him",
+          "tense expression"
+        ],
+        "must_not_show": [
+          "vegetation",
+          "blue sky",
+          "relaxed body language"
+        ],
+        "dialogue_lip_sync_required": false
+      }
+    }
+  ]
+}

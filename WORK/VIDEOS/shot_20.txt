@@ -1,0 +1,7 @@
+shot_id: shot_20
+---
+PROMPT:
+the small cloaked figure walks slowly forward across the dusty metallic ground. Fine dust drifts gently at his feet.
+---
+NEGATIVE:
+vegetation, blue sky, sand dunes, Earth-like desert, city buildings, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

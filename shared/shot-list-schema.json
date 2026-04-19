@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Storyboard Shot List",
+  "description": "Shared contract passed between skills. Storyboard-designer writes it. Veo-chunker refines it. Nano-banana-imagegen reads frame specs. Veo-3.1-director reads video specs.",
+  "type": "object",
+  "required": ["project", "shots"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["title", "premise", "dramatic_question", "target_duration_s", "style_bible"],
+      "properties": {
+        "title": {"type": "string"},
+        "premise": {"type": "string", "description": "One-line log-line."},
+        "dramatic_question": {"type": "string", "description": "The single question the piece answers, per McKee/Snyder beat logic."},
+        "target_duration_s": {"type": "integer"},
+        "aspect_ratio": {"type": "string", "enum": ["16:9", "9:16"]},
+        "resolution": {"type": "string", "enum": ["720p", "1080p"]},
+        "style_bible": {
+          "type": "object",
+          "description": "Global look/feel rules every shot inherits. Keeps frames and clips consistent.",
+          "properties": {
+            "visual_style": {"type": "string", "description": "e.g. 'photoreal cinematic, 35mm film grain'"},
+            "color_palette": {"type": "string"},
+            "lighting_rules": {"type": "string"},
+            "mood": {"type": "string"}
+          }
+        },
+        "character_bible": {
+          "type": "array",
+          "description": "Reference-image anchors reused across shots for character consistency.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "description": {"type": "string", "description": "Locked physical description. Copy verbatim into prompts."},
+              "reference_image_path": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "beat_role", "duration_s", "cinematography", "subject", "action", "context", "style_ambiance"],
+        "properties": {
+          "id": {"type": "string", "description": "e.g. 'shot_01'"},
+          "beat_role": {
+            "type": "string",
+            "enum": ["setup", "catalyst", "rising_action", "midpoint", "climax", "resolution", "button"],
+            "description": "Where this shot sits in the narrative arc."
+          },
+          "scene_type": {
+            "type": "string",
+            "enum": ["dialogue", "action", "reveal_suspense", "atmospheric", "transformation"],
+            "description": "Drives composition priorities (see scene-composition.md)."
+          },
+          "intent": {"type": "string", "description": "What this shot must accomplish. One sentence."},
+          "duration_s": {"type": "integer", "enum": [4, 6, 8], "description": "Veo 3.1 only accepts 4, 6, or 8."},
+
+          "cinematography": {
+            "type": "object",
+            "description": "Part 1 of Veo's five-part formula.",
+            "properties": {
+              "shot_size": {"type": "string", "description": "e.g. 'medium shot', 'extreme close-up', 'wide'"},
+              "camera_movement": {"type": "string", "description": "e.g. 'slow push-in', 'locked off', 'tracking shot'"},
+              "angle": {"type": "string", "description": "e.g. 'low angle', 'eye-level'"},
+              "lens_focus": {"type": "string", "description": "e.g. 'shallow depth of field', 'wide-angle'"}
+            }
+          },
+          "subject": {"type": "string", "description": "Part 2. The focal character/object. Reference character_bible IDs if applicable."},
+          "action": {"type": "string", "description": "Part 3. What the subject does across the clip duration."},
+          "context": {"type": "string", "description": "Part 4. Environment, time of day, background elements."},
+          "style_ambiance": {"type": "string", "description": "Part 5. Mood, lighting, texture, grade. Inherit from project.style_bible."},
+
+          "audio": {
+            "type": "object",
+            "description": "Veo 3.1 generates synchronized audio. Use separate sentences per channel.",
+            "properties": {
+              "dialogue": {"type": "string", "description": "Use quotation marks. e.g. 'She whispers, \"Not tonight.\"'"},
+              "sfx": {"type": "string", "description": "e.g. 'SFX: thunder cracks in the distance'"},
+              "ambient": {"type": "string", "description": "e.g. 'Ambient: quiet hum of a data center'"}
+            }
+          },
+
+          "continuity": {
+            "type": "object",
+            "description": "How this shot connects to neighbors. Drives which Veo workflow to use.",
+            "properties": {
+              "workflow": {
+                "type": "string",
+                "enum": ["image_to_video", "first_and_last_frame", "ingredients_to_video"],
+                "description": "Picked by veo-chunker based on continuity needs. Every workflow requires at least one reference image."
+              },
+              "first_frame_image": {"type": "string", "description": "Path to Nano Banana frame for shot start."},
+              "last_frame_image": {"type": "string", "description": "Optional path to frame for shot end."},
+              "reference_images": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Up to 3 reference images for ingredients-to-video."
+              },
+              "links_to_prev": {"type": "string", "description": "Describes how this shot picks up from previous."}
+            }
+          },
+
+          "negative_prompt": {"type": "string", "description": "Describe what to exclude affirmatively. e.g. 'a desolate landscape with no buildings' (not 'no buildings')."},
+
+          "qa_expectations": {
+            "type": "object",
+            "description": "What the QA skill should verify for this specific shot.",
+            "properties": {
+              "must_show": {"type": "array", "items": {"type": "string"}},
+              "must_not_show": {"type": "array", "items": {"type": "string"}},
+              "dialogue_lip_sync_required": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
