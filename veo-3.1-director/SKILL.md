@@ -140,3 +140,26 @@ Videos are graded A-F and copied to `WORK/VIDEOS/{grade}/`:
 ## Prompt logging
 
 Every generated video gets a `.txt` file alongside it with the full prompt and negative prompt used.
+
+## Post-production utilities
+
+### `shared/video_utils.py` — edit keeper clips
+
+```bash
+py -3 shared/video_utils.py chunk  <video> <start> <end>                    # extract time range
+py -3 shared/video_utils.py stitch <video1> <video2> [...]                  # concatenate in order
+py -3 shared/video_utils.py fade   <video> --fade-in 1.0 --fade-out 2.0    # fade to/from black
+py -3 shared/video_utils.py audio-overlay <video> <audio> [--volume 0.5] [--offset 1.5]  # mix audio onto video
+```
+
+All commands accept `--out` for a custom output path. Default naming is auto-generated.
+
+### `shared/generate_audio.py` — ElevenLabs SFX and dialogue
+
+Requires `ELEVENLABS_API_KEY` in `.env`.
+
+```bash
+py -3 shared/generate_audio.py sfx "metallic wind on a barren moon" --duration 8 --out WORK/AUDIO/ambient.mp3
+py -3 shared/generate_audio.py tts "Send drones now." --voice "George" --out WORK/AUDIO/kess_line.mp3
+py -3 shared/generate_audio.py voices   # list available voices
+```

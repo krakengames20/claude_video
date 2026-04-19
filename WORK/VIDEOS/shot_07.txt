@@ -1,7 +1,0 @@
-shot_id: shot_07
----
-PROMPT:
-gravity suddenly returns. Everything falls downward. The man without a harness falls away from the ladder while the others hold on tight.
----
-NEGATIVE:
-a scene with graphic gore or blood, photorealistic, live-action, spoken dialogue, talking, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

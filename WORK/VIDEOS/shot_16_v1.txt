@@ -1,7 +1,0 @@
-shot_id: shot_16
----
-PROMPT:
-The man kneels over the woman and shields her with his arm. He brings the walkie-talkie to his mouth and says: "We need drones at the platform, now." The crowd behind them moves and pushes away in panic.
----
-NEGATIVE:
-vegetation, blue sky, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

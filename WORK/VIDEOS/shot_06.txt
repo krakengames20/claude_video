@@ -1,7 +1,0 @@
-shot_id: shot_06
----
-PROMPT:
-robots and drones move about peacefully. The robots with the drills move forward around the city while drones fly about.
----
-NEGATIVE:
-an Earth-like city with vegetation and blue sky and wooden buildings and lakes and rivers, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

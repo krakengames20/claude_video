@@ -1,7 +1,0 @@
-shot_id: shot_11
----
-PROMPT:
-she suddenly grabs her shoulder and collapses to the ground beside the podium. The crowd behind her recoils.
----
-NEGATIVE:
-graphic gore, excessive blood, vegetation, blue sky, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

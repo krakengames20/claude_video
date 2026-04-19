@@ -1,7 +1,0 @@
-shot_id: shot_21
----
-PROMPT:
-the drone lifts off from the rooftop edge and rises, its searchlight beam sweeping downward across the building facade and scanning the ground below
----
-NEGATIVE:
-vegetation, blue sky, modern Earth city, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

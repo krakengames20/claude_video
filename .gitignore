@@ -1,17 +1,25 @@
-# Stashed / graded-out videos — keep locally, don't publish
-WORK/VIDEOS/C/
-WORK/VIDEOS/D/
-WORK/VIDEOS/F/
-WORK/VIDEOS/stash/
+# ── Project-specific content (not part of the reusable pipeline) ──
+WORK/
+Characters/
+Locations/
+story/
+add_shot*.py
+add_shots*.py
 
-# Python
+# ── Secrets & environment ──
+.env
+.env.*
+
+# ── Local IDE / tool settings ──
+.claude/
+.vscode/
+
+# ── Python ──
 __pycache__/
 *.pyc
 .venv/
 
-# Environment secrets
-.env
-
-# Temp runner scripts
-WORK/run_*.py
-WORK/temp_*
+# ── OS junk ──
+.DS_Store
+Thumbs.db
+desktop.ini

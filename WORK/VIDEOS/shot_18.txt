@@ -1,7 +1,0 @@
-shot_id: shot_18
----
-PROMPT:
-he moves quickly down the alley, glancing back over his shoulder. The searchlight beams sweep across the sky above.
----
-NEGATIVE:
-vegetation, blue sky, modern Earth city, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

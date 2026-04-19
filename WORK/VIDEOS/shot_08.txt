@@ -1,7 +1,0 @@
-shot_id: shot_08
----
-PROMPT:
-she gestures outward to the crowd while speaking. The crowd shifts and murmurs.
----
-NEGATIVE:
-vegetation, blue sky, wooden buildings, Earth-like environment, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

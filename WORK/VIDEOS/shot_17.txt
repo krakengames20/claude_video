@@ -1,7 +1,0 @@
-shot_id: shot_17
----
-PROMPT:
-the drones fan out over the plaza, their searchlight beams sweeping across the ground and up the building facades. The crowd below scatters out of the light.
----
-NEGATIVE:
-vegetation, blue sky, modern Earth city, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

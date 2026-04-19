@@ -1,7 +1,0 @@
-shot_id: shot_02
----
-PROMPT:
-the family stands together looking around calmly as dust and small debris begin to rise off the ground around them. The child holds the ball close.
----
-NEGATIVE:
-a calm scene with all objects resting firmly on the ground with no floating debris, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

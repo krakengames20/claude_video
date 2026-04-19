@@ -1,7 +1,0 @@
-shot_id: shot_22
----
-PROMPT:
-the drone sweeps slowly down the narrow alley, its searchlight beam sliding across the metal walls and ground, moving closer toward the recessed doorway where the cloaked man presses flat into the shadow
----
-NEGATIVE:
-vegetation, blue sky, modern firearms, relaxed pose, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

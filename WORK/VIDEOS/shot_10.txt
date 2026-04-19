@@ -1,7 +1,0 @@
-shot_id: shot_10
----
-PROMPT:
-he watches the plaza below, perfectly still. Then he exhales and makes a sudden sharp movement with his arms.
----
-NEGATIVE:
-vegetation, blue sky, modern firearms, guns, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

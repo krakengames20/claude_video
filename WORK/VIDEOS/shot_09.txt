@@ -1,7 +1,0 @@
-shot_id: shot_09
----
-PROMPT:
-she raises her hand in a measured gesture, speaking with conviction. The light catches her insignia pin.
----
-NEGATIVE:
-vegetation, blue sky, smiling broadly, casual clothing, photorealistic, live-action, spoken dialogue, talking, soft gradients, atmospheric haze, vegetation, blue sky, smooth digital rendering

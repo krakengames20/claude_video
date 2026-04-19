@@ -64,6 +64,10 @@ export GEMINI_API_KEY="..."
 gcloud auth application-default login
 ```
 
+## Post-production utilities
+
+`shared/video_utils.py` provides chunk, stitch, fade, and audio-overlay. `shared/generate_audio.py` generates SFX and dialogue via ElevenLabs. See `veo-3.1-director/SKILL.md` for usage.
+
 ## File layout you manage
 
 ```
