@@ -11,7 +11,14 @@ Follow this sequence. Each step calls a specific skill.
 3. **Chunk for Veo.** Invoke `veo-chunker` to map the shot intents to 4/6/8-second Veo-compatible chunks and pick a continuity workflow per shot.
 4. **Generate frames.** Invoke `nano-banana-imagegen` to generate the first-frame image for every shot. **Scene continuity: if consecutive shots share the same location/background, pass the previous approved frame as a style reference (`--style-ref`) so backgrounds stay locked. Only skip this when the camera switches to a different location or perspective (e.g., cutting to a sniper's perch).** Run image QA immediately.
 5. **Human frame approval gate.** Present all QA-passed frames to the user for review. **Do not proceed to video generation until the user explicitly approves the frames.** If the user requests changes, regenerate the affected frames and re-run QA.
-6. **Generate videos.** Invoke `veo-3.1-director` shot by shot. Every shot uses `image_to_video` — a base image is always mandatory. Before prompting, look at the frame, understand what's in it, and ask the user for prompt direction. Craft simple literal prompts (see Veo prompting rules below). Run video QA after each batch. Filter out defective clips and flag them for re-prompt.
+6. **Generate videos.** Invoke `veo-3.1-director` shot by shot. Three generation modes available — pick the right one per shot:
+   - **`image_to_video`** (default) — first frame only. Use for most shots.
+   - **`first_and_last_frame`** — first + last frame interpolation. Use when you need precise control over where the shot ends.
+   - **`extend_video`** — continue from the last second of a Veo-generated clip. Use for seamless speech/action continuity across 8s boundaries. Only available on full Veo 3.1 (not Lite).
+   
+   **Continuity chaining:** When consecutive shots need seamless transitions (e.g., a 30s speech chunked into 8s clips), extract the last frame of shot N (`shared/extract_last_frame.py`) and use it as the first frame of shot N+1. This works on all models including Lite.
+   
+   Before prompting, look at the frame, understand what's in it, and ask the user for prompt direction. Craft simple literal prompts (see Veo prompting rules below). Default generates 2 video variants per shot (`number_of_videos=2`). Run video QA after each batch. Filter out defective clips and flag them for re-prompt.
 7. **Deliver.** Present keeper clips with their shot IDs and the reject list with reasons.
 
 A single JSON file, `shot_list.json`, flows through every step. See `shared/shot-list-schema.json`. Read it before touching the pipeline.
@@ -100,19 +107,68 @@ Write frames and videos under a `work/` folder inside the user's project directo
 
 **Always attach a base image.** There is no text-only video generation. The code errors out without an image.
 
-**Always use `--backend vertex`.** Veo 3.1 is only available on Vertex AI, not Gemini API / AI Studio.
+**Default model is `veo-3.1-lite-generate-preview`.** Lite is <50% the cost of Veo 3.1 Fast with the same speed. Video extension (`extend_video`) automatically switches to `veo-3.1-generate-preview` since Lite doesn't support it.
+
+**Default generates 2 variants per shot.** `number_of_videos=2`. The best variant is picked after QA. Override with `--number-of-videos 1` for single generation or up to 4.
 
 ## Pipeline flow
 
-The full pipeline is documented as a Mermaid diagram in `shared/pipeline_flow_simple.mmd`. Read it to understand the flow. Key nodes:
+The full pipeline is documented as a Mermaid diagram in `shared/pipeline_flow_simple.mmd`. The diagram is embedded below for quick reference:
 
+```mermaid
+flowchart LR
+    H["fa:fa-user Human<br/>brief / feedback"] --> C["fa:fa-robot Claude<br/>reads shot_list.json<br/>+ config.py + STYLESHEET.md"]
+
+    C --> REFS{"Claude checks:<br/>char refs exist<br/>in WORK/FRAMES/REFS/?"}
+    REFS -- "No" --> P0["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>char portraits + style ref"]
+    P0 -- "saves to<br/>WORK/FRAMES/REFS/" --> REFS
+    REFS -- "Yes" --> P1
+
+    P1["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>storyboard frame<br/>+ style ref + char refs<br/>+ cfg.augment_prompt()"] --> QA1
+
+    QA1{"Image QA<br/><b>gemini-2.5-flash</b><br/>6 checks"}
+    QA1 -- "Fail" --> P1
+    QA1 -- "Warn" --> HUMAN_IMG
+    QA1 -- "Pass" --> HUMAN_IMG
+
+    HUMAN_IMG{"fa:fa-user HUMAN GATE<br/>User reviews all frames"}
+    HUMAN_IMG -- "Approved" --> PROMPT
+    HUMAN_IMG -- "Changes" --> P1
+
+    PROMPT["fa:fa-robot Claude crafts literal prompt<br/>intent → physical action<br/>situation THEN event"]
+
+    PROMPT --> MODE{"Generation<br/>mode?"}
+
+    MODE -- "first frame only" --> VEO_I2V["<b>image_to_video</b>"]
+    MODE -- "first + last frame" --> VEO_FLF["<b>first_and_last_frame</b>"]
+    MODE -- "extend video" --> VEO_EXT["<b>extend_video</b><br/><i>full Veo 3.1 only</i>"]
+
+    VEO_I2V --> SUBMIT
+    VEO_FLF --> SUBMIT
+
+    SUBMIT["<b>veo-3.1-lite-generate-preview</b><br/>720p, 16:9, 4/6/8s<br/>number_of_videos=2"]
+
+    VEO_EXT --> SUBMIT_EXT["<b>veo-3.1-generate-preview</b><br/>+7s per extension, up to 148s"]
+
+    SUBMIT --> SAVE
+    SUBMIT_EXT --> SAVE
+
+    SAVE["WORK/VIDEOS/shot_XX_v1.mp4<br/>shot_XX_v2.mp4 + .txt"] --> QA2
+
+    QA2{"Video QA<br/>4 axes + grade A-F"}
+    QA2 -- "A/B/C keep" --> GRADE["WORK/VIDEOS/{grade}/"]
+    QA2 -- "D/F reject" --> PROMPT
+
+    GRADE --> NEXT{"more shots?"}
+    NEXT -- "Yes" --> CONT{"Continuity<br/>needed?"}
+    CONT -- "Yes" --> EXTRACT["extract_last_frame.py<br/>last frame → first frame<br/>for next shot"]
+    EXTRACT --> P1
+    CONT -- "No" --> P1
+    NEXT -- "No" --> POST["Post-production<br/>chunk · stitch · fade · audio"]
+    POST --> OUT["fa:fa-film Deliver"]
 ```
-Human brief → Claude reads config → Check char refs → Nano Banana frames
-→ Image QA → Human approval gate → Claude crafts literal prompt (looks at
-frame + user direction → physical action → situation THEN event)
-→ Veo 3.1 image_to_video (base image always attached, --backend vertex)
-→ Video QA (grade A-F) → next shot or deliver
-```
+
+Key flow: Human brief → frames → image QA → human approval → Claude crafts literal prompt → choose generation mode → Veo generates 2 variants → video QA (grade A-F) → continuity extraction if needed → next shot or deliver.
 
 The Veo prompting step is where Claude adds value: translating the user's intent into a simple literal prompt that Veo can render. No auto-augmentation, no cinematography jargon, no describing the image back to Veo.
 

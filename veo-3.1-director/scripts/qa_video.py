@@ -152,17 +152,20 @@ def run_qa(video_path: Path, prompt: str) -> dict:
 
 
 def sort_to_grade_folder(video_path: Path, grade: str) -> Path:
-    """Rename the video in place with grade appended to the filename.
+    """Move the video into WORK/VIDEOS/{grade}/ subfolder.
 
-    The grade letter is appended to the stem — no subfolders:
-        shot_21.mp4  ->  shot_21_C.mp4
-        shot_22_run.mp4  ->  shot_22_run_D.mp4
+    The grade letter becomes the subfolder name:
+        WORK/videos/shot_01_v1.mp4  ->  WORK/videos/A/shot_01_v1.mp4
 
-    The original is renamed (not copied). All videos stay in WORK/VIDEOS/.
+    The original is moved (not copied). Prompt .txt sidecar is moved too if present.
     """
-    graded_name = f"{video_path.stem}_{grade.upper()}{video_path.suffix}"
-    dest = video_path.parent / graded_name
-    shutil.copy2(str(video_path), str(dest))
+    grade_dir = video_path.parent / grade.upper()
+    grade_dir.mkdir(parents=True, exist_ok=True)
+    dest = grade_dir / video_path.name
+    shutil.move(str(video_path), str(dest))
+    txt_sidecar = video_path.with_suffix(".txt")
+    if txt_sidecar.exists():
+        shutil.move(str(txt_sidecar), str(grade_dir / txt_sidecar.name))
     return dest
 
 
