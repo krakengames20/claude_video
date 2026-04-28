@@ -44,17 +44,19 @@ Decide per shot. This is the most important decision in the pipeline.
 
 2. **If the shot's emotional beat includes a camera-revealed transformation** (e.g., push-in from wide to close-up, 180-degree arc, reveal), set `continuity.workflow = "first_and_last_frame"`. Generate both frames with Nano Banana.
 
-3. **If the shot is a single composition that needs to look exactly right** (product shot, iconic frame, hero shot), set `continuity.workflow = "image_to_video"`. The first frame carries the quality bar.
+3. **If the shot is a single composition that needs to look exactly right** (product shot, iconic frame, hero shot), set `continuity.workflow = "image_to_video"`. The base image is the most significant factor for video quality — invest in frame quality here.
 
 4. **If the shot is atmospheric and standalone** (establishing, b-roll), use `image_to_video` with a storyboard frame to anchor the composition. Never generate without a reference image.
 
 ## Duration selector
 
+Prefer slow, controlled movement at any duration. If fast action is required, use 4s — shorter clips produce fewer artifacts from complex motion.
+
 | Shot nature | Pick |
 |---|---|
 | Atmospheric, sweeping, building tension | 8s |
 | Dialogue exchange (single line) | 6s |
-| Complex action with multiple objects in motion | 4s (longer raises artifact risk) |
+| Complex or fast action | 4s (longer raises artifact risk) |
 | Reveal / reaction | 4–6s |
 | Interpolation (first-and-last-frame) | 8s |
 
@@ -65,7 +67,6 @@ Record the chosen duration in `shot.duration_s`.
 Before saving, walk the shot list and enforce continuity:
 
 - **Character continuity:** any character appearing in 2+ shots must have a locked `reference_image_path` in `character_bible` and be referenced via `ingredients_to_video` in those shots.
-- **Screen direction:** if character A enters frame-right in shot N, they should exit frame-right in shot N+1 unless a cut break is intentional. Note this in `continuity.links_to_prev`.
 - **Style continuity:** every shot's `style_ambiance` must inherit from `project.style_bible`. If a shot deviates, it's a deliberate mood break — flag it in `continuity.links_to_prev`.
 
 ## Negative prompts

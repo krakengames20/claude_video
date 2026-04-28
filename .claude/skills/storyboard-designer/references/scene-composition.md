@@ -1,10 +1,14 @@
 # Scene composition reference
 
-Distilled from the project's scene-composition map. Use this to pick shot size, angle, movement, and depth from a scene's emotional goal.
+Use this to pick shot size, angle, movement, and depth from a scene's emotional goal.
+
+## AI-friendly composition
+
+AI video models handle slow movement, 1-2 subjects, and medium/full-body framing best. When designing shots, avoid crowds, small moving faces, and fast complex motion — these deform in generation. The base image quality matters more than the video prompt, so design shots whose frames will be strong.
 
 ## The governing idea
 
-Composition is not decoration. It controls attention, meaning, emotion, and clarity. Before any stylistic choice, answer: *what must the viewer see first, second, third?*
+Before any stylistic choice, answer: *what must the viewer see first, second, third?*
 
 ## Scene type → composition priorities
 
@@ -37,12 +41,14 @@ Composition is not decoration. It controls attention, meaning, emotion, and clar
 
 ## Movement logic
 
-| Intent | Camera move |
-|---|---|
-| Observational | locked or restrained |
-| Rising tension | slow push-in, tighter blocking, reduced negative space |
-| Chaos | disrupted framing, handheld, occlusion, broken sightlines |
-| Awe / discovery | dolly, crane, pivot, layered entry |
+AI models render slow, controlled movement best. Plan for slow motion by default.
+
+| Intent | Camera move | AI generation risk |
+|---|---|---|
+| Observational | locked or restrained | Low |
+| Rising tension | slow push-in, tighter blocking | Low |
+| Awe / discovery | slow dolly, pivot, layered entry | Medium |
+| Chaos | disrupted framing, handheld | High — avoid unless split into short 4s shots |
 
 ## Depth strategy
 
@@ -52,33 +58,14 @@ Composition is not decoration. It controls attention, meaning, emotion, and clar
 | Exploratory, immersive, relational | deep space |
 | Voyeurism, realism, layered scene | foreground obstruction |
 
-## Light & color jobs
+## Light & color
 
-Light does more than illuminate:
-- define subject
-- reveal form
-- set mood
-- separate planes
-- imply time or power
+Light defines subject, sets mood, separates planes. Color organizes hierarchy and signals temperature. Both serve the frame — and the frame drives video quality.
 
-Color does more than decorate:
-- organize hierarchy
-- signal temperature (warm/cold)
-- code factions/roles
-- create harmony or deliberate clash
+## Checklist before locking a shot
 
-## Fast checklist before locking a shot
-
-1. What is the first read? (in one second, what does the viewer see?)
-2. What is the eye path?
-3. Is balance symmetrical, asymmetrical, or deliberately unstable?
-4. How many planes of depth?
-5. What is light doing besides illumination?
-6. What color is doing besides decoration?
-7. What distracts? (remove anything competing that isn't paying rent)
-
-If any answer is "I don't know", the shot isn't ready.
-
-## One-line summary
-
-**Scene composition is the arrangement of visual elements in space *and time* so meaning evolves through framing, blocking, camera behavior, light, and continuity.**
+1. What does the viewer see first? (the "first read")
+2. Is the subject at medium or full-body scale? (avoid small faces)
+3. Are there 2 or fewer moving subjects?
+4. Is the planned motion slow and controlled?
+5. What distracts? (remove anything competing that isn't paying rent)

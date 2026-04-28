@@ -9,7 +9,7 @@ description: Turn a brainstorm into a structured shot list. Use when the user ha
 
 **Input:** a user brainstorm (free-form text, transcript, or conversation). Optionally a target duration and aspect ratio.
 
-**Transformation:** extract the dramatic question, identify beats using proven screenwriting frameworks (see `references/beat-frameworks.md`), then assign each beat a shot intent using scene-composition logic (see `references/scene-composition.md`).
+**Transformation:** extract the dramatic question, identify beats using proven screenwriting frameworks (see `.claude/skills/storyboard-designer/references/beat-frameworks.md`), then assign each beat a shot intent using scene-composition logic (see `.claude/skills/storyboard-designer/references/scene-composition.md`).
 
 **Output:** a `shot_list.json` file conforming to `shared/shot-list-schema.json`. At this stage, `cinematography`, `subject`, `action`, `context`, `style_ambiance` are populated. `continuity.workflow` is left empty — that's `veo-chunker`'s job.
 
@@ -42,12 +42,19 @@ For every beat, write one shot with:
 - `beat_role` — which beat this shot serves
 - `scene_type` — dialogue / action / reveal_suspense / atmospheric / transformation. Drives composition priorities.
 - `intent` — one sentence: what this shot must accomplish.
-- `cinematography` — chosen per scene_type using `references/scene-composition.md`. Do not default to "medium shot" — pick the shot size that serves the emotional beat.
+- `cinematography` — chosen per scene_type using `.claude/skills/storyboard-designer/references/scene-composition.md`. Prefer medium and full-body shots — AI generates these most consistently. Use close-ups for emotional beats, wide shots for establishing.
 - `subject`, `action`, `context`, `style_ambiance` — the four narrative fields. Inherit `style_ambiance` defaults from `project.style_bible`.
+
+**AI-friendly shot design (check before locking every shot):**
+- Max 1-2 moving subjects per shot. Avoid crowds and groups of small faces — they deform in generation.
+- Plan for slow, controlled motion. Fast complex action degrades in video generation — split into multiple shorter shots if needed.
+- One action per shot, or at most a simple two-step sequence. Don't stack events.
 
 ### Step 4 — Set global style bible
 
-Populate `project.style_bible` (visual style, color palette, lighting rules, mood) and `project.character_bible` (locked character descriptions). These are inherited into every shot to keep visual continuity across frames and clips.
+**Before writing the bible, check `input/` for user-provided references.** The `input/characters/` folder may contain character reference photos/art, and `input/locations/` may contain location references. Use these to ground character descriptions and inform visual style.
+
+Populate `project.style_bible` (visual style, color palette, lighting rules, mood) and `project.character_bible` (locked character descriptions). For each character, set `reference_image_path` to the user-provided image in `input/characters/` if one exists. These are inherited into every shot to keep visual continuity across frames and clips.
 
 **Rule:** character descriptions must be locked verbatim. If the protagonist is "a freckled woman in her 30s with a messy brown ponytail and a leather satchel", that exact string appears in every shot's `subject` field. Veo and Nano Banana drift without locked descriptors.
 

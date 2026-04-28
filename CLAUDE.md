@@ -9,7 +9,7 @@ Follow this sequence. Each step calls a specific skill.
 1. **Brainstorm + scene design consult.** Ask only the gap-closing questions. Never more than one question per turn. When you have enough, state back the premise and dramatic question in one sentence before proceeding.
 2. **Storyboard.** Invoke `storyboard-designer` to turn the brainstorm into an ordered list of beats and shot intents.
 3. **Chunk for Veo.** Invoke `veo-chunker` to map the shot intents to 4/6/8-second Veo-compatible chunks and pick a continuity workflow per shot.
-4. **Generate frames.** Invoke `nano-banana-imagegen` to generate the first-frame image for every shot. **Scene continuity: if consecutive shots share the same location/background, pass the previous approved frame as a style reference (`--style-ref`) so backgrounds stay locked. Only skip this when the camera switches to a different location or perspective (e.g., cutting to a sniper's perch).** Run image QA immediately.
+4. **Generate frames.** Invoke `nano-banana-imagegen` to generate the first-frame image for every shot. **Scene continuity: if consecutive shots share the same location/background, pass the previous approved frame as a style reference (`--style-ref`) so backgrounds stay locked. Only skip this when the camera switches to a different location or perspective.** Run image QA immediately.
 5. **Human frame approval gate.** Present all QA-passed frames to the user for review. **Do not proceed to video generation until the user explicitly approves the frames.** If the user requests changes, regenerate the affected frames and re-run QA.
 6. **Generate videos.** Invoke `veo-3.1-director` shot by shot. Three generation modes available — pick the right one per shot:
    - **`image_to_video`** (default) — first frame only. Use for most shots.
@@ -18,7 +18,7 @@ Follow this sequence. Each step calls a specific skill.
    
    **Continuity chaining:** When consecutive shots need seamless transitions (e.g., a 30s speech chunked into 8s clips), extract the last frame of shot N (`shared/extract_last_frame.py`) and use it as the first frame of shot N+1. This works on all models including Lite.
    
-   Before prompting, look at the frame, understand what's in it, and ask the user for prompt direction. Craft simple literal prompts (see Veo prompting rules below). Default generates 2 video variants per shot (`number_of_videos=2`). Run video QA after each batch. Filter out defective clips and flag them for re-prompt.
+   Before prompting, look at the frame, understand what's in it, and ask the user for prompt direction. Craft simple literal prompts (see Veo prompting rules in `.claude/skills/veo-3.1-director/SKILL.md`). Default generates 2 video variants per shot (`number_of_videos=2`). Run video QA after each batch. Filter out defective clips and flag them for re-prompt.
 7. **Deliver.** Present keeper clips with their shot IDs and the reject list with reasons.
 
 A single JSON file, `shot_list.json`, flows through every step. See `shared/shot-list-schema.json`. Read it before touching the pipeline.
@@ -55,9 +55,27 @@ Proceed silently when the user has given you:
 
 Nothing moves forward without passing QA.
 
-After image generation, call `nano-banana-imagegen/scripts/qa_image.py`. If any frame fails composition, regenerate before calling Veo.
+After image generation, run `.claude/skills/nano-banana-imagegen/scripts/qa_image.py`. If any frame fails composition, regenerate before calling Veo.
 
-After video generation, call `veo-3.1-director/scripts/qa_video.py`. Four axes: anatomical defects, lip-sync, prompt adherence, physics/continuity. Any axis = `fail` rejects the clip. Warns are advisory (keep=true). Videos are graded A-F and sorted into `work/videos/{grade}/` folders. All videos are always kept — the user deletes manually.
+After video generation, run `.claude/skills/veo-3.1-director/scripts/qa_video.py`. Four axes: anatomical defects, lip-sync, prompt adherence, physics/continuity. Any axis = `fail` rejects the clip. Warns are advisory (keep=true). Videos are graded A-F and sorted into `work/videos/{grade}/` folders. All videos are always kept — the user deletes manually.
+
+## Core prompting pillars (non-negotiable)
+
+The foundation of effective AI video is the base image — it matters more than the prompt. These pillars govern both storyboarding and prompting:
+
+1. **Image quality is king.** A great frame rescues a mediocre prompt. Nothing rescues a bad frame. The style, composition, and character identity all live in the image.
+2. **Be a director.** Specific physical actions, not abstract intent. "Looks around, turning head left and right" not "is surprised."
+3. **Keep it simple.** Max 1-2 characters and 1-2 actions per shot. One situation, then one thing changes. Don't stack events.
+4. **Prioritize slow movements.** AI handles slow, controlled motion far better than fast action. Use the word "slow" in prompts.
+5. **Reiterate key details.** Even if the camera angle is implied by the image, restate it plainly in the prompt (e.g., "over the shoulder shot").
+6. **Repeat critical constraints.** If something must hold (e.g., "static camera"), state it at both the start and end of the prompt.
+7. **Optimize subject matter.** Prefer medium and full-body shots. Avoid crowds and small moving faces — they deform. Close-ups only for emotional beats.
+
+**Don't auto-augment video prompts.** No `cfg.augment_prompt()` for video — the style lives in the image. **Don't describe the image back to Veo** — it can see it; describe what happens next.
+
+**Default model:** `veo-3.1-lite-generate-preview`. Default generates 2 variants per shot.
+
+Full prompting guide in `.claude/skills/veo-3.1-director/SKILL.md`.
 
 ## Environment
 
@@ -73,109 +91,46 @@ gcloud auth application-default login
 
 ## Post-production utilities
 
-`shared/video_utils.py` provides chunk, stitch, fade, and audio-overlay. `shared/generate_audio.py` generates SFX and dialogue via ElevenLabs. See `veo-3.1-director/SKILL.md` for usage.
+`shared/video_utils.py` provides chunk, stitch, fade, and audio-overlay. `shared/generate_audio.py` generates SFX and dialogue via ElevenLabs. See `.claude/skills/veo-3.1-director/SKILL.md` for usage.
 
 ## File layout you manage
 
 ```
-work/
-  shot_list.json            # the one source of truth
-  frames/                   # Nano Banana outputs, named shot_XX_first.png
-  videos/                   # Veo outputs, named shot_XX.mp4
-  qa/                       # QA reports per shot
+input/                                  # user-provided reference material (check before storyboarding)
+  characters/                           # character reference photos/art
+  locations/                            # location reference photos/art
+
+work/                                   # all generated outputs go here
+  shot_list.json                        # the one source of truth
+  frames/
+    shot_XX_first.png + .txt            # storyboard frames + prompt log
+    refs/
+      char_<id>.png                     # AI-generated character reference portraits
+    last/
+      shot_XX_last.png                  # extracted last frames for continuity
+  videos/
+    shot_XX_v1.mp4 + .txt              # Veo outputs + prompt log (v1/v2 when multiple variants)
+    A/ B/ C/ D/ F/                      # QA grade folders (A=best, F=worst; all kept)
+  qa/
+    shot_XX_image.json                  # image QA reports
+    shot_XX_video.json                  # video QA reports
+  audio/                                # ElevenLabs SFX and dialogue
 ```
 
-Write frames and videos under a `work/` folder inside the user's project directory. Do not scatter files.
-
-## Veo prompting rules (non-negotiable)
-
-**Veo is literal.** It renders physical actions, not abstract intent. Every prompt must describe what is visibly happening on screen.
-
-**Translate intent into physical action.** Before writing a prompt, think: "What is the physical manifestation of this intent? What would a camera actually see?" Surprise = characters looking around. Joy = laughing and reaching. Fear = gripping tighter and turning away. If you can't describe it as a body doing something, Veo can't render it.
-
-**Situation THEN event.** Every prompt has at most two parts: (1) what is happening, (2) one thing that changes. Never more than 1 starting situation + 1 new event per prompt.
-
-**Don't describe the image back to Veo.** The image is already attached — Veo can see it. Describe what happens next, not what's already there.
-
-**Don't auto-augment video prompts.** No `cfg.augment_prompt()` for video. The style lives in the image. Keep prompts short and action-focused.
-
-**Don't use cinematography jargon.** "Slow dolly push-in with shallow DOF" means nothing to Veo. Just describe what moves and what happens.
-
-**Max 2 moving subjects per shot.** Veo can't differentiate independent motion for 3+ subjects — they all move the same way. Focus each shot on 1–2 subjects; imply the rest via context or split across shots.
-
-**Steer misreadings.** If the image could be misinterpreted (e.g., dust around robots looks like destruction), add a steering word: "peacefully", "gently", "calmly".
-
-**Always attach a base image.** There is no text-only video generation. The code errors out without an image.
-
-**Default model is `veo-3.1-lite-generate-preview`.** Lite is <50% the cost of Veo 3.1 Fast with the same speed. Video extension (`extend_video`) automatically switches to `veo-3.1-generate-preview` since Lite doesn't support it.
-
-**Default generates 2 variants per shot.** `number_of_videos=2`. The best variant is picked after QA. Override with `--number-of-videos 1` for single generation or up to 4.
+Write frames and videos under the `work/` folder. Do not scatter files. Check `input/` for user-provided character and location references before storyboarding.
 
 ## Pipeline flow
 
-The full pipeline is documented as a Mermaid diagram in `shared/pipeline_flow_simple.mmd`. The diagram is embedded below for quick reference:
-
-```mermaid
-flowchart LR
-    H["fa:fa-user Human<br/>brief / feedback"] --> C["fa:fa-robot Claude<br/>reads shot_list.json<br/>+ config.py + STYLESHEET.md"]
-
-    C --> REFS{"Claude checks:<br/>char refs exist<br/>in WORK/FRAMES/REFS/?"}
-    REFS -- "No" --> P0["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>char portraits + style ref"]
-    P0 -- "saves to<br/>WORK/FRAMES/REFS/" --> REFS
-    REFS -- "Yes" --> P1
-
-    P1["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>storyboard frame<br/>+ style ref + char refs<br/>+ cfg.augment_prompt()"] --> QA1
-
-    QA1{"Image QA<br/><b>gemini-2.5-flash</b><br/>6 checks"}
-    QA1 -- "Fail" --> P1
-    QA1 -- "Warn" --> HUMAN_IMG
-    QA1 -- "Pass" --> HUMAN_IMG
-
-    HUMAN_IMG{"fa:fa-user HUMAN GATE<br/>User reviews all frames"}
-    HUMAN_IMG -- "Approved" --> PROMPT
-    HUMAN_IMG -- "Changes" --> P1
-
-    PROMPT["fa:fa-robot Claude crafts literal prompt<br/>intent → physical action<br/>situation THEN event"]
-
-    PROMPT --> MODE{"Generation<br/>mode?"}
-
-    MODE -- "first frame only" --> VEO_I2V["<b>image_to_video</b>"]
-    MODE -- "first + last frame" --> VEO_FLF["<b>first_and_last_frame</b>"]
-    MODE -- "extend video" --> VEO_EXT["<b>extend_video</b><br/><i>full Veo 3.1 only</i>"]
-
-    VEO_I2V --> SUBMIT
-    VEO_FLF --> SUBMIT
-
-    SUBMIT["<b>veo-3.1-lite-generate-preview</b><br/>720p, 16:9, 4/6/8s<br/>number_of_videos=2"]
-
-    VEO_EXT --> SUBMIT_EXT["<b>veo-3.1-generate-preview</b><br/>+7s per extension, up to 148s"]
-
-    SUBMIT --> SAVE
-    SUBMIT_EXT --> SAVE
-
-    SAVE["WORK/VIDEOS/shot_XX_v1.mp4<br/>shot_XX_v2.mp4 + .txt"] --> QA2
-
-    QA2{"Video QA<br/>4 axes + grade A-F"}
-    QA2 -- "A/B/C keep" --> GRADE["WORK/VIDEOS/{grade}/"]
-    QA2 -- "D/F reject" --> PROMPT
-
-    GRADE --> NEXT{"more shots?"}
-    NEXT -- "Yes" --> CONT{"Continuity<br/>needed?"}
-    CONT -- "Yes" --> EXTRACT["extract_last_frame.py<br/>last frame → first frame<br/>for next shot"]
-    EXTRACT --> P1
-    CONT -- "No" --> P1
-    NEXT -- "No" --> POST["Post-production<br/>chunk · stitch · fade · audio"]
-    POST --> OUT["fa:fa-film Deliver"]
-```
+See `shared/pipeline_flow_simple.mmd` for the full Mermaid diagram.
 
 Key flow: Human brief → frames → image QA → human approval → Claude crafts literal prompt → choose generation mode → Veo generates 2 variants → video QA (grade A-F) → continuity extraction if needed → next shot or deliver.
-
-The Veo prompting step is where Claude adds value: translating the user's intent into a simple literal prompt that Veo can render. No auto-augmentation, no cinematography jargon, no describing the image back to Veo.
 
 ## References
 
 - `shared/pipeline_flow_simple.mmd` — visual pipeline flow (Mermaid)
 - `shared/shot-list-schema.json` — the data contract
 - `shared/config.py` — style keywords, characters, locations lexicon
-- `nano-banana-imagegen/SKILL.md` — image prompting + QA
-- `veo-3.1-director/SKILL.md` — Veo prompting + QA
+- `.claude/skills/storyboard-designer/SKILL.md` — beat frameworks + shot intents
+- `.claude/skills/veo-chunker/SKILL.md` — Veo constraint fitting
+- `.claude/skills/nano-banana-imagegen/SKILL.md` — image prompting + QA
+- `.claude/skills/veo-3.1-director/SKILL.md` — Veo prompting + QA

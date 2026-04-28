@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python .claude/skills/*/scripts/*.py *)",
+      "Bash(python shared/*.py *)",
+      "Bash(ls *)",
+      "Bash(git *)",
+      "Bash(.venv/Scripts/python.exe .claude/skills/nano-banana-imagegen/scripts/generate_frame.py --help)",
+      "Bash(.venv/Scripts/python.exe .claude/skills/veo-3.1-director/scripts/generate_video.py --help)",
+      "Read(//c/Users/alain/.claude/plans/**)",
+      "Edit(/.claude/skills/veo-3.1-director/**)",
+      "Edit(/.claude/skills/storyboard-designer/**)",
+      "Edit(/.claude/skills/nano-banana-imagegen/**)",
+      "Edit(/.claude/skills/veo-chunker/**)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\alain\\.claude\\plans"
+    ]
+  }
+}

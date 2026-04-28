@@ -1,25 +1,23 @@
-# ── Project-specific content (not part of the reusable pipeline) ──
-WORK/
-Characters/
-Locations/
-story/
-add_shot*.py
-add_shots*.py
+# Generated outputs (directory structure committed via .gitkeep)
+work/**/*.png
+work/**/*.jpg
+work/**/*.mp4
+work/**/*.mp3
+work/**/*.wav
+work/**/*.json
+work/**/*.txt
 
-# ── Secrets & environment ──
+# Secrets & environment
 .env
 .env.*
 
-# ── Local IDE / tool settings ──
-.claude/
-.vscode/
-
-# ── Python ──
+# Python
 __pycache__/
 *.pyc
 .venv/
 
-# ── OS junk ──
+# IDE / OS
+.vscode/
 .DS_Store
 Thumbs.db
 desktop.ini

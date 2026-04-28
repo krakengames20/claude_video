@@ -1,159 +1,99 @@
-# Metal Moon - Visual Style Guide
+# Visual Style Guide
 
-## Core Art Style: Sgraffito Industrial Expressionism
+<!-- Customize this file for your project. Define your art style, color palette,
+     lighting approach, and rendering modes. The storyboard-designer and
+     nano-banana-imagegen skills reference this guide for visual consistency. -->
 
-### Technique
-**Sgraffito** is a technique where thick layers of paint are applied and then scraped away to reveal different colors and textures underneath. For Metal Moon, this translates into:
+## Core Art Style
 
-- Thick impasto paint layers scraped away to reveal metallic textures underneath
-- Bold, confident brushstrokes with aggressive energy
-- High contrast graphic quality that demands attention
-- Strong silhouettes that read clearly even at distance
-- Intentional texture that reinforces the metallic, industrial world
+<!-- Describe your project's signature visual technique. Examples:
+     - Sgraffito industrial expressionism (thick paint layers scraped to reveal texture)
+     - Watercolor storybook illustration
+     - Photoreal cinematic, 35mm film grain
+     - Flat vector illustration with bold outlines -->
 
-### Aesthetic Principles
+**Technique:** [Describe your art technique here]
 
-1. **Strong Silhouettes**: Characters and locations should be recognizable from their outline alone
-2. **Intentional Texture**: Every scraped mark, every brushstroke tells the story of TerraLuna's harsh metal environment
-3. **Less Visual Noise**: Simplified forms that focus on essential details, avoiding unnecessary decoration
-4. **Graphic Quality**: High contrast between light and dark, between smooth and textured
+**Aesthetic Principles:**
+1. [Principle 1 — e.g., strong silhouettes, minimal detail, etc.]
+2. [Principle 2]
+3. [Principle 3]
 
-### Color Palette
+## Color Palette
 
 **Base Colors:**
-- Industrial grays (multiple values from charcoal to light steel)
-- Deep shadows (near-black, no atmospheric softening)
-- Metallic undertones (rhodium silver, iron gray, titanium white)
+- [Primary base color range]
+- [Shadow treatment]
+- [Highlight treatment]
 
 **Accent Colors** (entity-specific):
-Each character and location has signature accent colors that distinguish them:
 
-#### Characters:
-- **Alastair Redhand**: Dried Blood Red and Rust Orange
-- **Liliane FoxKilo**: Rhodium Silver and Cold Blue
-- **Kess Brightshield**: Deep Cobalt Blue and Steel Gray
-- **Elder Kora Dustborn**: Desert Sand and Oxidized Copper
-- **Tarus Blackforge**: Industrial Iron and Forge Orange
-- **Syl Voidwalker**: Violet and Silver Shimmer
+### Characters:
+- **[Character 1]**: [accent color 1] and [accent color 2]
+- **[Character 2]**: [accent color 1] and [accent color 2]
 
-#### Locations:
-- **The Scar**: Amber Olivine and Rust Brown
-- **TrailBlazer Camp**: Desert Sand and Oxidized Copper
-- **Dust Desert**: Metallic Silver and Rust Red
-- **Administrative Hub**: Rhodium Silver and Cold Blue
+### Locations:
+- **[Location 1]**: [accent color 1] and [accent color 2]
+- **[Location 2]**: [accent color 1] and [accent color 2]
 
-### Texture Vocabulary
+## Texture Vocabulary
+
+<!-- Describe the surface treatments and visual textures in your world -->
 
 **Surface Treatments:**
-- Scratched metal (fine parallel lines revealing substrate)
-- Chipped paint (irregular edges exposing metal beneath)
-- Crystalline fractures (geometric break patterns)
-- Oxidized surfaces (rust blooms, verdigris)
-- Widmanstätten patterns (cross-hatched meteoritic metal etching)
-- Pallasite olivine (amber crystalline inclusions)
+- [Texture 1 — e.g., scratched metal, weathered wood, smooth glass]
+- [Texture 2]
+- [Texture 3]
 
-### Lighting Approach
+## Lighting Approach
 
-**No Atmospheric Diffusion:**
-TerraLuna has no atmosphere to scatter light, resulting in:
-- Stark, hard-edged shadows
-- No gradient between light and dark
-- Black sky even during "day"
-- Stars visible always
-- Extreme contrast between illuminated and shadowed areas
+<!-- Describe how light behaves in your world -->
+
+**Key Characteristics:**
+- [Light quality — e.g., hard-edged shadows, soft diffusion]
+- [Contrast level]
+- [Atmospheric effects]
 
 **Light Sources:**
-- Harsh artificial lighting (cold, clinical)
-- Olivine crystal glow (warm amber, organic)
-- Fire (impossibly rare and precious)
-- Gas giant reflection (dramatic, otherworldly)
+- [Primary light source]
+- [Secondary light source]
+- [Accent/practical lights]
 
-### Character-Specific Rendering
+## Character Rendering
 
-#### Reference Images (Clean Base)
-**Purpose**: Derivatives, VTT tokens, character identification
+### Reference Images (Clean Base)
+**Purpose**: Derivatives, tokens, character identification
 **Treatment:**
-- Softer sgraffito treatment - texture present but not obscuring
-- Even lighting reveals facial details, scars, expressions clearly
+- Even lighting reveals facial details clearly
 - Front-facing centered bust portrait
-- Direct eye contact with viewer
 - Character distinctly separated from background
-- Features clearly readable for easy identification
+- Features clearly readable for identification
 
-#### Dramatic Images (Full Style)
+### Dramatic Images (Full Style)
 **Purpose**: Publication, atmospheric storytelling, emotional impact
 **Treatment:**
-- Full aggressive sgraffito technique
+- Full art style technique applied
 - Dramatic lighting with deep shadows
 - Dynamic composition and viewing angles
 - Character integrated with environment
-- Maximum texture and expressionist energy
-- Emotional atmosphere prioritized over perfect clarity
 
-### Location-Specific Rendering
+## Location Rendering
 
-#### Worm's Eye View
-**Purpose**: Scene entry, establishing shots, convey scale and oppression
-**Camera:**
-- Extreme low-angle shot looking upward
-- 14mm ultra-wide angle lens effect
-- Camera at ground level or lower
+### Establishing View
+**Purpose**: Scene entry, atmosphere, scale
+- Wide angle, emphasize environment character
+- Include human-scale elements for reference
+- Strong mood and lighting
 
-**Composition:**
-- Foreground: Textured ground detail to anchor perspective
-- Midground: Human-scale elements for scale reference
-- Background: Towering vertical elements dominating frame
-- Deep depth of field maintaining sharpness throughout
+### Detail View
+**Purpose**: Intimate moments, tactical clarity
+- Tighter framing on key features
+- Clear spatial relationships
+- Readable detail level
 
-#### Cinematic View
-**Purpose**: Atmospheric establishing shots, narrative context
-**Camera:**
-- Eye-level or slightly elevated
-- 35mm standard lens (natural human perspective)
-- Traditional composition with horizon at thirds
+## Style Consistency Rules
 
-**Composition:**
-- Balanced framing showing environment character
-- Human figures for scale and context
-- Strong silhouettes against dramatic sky
-- Emphasize mood over technical accuracy
-
-### Background Treatment
-
-#### Characters:
-- Oxidized meteoric iron surface
-- Subtle geometric Widmanstätten pattern etching
-- Ambient warm glow from distant pallasite olivine clusters (golden-amber light)
-- Dark, atmospheric
-- Background does NOT obscure character
-- Provides context without dominating
-
-#### Locations:
-- TerraLuna's metal substrate visible
-- Black void sky with stars
-- Gas giant Typhon looming on horizon when relevant
-
-
-### Special Visual Elements
-
-**Metal Moon Geology:**
-- Widmanstätten patterns: Cross-hatched octahedral crystal structure visible in meteoritic iron
-- Pallasite olivine: Amber-green crystalline inclusions in iron matrix
-- Rhodium deposits: Silver-white metallic sheen (valuable, status symbol)
-- Rust blooms: Iron oxide creating orange-brown surface discoloration
-
-**Environmental Effects:**
-- Gravity anomalies: Objects suspended impossibly, dust swirling in wrong directions
-- Dust storms: Metallic particles creating silver-gray veils
-- Cold: Frost patterns on metal, breath clouds
-- Vacuum exposure: No wind-blown hair, no atmospheric haze
-
-
-### Style Consistency Rules
-
-1. **Always maintain strong silhouettes** - recognize characters from outline
-2. **Texture serves story** - every scrape shows TerraLuna's harsh environment
-3. **Respect the palette** - industrial grays + specific accents only
-5. **Metal dominates** - this is a metal moon, a lot of surfaces are metallic
-6. **Sgraffito is signature** - the scraped, layered technique defines the aesthetic
-
+1. **Maintain recognizable silhouettes** across all renders
+2. **Texture serves story** — visual choices reinforce narrative
+3. **Respect the palette** — base colors + entity-specific accents only
+4. **Art style is signature** — the technique defines the aesthetic

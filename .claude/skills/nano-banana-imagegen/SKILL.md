@@ -7,7 +7,7 @@ description: Generate and QA storyboard frames using Nano Banana Pro (gemini-3-p
 
 ## Role in the pipeline
 
-Frames produced here feed Veo as first-frame, last-frame, or ingredient references. If the frame is wrong, the video will be wrong — image QA is not optional.
+**Image quality is the single most impactful factor for video output.** A great frame rescues a mediocre video prompt; nothing rescues a bad frame. Frames produced here feed Veo as first-frame, last-frame, or ingredient references — image QA is not optional.
 
 ## Input / transformation / output
 
@@ -27,56 +27,59 @@ Requires either `GEMINI_API_KEY` in env or gcloud ADC with Vertex AI.
 
 Model: `gemini-3-pro-image-preview` (Nano Banana Pro). Location for Vertex AI: `global`.
 
-## The two pillars of visual consistency
+## Ingredients to image — multi-reference at frame generation
 
-### 1. Style reference image (controls look and feel)
+**Pass all visual ingredients at the image generation step, not at video generation.** Nano Banana handles multi-reference input (style + characters + locations) far better than Veo does. A frame built from rich ingredients produces a strong base image — and the base image is the single most significant factor for video quality. Trying to inject character consistency or style at the video step produces worse results.
 
-**Always pass a style reference image.** Without one, outputs are generic and cartoony. The style ref image is the single most impactful lever for visual consistency — it anchors painterly quality, color grading, texture, and detail level.
+### The ingredients
 
-Set `project.style_reference_image` in `shot_list.json`. The script reads it automatically. Override with `--style-ref <path>` on the CLI.
+1. **Style reference image** — controls look and feel. Without one, outputs are generic and cartoony. Set `project.style_reference_image` in `shot_list.json` or override with `--style-ref <path>`.
 
-### 2. Character reference images (controls identity)
+2. **Character reference images** — controls identity. Without them, the model reinvents faces, builds, and clothing every frame. The script auto-resolves character refs from `character_bible` entries. Override with `--char-ref <path>`.
 
-**Always pass character reference portraits when generating storyboard frames.** Without them, the model reinvents character faces, builds, and clothing in every frame, breaking consistency across shots.
+3. **Location reference images** — controls environment. Check `input/locations/` for user-provided location references. Use as `--style-ref` when the location matters more than the project-level style.
 
-The script auto-resolves character refs: it matches `character_bible` entries against the shot's `subject` field and includes any matching `reference_image_path` portraits. Override with `--char-ref <path>` on the CLI, or disable with `--no-auto-char-refs`.
+### Where ingredients come from
+
+- **User-provided references** live in `input/characters/` and `input/locations/` — check these first
+- **AI-generated character portraits** live in `work/frames/refs/` — generated once, reused everywhere
+- **Previous approved frames** serve as style refs for scene continuity (image-1 rule)
 
 ## The correct generation order
 
 This order is non-negotiable. Skipping steps causes downstream drift.
 
 ```
-1. Generate character reference portraits (with style ref only)
-   └── These are the identity anchors. Grey backdrop, full-body, neutral pose.
+1. Generate character reference portraits (with style ref + input/characters/ refs)
+   └── Identity anchors. Grey backdrop, full-body, neutral pose.
    └── Generated ONCE, then reused as input for all storyboard frames.
 
-2. Generate storyboard frames (with style ref + character refs)
-   └── Each frame receives: style ref image + character ref portraits for
-       characters appearing in that shot + the text prompt.
-   └── This ensures every frame has consistent characters AND consistent style.
+2. Generate storyboard frames (with ALL ingredients: style ref + character refs + location refs)
+   └── Each frame receives every available ingredient for that shot.
+   └── This is where consistency is locked — not at video generation.
 
-3. Generate videos (with storyboard frame as Veo reference)
-   └── The approved storyboard frame feeds Veo as a reference image,
-       anchoring composition, physics, and visual style in the video.
+3. Generate videos (with approved storyboard frame as Veo's reference)
+   └── The frame carries style, composition, and identity into the video.
+   └── Veo's job is motion, not identity or style.
 ```
 
 ## CLI reference
 
 ```bash
 # Character reference portrait (style ref auto-loaded from project config)
-python scripts/generate_frame.py \
+python .claude/skills/nano-banana-imagegen/scripts/generate_frame.py \
     --character-id char_father \
     --shot-list work/shot_list.json \
     --out work/frames/refs/char_father.png
 
 # Storyboard frame (style ref + character refs auto-loaded)
-python scripts/generate_frame.py \
+python .claude/skills/nano-banana-imagegen/scripts/generate_frame.py \
     --shot-id shot_01 \
     --shot-list work/shot_list.json \
     --out work/frames/shot_01_first.png
 
 # Manual overrides
-python scripts/generate_frame.py \
+python .claude/skills/nano-banana-imagegen/scripts/generate_frame.py \
     --shot-id shot_01 \
     --shot-list work/shot_list.json \
     --style-ref path/to/style.jpg \
@@ -87,7 +90,7 @@ python scripts/generate_frame.py \
 
 ## How to prompt Nano Banana
 
-Nano Banana responds best to descriptive, concrete prompts. Not lists of adjectives — sentences that describe a scene.
+Descriptive, concrete prompts — sentences that describe a scene, not lists of adjectives. Prefer medium and full-body compositions — these generate the most consistent video downstream.
 
 ### The prompt pattern
 
@@ -101,19 +104,17 @@ The script automatically prepends multi-modal instructions when reference images
 - Style refs: "Match the visual style, texture, and rendering technique..."
 - Character refs: "Preserve their face, build, skin tone, hair, and clothing exactly as shown..."
 
-### What to include in the text prompt
+### What to include
 
 - **Locked character description verbatim.** Copy-paste from `character_bible`. Even with character ref images, the text reinforces identity.
 - **Specific nouns, not categories.** "Bulky 1980s beige computer with a green monochrome CRT" beats "old computer".
 - **Light source + quality.** "Lit from above by cold fluorescents" beats "bright lighting".
-- **Style terms in text too.** Even with a style ref image, include "sgraffito", "heavy painterly texture", "impasto brushwork" to reinforce.
 
 ### What to leave out
 
 - Multiple conflicting styles. The style ref image IS the style — text reinforces it.
-- "Photoreal" or "photorealistic" — unless the project explicitly wants that.
 - Vague mood words alone without concrete visual cues.
-- Camera gear name-dropping beyond shot basics.
+- "Photoreal" or "photorealistic" — unless the project explicitly wants that.
 
 ## Scene background continuity (image−1 rule)
 
@@ -122,19 +123,19 @@ When generating sequential frames in the same scene, **pass the previous approve
 **Rule:** If the new shot shares the same location and camera perspective as the previous shot, reuse image−1 (the frame just generated/approved for that scene) as `--style-ref`. This replaces the project-level style ref for that call.
 
 **When to skip:** When the camera cuts to a different location or a fundamentally different perspective within the scene. Examples:
-- Shot 08 (FoxKilo at podium, wide) → Shot 09 (FoxKilo close-up, same podium) → **reuse 08 as style-ref for 09** (same background, tighter crop)
-- Shot 09 (FoxKilo at podium) → Shot 10 (Alastair on walkway above) → **don't reuse** (different location/perspective)
-- Shot 11 (FoxKilo hit, at podium) → Shot 12 (Kess rescues FoxKilo, same platform) → **reuse 11 as style-ref for 12** (same background)
+- Shot 03 (speaker at podium, wide) → Shot 04 (speaker close-up, same podium) → **reuse 03 as style-ref for 04** (same background, tighter crop)
+- Shot 04 (speaker at podium) → Shot 05 (antagonist on rooftop above) → **don't reuse** (different location/perspective)
+- Shot 06 (speaker falls, at podium) → Shot 07 (ally rescues speaker, same platform) → **reuse 06 as style-ref for 07** (same background)
 
 **CLI example:**
 ```bash
-# Shot 09 reuses shot 08's approved frame as style ref
-python scripts/generate_frame.py \
-    --shot-id shot_09 \
+# Shot 04 reuses shot 03's approved frame as style ref
+python .claude/skills/nano-banana-imagegen/scripts/generate_frame.py \
+    --shot-id shot_04 \
     --shot-list work/shot_list.json \
-    --style-ref work/frames/shot_08_first.png \
-    --char-ref work/frames/refs/liliane_foxkilo.jpg \
-    --out work/frames/shot_09_first.png
+    --style-ref work/frames/shot_03_first.png \
+    --char-ref work/frames/refs/char_speaker.jpg \
+    --out work/frames/shot_04_first.png
 ```
 
 ## Generation flow (what the agent does)
@@ -142,8 +143,8 @@ python scripts/generate_frame.py \
 1. **Check character refs exist.** If `work/frames/refs/` is empty or missing characters, generate character portraits first (step 1 in the generation order above).
 2. Read the shot from `shot_list.json`.
 3. **Determine style ref.** If this shot continues the same scene/location as the previous shot, use the previous approved frame as `--style-ref` (image−1 rule). Otherwise use the project-level style ref.
-4. Run `generate_frame.py` with `--shot-id` (see CLI reference above). Character refs auto-resolve.
-5. Run `qa_image.py` with `--image` and `--shot-id`.
+4. Run `.claude/skills/nano-banana-imagegen/scripts/generate_frame.py` with `--shot-id` (see CLI reference above). Character refs auto-resolve.
+5. Run `.claude/skills/nano-banana-imagegen/scripts/qa_image.py` with `--image` and `--shot-id`.
 6. If QA fails, read the report, amend the prompt, re-run step 4. Max 3 retries.
 
 ## Rate limits

@@ -1,6 +1,6 @@
 # Image prompt patterns for Nano Banana
 
-Concrete patterns that work well with Gemini 2.5 Flash Image (model ID `gemini-2.5-flash-image-preview`). Use these as templates; fill in the bracketed fields from the shot JSON.
+Image quality drives video quality — the base frame matters more than the video prompt. Use these patterns as templates; fill in the bracketed fields from the shot JSON.
 
 ## Pattern A — Standard shot frame
 
@@ -60,17 +60,15 @@ The scene bible and locked subject descriptor ensure consistency. Feed both to V
 
 ## Do
 
-- Copy the locked character description verbatim.
-- Name specific materials, eras, brands when relevant ("beige 1980s CRT monitor", "raw concrete wall").
+- Copy the locked character description verbatim — "a woman" drifts, "a freckled woman in her 30s with a messy brown ponytail" locks.
+- Name specific materials, eras, brands ("beige 1980s CRT monitor", "raw concrete wall").
 - State the light source and quality ("hard backlight", "soft diffused daylight from camera left").
-- Specify a single visual style ("35mm film grain", "hand-painted gouache", "photoreal cinematic").
 
 ## Don't
 
-- Stack styles ("anime meets Baroque meets cyberpunk").
-- Use "no X" phrasing (Nano Banana sometimes renders the negated thing). Describe the scene affirmatively.
-- Leave characters vague. "A woman" → drift. "A freckled woman in her 30s with a messy brown ponytail" → lock.
-- Over-specify unnecessary gear. Lens family (wide-angle, macro, shallow DOF) helps; camera model names rarely do.
+- Stack styles ("anime meets Baroque meets cyberpunk"). One coherent style.
+- Use "no X" phrasing — Nano Banana sometimes renders the negated thing. Describe affirmatively.
+- Leave subjects vague or at small scale — prefer medium/full-body framing for downstream video quality.
 
 ## Iteration loop
 

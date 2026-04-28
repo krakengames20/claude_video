@@ -16,7 +16,7 @@ Takes approved storyboard frames and produces video clips. Each clip is QA'd aga
 First frame only. The base image sets the scene; the prompt describes what happens next.
 
 ```bash
-python scripts/generate_video.py \
+python .claude/skills/veo-3.1-director/scripts/generate_video.py \
     --shot-id shot_01 \
     --shot-list work/shot_list.json \
     --out work/videos/ \
@@ -29,10 +29,10 @@ python scripts/generate_video.py \
 Both first and last frame images. Veo interpolates the motion between them. Use when you need precise control over where the shot ends — e.g., a character must reach a specific position.
 
 ```bash
-python scripts/generate_video.py \
+python .claude/skills/veo-3.1-director/scripts/generate_video.py \
     --shot-id shot_02 \
     --shot-list work/shot_list.json \
-    --last-frame WORK/FRAMES/LAST/shot_01_last.png \
+    --last-frame work/frames/last/shot_01_last.png \
     --out work/videos/ \
     --backend vertex \
     --prompt-override "gravity shifts and objects float upward"
@@ -45,7 +45,7 @@ Continue from the last second of a Veo-generated video. Veo reads the final 24 f
 **Only available on Veo 3.1 / 3.1 Fast — NOT on Veo 3.1 Lite.** The script automatically uses the full model (`veo-3.1-generate-preview`) for extension, regardless of the default model setting.
 
 ```bash
-python scripts/generate_video.py \
+python .claude/skills/veo-3.1-director/scripts/generate_video.py \
     --shot-id shot_02 \
     --shot-list work/shot_list.json \
     --extend-video work/videos/shot_01.mp4 \
@@ -105,47 +105,29 @@ All three return `list[Path]` — the saved video file paths.
 
 ## How to prompt Veo 3.1
 
-**Veo is literal.** It does not interpret abstract intent — it renders physical actions. The prompt must describe what is visibly happening on screen, not what the audience should feel.
+The base image is the most significant factor — it carries style, composition, and character identity. The prompt's job is to describe what happens next, simply and literally.
 
-### The core rule: translate intent into physical action
+### Core rules
 
-Before writing a prompt, ask yourself:
+1. **Be a director.** Translate intent into physical action. "The family looks around, turning heads left and right" not "the family is shocked." Every word should describe something visible on screen.
+2. **Keep it simple.** One situation, then one thing changes. Max 1-2 characters and 1-2 actions per prompt. Veo handles simple sequences well and complex ones badly.
+3. **Prioritize slow movement.** Use the word "slow" — AI renders controlled motion far better than fast action.
+4. **Reiterate shot framing.** Even if the image implies the angle, restate it plainly: "over the shoulder shot", "medium shot". Skip technical jargon ("shallow DOF dolly push-in").
+5. **Repeat critical constraints.** If "static camera" or "slow" matters, state it at both the start and end of the prompt.
+6. **Don't describe the image back.** Veo can see it. Don't restate characters in detail — say "the man" or "the family". Don't auto-augment with `cfg.augment_prompt()`.
+7. **Optimize subjects.** Prefer medium/full-body framing. Avoid crowds and small moving faces — they deform. 3+ moving subjects all move identically.
 
-> "What is the physical manifestation of this scene's intent? How do I translate the idea into something a literal video model will understand?"
+| Abstract (bad) | Physical (good) |
+|---|---|
+| "the family is shocked" | "the family looks around slowly, turning their heads left and right" |
+| "gravity begins to weaken" | "small objects and dust start floating upward slowly" |
 
-| Intent | Bad prompt (abstract) | Good prompt (physical) |
-|--------|----------------------|----------------------|
-| Characters are surprised | "the family is shocked by the gravity event" | "the family looks around repeatedly, turning their heads left and right, trying to understand what is happening" |
-| City is peaceful | "a peaceful industrial city" | "robots and drones move about peacefully. The robots with drills move forward around the city while drones fly about" |
-| Gravity is failing | "gravity begins to weaken" | "small objects and dust start floating upward slowly, as if in outer space" |
-| A moment of joy | "the child feels happy" | "the child laughs and reaches toward a ball floating past her face" |
+### Before prompting each shot
 
-### Prompt structure: situation THEN event
-
-Every prompt has at most two parts:
-
-1. **Starting situation** — what is happening at the start
-2. **New event** — one thing that changes
-
-Never pack more than one situation + one event into a single prompt. Veo handles simple sequences well and complex ones badly.
-
-### What NOT to do
-
-- **Don't auto-augment.** No `cfg.augment_prompt()` for video. The style is in the image already.
-- **Don't describe the image back to Veo.** It can see the image. Describe what happens next.
-- **Don't stack multiple events.** "A happens, then B happens, then C happens" = bad.
-- **Don't use cinematography jargon in prompts.** "Slow dolly push-in with shallow DOF" means nothing to Veo. Just say what moves.
-- **Don't describe characters in detail.** The image carries their appearance. Say "the man" or "the family", not their full description.
-- **Max 2 moving subjects per shot.** Veo renders 3+ subjects with identical motion — they all move the same direction or clump together.
-
-### Claude's role before prompting
-
-Before generating video for a shot, Claude must:
-
-1. **Look at the storyboard frame** — read the image to understand composition, characters present, environment, lighting.
-2. **Understand the shot intent** — what should change between start and end of the clip.
-3. **Ask the user for prompt direction** — the user provides the key idea or action.
-4. **Craft a simple literal prompt** — translate the user's direction into physical actions Veo can render.
+1. Look at the storyboard frame — understand what's in it.
+2. Understand the shot intent — what changes.
+3. Ask the user for prompt direction.
+4. Craft a simple literal prompt from their direction.
 
 ## Parameter defaults
 
@@ -174,7 +156,7 @@ Each gets a matching `.txt` prompt file. When `number_of_videos=1`, no suffix is
 
 ## Video QA rubric — the four reject axes
 
-Run `qa_video.py` after every clip. Four axes:
+Run `.claude/skills/veo-3.1-director/scripts/qa_video.py` after every clip. Four axes:
 
 1. **Anatomical integrity.** Hands, faces, limbs. No morphing, extra fingers, face melting.
 2. **Lip-sync.** Only when dialogue is present. Mouth movement must match speech.
@@ -185,7 +167,7 @@ Any axis = `fail` → clip rejected. Axis = `warn` → surface to user, don't au
 
 ## QA grading
 
-Videos are graded A-F and copied to `WORK/VIDEOS/{grade}/`:
+Videos are graded A-F and copied to `work/videos/{grade}/`:
 
 | Grade | Criteria | keep |
 |-------|----------|------|
@@ -218,7 +200,7 @@ py -3 shared/video_utils.py audio-overlay <video> <audio> [--volume 0.5] [--offs
 # Single video
 py -3 shared/extract_last_frame.py --video work/videos/shot_01.mp4 --out work/frames/last/shot_01_last.png
 
-# By shot ID (auto-finds video in WORK/VIDEOS/ tree)
+# By shot ID (auto-finds video in work/videos/ tree)
 py -3 shared/extract_last_frame.py --shot-id shot_01
 
 # Batch: all videos in a directory
@@ -233,8 +215,8 @@ py -3 shared/extract_last_frame.py --video work/videos/shot_01.mp4 --offset 2
 Requires `ELEVENLABS_API_KEY` in `.env`.
 
 ```bash
-py -3 shared/generate_audio.py sfx "metallic wind on a barren moon" --duration 8 --out WORK/AUDIO/ambient.mp3
-py -3 shared/generate_audio.py tts "Send drones now." --voice "George" --out WORK/AUDIO/kess_line.mp3
+py -3 shared/generate_audio.py sfx "metallic wind on a barren moon" --duration 8 --out work/audio/ambient.mp3
+py -3 shared/generate_audio.py tts "Send drones now." --voice "George" --out work/audio/kess_line.mp3
 py -3 shared/generate_audio.py voices   # list available voices
 ```
 

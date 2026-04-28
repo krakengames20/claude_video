@@ -1,56 +1,53 @@
 flowchart LR
     H["fa:fa-user Human<br/>brief / feedback"] --> C["fa:fa-robot Claude<br/>reads shot_list.json<br/>+ config.py + STYLESHEET.md"]
 
-    C --> REFS{"Claude checks:<br/>char refs exist<br/>in WORK/FRAMES/REFS/?"}
-    REFS -- "No" --> P0["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>char portraits + style ref<br/>from Locations/.../cinematic.jpg"]
-    P0 -- "saves to<br/>WORK/FRAMES/REFS/" --> REFS
+    C --> REFS{"Claude checks:<br/>char refs exist<br/>in work/frames/refs/?"}
+    REFS -- "No" --> P0["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>char portraits + style ref"]
+    P0 -- "saves to<br/>work/frames/refs/" --> REFS
     REFS -- "Yes" --> P1
 
     P1["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>storyboard frame<br/>+ style ref + char refs<br/>+ cfg.augment_prompt()"] --> QA1
 
     QA1{"Image QA<br/><b>gemini-2.5-flash</b><br/>6 checks"}
-    QA1 -- "Fail<br/>(intent/must-show/<br/>character)" --> P1
-    QA1 -- "Warn<br/>(composition/style)" --> HUMAN_IMG
+    QA1 -- "Fail" --> P1
+    QA1 -- "Warn" --> HUMAN_IMG
     QA1 -- "Pass" --> HUMAN_IMG
 
-    HUMAN_IMG{"fa:fa-user HUMAN GATE<br/>User reviews<br/>all frames"}
+    HUMAN_IMG{"fa:fa-user HUMAN GATE<br/>User reviews all frames"}
     HUMAN_IMG -- "Approved" --> PROMPT
-    HUMAN_IMG -- "Changes<br/>requested" --> P1
+    HUMAN_IMG -- "Changes" --> P1
 
-    PROMPT["fa:fa-robot Claude<br/>1. looks at frame<br/>2. user gives prompt direction<br/>3. translates intent →<br/>physical action<br/>4. situation THEN event"]
+    PROMPT["fa:fa-robot Claude crafts literal prompt<br/>intent → physical action<br/>situation THEN event<br/>slow movement preferred"]
 
     PROMPT --> MODE{"Generation<br/>mode?"}
 
-    MODE -- "first frame<br/>only" --> VEO_I2V["<b>image_to_video</b><br/>first frame attached<br/>prompt = what happens next"]
-    MODE -- "first + last<br/>frame" --> VEO_FLF["<b>first_and_last_frame</b><br/>both frames attached<br/>prompt = the transition"]
-    MODE -- "extend<br/>video" --> VEO_EXT["<b>extend_video</b><br/>source video attached<br/>continues from last 1s<br/><i>full Veo 3.1 only</i>"]
+    MODE -- "first frame only" --> VEO_I2V["<b>image_to_video</b>"]
+    MODE -- "first + last frame" --> VEO_FLF["<b>first_and_last_frame</b>"]
+    MODE -- "extend video" --> VEO_EXT["<b>extend_video</b><br/><i>full Veo 3.1 only</i>"]
 
     VEO_I2V --> SUBMIT
     VEO_FLF --> SUBMIT
 
-    SUBMIT["<b>veo-3.1-lite-generate-preview</b><br/>Vertex AI<br/>720p, 16:9, 4/6/8s<br/>number_of_videos=2"]
+    SUBMIT["<b>veo-3.1-lite-generate-preview</b><br/>720p, 16:9, 4/6/8s<br/>number_of_videos=2"]
 
-    VEO_EXT --> SUBMIT_EXT["<b>veo-3.1-generate-preview</b><br/>Vertex AI<br/>+7s per extension<br/>up to 20x = 148s"]
+    VEO_EXT --> SUBMIT_EXT["<b>veo-3.1-generate-preview</b><br/>+7s per extension, up to 148s"]
 
     SUBMIT --> SAVE
     SUBMIT_EXT --> SAVE
 
-    SAVE["Saves:<br/>WORK/VIDEOS/shot_XX_v1.mp4<br/>WORK/VIDEOS/shot_XX_v2.mp4<br/>+ .txt prompt files"]
+    SAVE["work/videos/shot_XX_v1.mp4<br/>shot_XX_v2.mp4 + .txt"] --> QA2
 
-    SAVE --> QA2{"Video QA<br/><b>gemini-2.5-flash</b><br/>4 axes + grade A-F"}
-    QA2 -- "A/B/C = keep" --> GRADE["Copies to<br/>WORK/VIDEOS/{grade}/"]
-    QA2 -- "D/F = reject<br/>retry up to 3x" --> PROMPT
+    QA2{"Video QA<br/><b>gemini-2.5-flash</b><br/>4 axes + grade A-F"}
+    QA2 -- "A/B/C keep" --> GRADE["work/videos/{grade}/"]
+    QA2 -- "D/F reject" --> PROMPT
 
-    GRADE --> NEXT{"Claude:<br/>more shots?"}
+    GRADE --> NEXT{"more shots?"}
     NEXT -- "Yes" --> CONT{"Continuity<br/>needed?"}
-    CONT -- "Yes" --> EXTRACT["fa:fa-scissors extract_last_frame.py<br/>last frame of shot N →<br/>first frame of shot N+1<br/><i>shared/extract_last_frame.py</i>"]
+    CONT -- "Yes" --> EXTRACT["extract_last_frame.py<br/>last frame → first frame<br/>for next shot"]
     EXTRACT --> P1
     CONT -- "No" --> P1
-    NEXT -- "No" --> POST["fa:fa-scissors Post-production<br/>chunk · stitch · fade<br/>audio-overlay<br/><i>shared/video_utils.py</i>"]
-
-    POST --> AUDIO["fa:fa-volume-up Audio gen<br/>SFX · TTS<br/>ElevenLabs API<br/><i>shared/generate_audio.py</i>"]
-
-    AUDIO --> OUT["fa:fa-film Deliver<br/>keepers.json<br/>+ grade folders<br/>+ reject list"]
+    NEXT -- "No" --> POST["Post-production<br/>chunk · stitch · fade · audio"]
+    POST --> OUT["fa:fa-film Deliver"]
 
     %% ── Node styles ──
     classDef human fill:#4a9eff,color:#fff,stroke:#2d7ad4,stroke-width:2px
@@ -70,19 +67,19 @@ flowchart LR
     class VEO_I2V,VEO_FLF,SUBMIT veo
     class VEO_EXT,SUBMIT_EXT veoExt
     class QA1,QA2 qa
-    class SAVE,GRADE,POST,AUDIO,OUT output
+    class SAVE,GRADE,POST,OUT output
     class REFS,MODE,CONT decision
     class HUMAN_IMG gate
     class EXTRACT continuity
 
     %% ── Arrow colors ──
-    %% Red = fail / no / reject / changes requested
+    %% Red = fail / reject / changes
     linkStyle 2 stroke:#e74c3c,stroke-width:2px
     linkStyle 6 stroke:#e74c3c,stroke-width:2px
     linkStyle 10 stroke:#e74c3c,stroke-width:2px
     linkStyle 19 stroke:#e74c3c,stroke-width:2px
 
-    %% Green = yes / pass / approved / keep
+    %% Green = pass / approved / keep
     linkStyle 3 stroke:#2ecc71,stroke-width:2px
     linkStyle 4 stroke:#2ecc71,stroke-width:2px
     linkStyle 8 stroke:#2ecc71,stroke-width:2px
@@ -92,7 +89,7 @@ flowchart LR
     linkStyle 24 stroke:#2ecc71,stroke-width:2px
     linkStyle 25 stroke:#2ecc71,stroke-width:2px
 
-    %% Orange = warn / loop
+    %% Orange = warn
     linkStyle 7 stroke:#f39c12,stroke-width:2px
 
     %% Cyan = continuity path

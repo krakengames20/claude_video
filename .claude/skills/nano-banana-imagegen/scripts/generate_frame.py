@@ -29,8 +29,10 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-# Add shared/ to path for config import
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "shared"))
+_root = Path(__file__).resolve().parent
+while not (_root / "CLAUDE.md").exists() and _root != _root.parent:
+    _root = _root.parent
+sys.path.insert(0, str(_root / "shared"))
 import config as cfg
 
 load_dotenv()
