@@ -17,6 +17,10 @@ __pycache__/
 *.pyc
 .venv/
 
+# User project content — added per-project, not part of the template
+input/characters/*/
+input/locations/*/
+
 # IDE / OS
 .vscode/
 .DS_Store
