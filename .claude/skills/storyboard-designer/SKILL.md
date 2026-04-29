@@ -11,7 +11,7 @@ description: Turn a brainstorm into a structured shot list. Use when the user ha
 
 **Transformation:** extract the dramatic question, identify beats using proven screenwriting frameworks (see `.claude/skills/storyboard-designer/references/beat-frameworks.md`), then assign each beat a shot intent using scene-composition logic (see `.claude/skills/storyboard-designer/references/scene-composition.md`).
 
-**Output:** a `shot_list.json` file conforming to `shared/shot-list-schema.json`. At this stage, `cinematography`, `subject`, `action`, `context`, `style_ambiance` are populated. `continuity.workflow` is left empty — that's `veo-chunker`'s job.
+**Output:** per-beat JSON files under `work/beats/` plus a `work/project.json` with shared style/character config. Each beat file contains `cinematography`, `subject`, `action`, `context`, `style_ambiance`. `continuity.workflow` is left empty — that's `veo-chunker`'s job.
 
 ## How to run it
 

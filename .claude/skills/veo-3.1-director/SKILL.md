@@ -59,7 +59,7 @@ python .claude/skills/veo-3.1-director/scripts/generate_video.py \
 For seamless transitions on Veo 3.1 Lite (which lacks video extension), use the last-frame extraction workflow:
 
 1. Generate shot N with `image_to_video`
-2. Extract the last frame: `python shared/extract_last_frame.py --video work/videos/shot_N.mp4 --out work/frames/last/shot_N_last.png`
+2. Extract the last frame: `python .claude/skills/file-ops/scripts/extract_last_frame.py --video work/videos/shot_N.mp4 --out work/frames/last/shot_N_last.png`
 3. Use that extracted frame as the FIRST frame of shot N+1 (set `continuity.first_frame_image` in the shot list)
 4. Optionally also provide a `--last-frame` for even tighter control
 
@@ -141,7 +141,7 @@ The base image is the most significant factor — it carries style, composition,
 | `duration_seconds` | from `shot.duration_s` | default 8 (modes 1 & 2 only) |
 | `resolution` | from `cfg.RESOLUTION` | `shared/config.py` |
 | `number_of_videos` | 2 | `--number-of-videos`, range 1-4 |
-| `negative_prompt` | merged from shot + global anti-drift | `cfg.negative_prompt()` |
+| ~~negative_prompt~~ | **Not supported** by Veo API — omitted | N/A |
 
 ## Multi-video output
 
@@ -182,43 +182,6 @@ Videos are graded A-F and copied to `work/videos/{grade}/`:
 ## Prompt logging
 
 Every generated video gets a `.txt` file alongside it with the full prompt and negative prompt used.
-
-## Post-production utilities
-
-### `shared/video_utils.py` — edit keeper clips
-
-```bash
-py -3 shared/video_utils.py chunk  <video> <start> <end>                    # extract time range
-py -3 shared/video_utils.py stitch <video1> <video2> [...]                  # concatenate in order
-py -3 shared/video_utils.py fade   <video> --fade-in 1.0 --fade-out 2.0    # fade to/from black
-py -3 shared/video_utils.py audio-overlay <video> <audio> [--volume 0.5] [--offset 1.5]  # mix audio onto video
-```
-
-### `shared/extract_last_frame.py` — extract last frame for continuity
-
-```bash
-# Single video
-py -3 shared/extract_last_frame.py --video work/videos/shot_01.mp4 --out work/frames/last/shot_01_last.png
-
-# By shot ID (auto-finds video in work/videos/ tree)
-py -3 shared/extract_last_frame.py --shot-id shot_01
-
-# Batch: all videos in a directory
-py -3 shared/extract_last_frame.py --video-dir work/videos --out-dir work/frames/last
-
-# Step back N frames from the end (e.g., skip a distorted last frame)
-py -3 shared/extract_last_frame.py --video work/videos/shot_01.mp4 --offset 2
-```
-
-### `shared/generate_audio.py` — ElevenLabs SFX and dialogue
-
-Requires `ELEVENLABS_API_KEY` in `.env`.
-
-```bash
-py -3 shared/generate_audio.py sfx "metallic wind on a barren moon" --duration 8 --out work/audio/ambient.mp3
-py -3 shared/generate_audio.py tts "Send drones now." --voice "George" --out work/audio/kess_line.mp3
-py -3 shared/generate_audio.py voices   # list available voices
-```
 
 ## Environment
 

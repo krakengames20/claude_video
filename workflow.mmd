@@ -1,0 +1,50 @@
+flowchart LR
+    H["fa:fa-user Human<br/>brief / feedback"] --> C["fa:fa-robot Claude<br/>reads shot_list.json<br/>+ config.py + STYLESHEET.md"]
+
+    C --> REFS{"Claude checks:<br/>char refs exist<br/>in WORK/FRAMES/REFS/?"}
+    REFS -- "No" --> P0["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>char portraits + style ref"]
+    P0 -- "saves to<br/>WORK/FRAMES/REFS/" --> REFS
+    REFS -- "Yes" --> P1
+
+    P1["Nano Banana<br/><b>gemini-3-pro-image-preview</b><br/>storyboard frame<br/>+ style ref + char refs<br/>+ cfg.augment_prompt()"] --> QA1
+
+    QA1{"Image QA<br/><b>gemini-2.5-flash</b><br/>6 checks"}
+    QA1 -- "Fail" --> P1
+    QA1 -- "Warn" --> HUMAN_IMG
+    QA1 -- "Pass" --> HUMAN_IMG
+
+    HUMAN_IMG{"fa:fa-user HUMAN GATE<br/>User reviews all frames"}
+    HUMAN_IMG -- "Approved" --> PROMPT
+    HUMAN_IMG -- "Changes" --> P1
+
+    PROMPT["fa:fa-robot Claude crafts literal prompt<br/>intent → physical action<br/>situation THEN event"]
+
+    PROMPT --> MODE{"Generation<br/>mode?"}
+
+    MODE -- "first frame only" --> VEO_I2V["<b>image_to_video</b>"]
+    MODE -- "first + last frame" --> VEO_FLF["<b>first_and_last_frame</b>"]
+    MODE -- "extend video" --> VEO_EXT["<b>extend_video</b><br/><i>full Veo 3.1 only</i>"]
+
+    VEO_I2V --> SUBMIT
+    VEO_FLF --> SUBMIT
+
+    SUBMIT["<b>veo-3.1-lite-generate-preview</b><br/>720p, 16:9, 4/6/8s<br/>number_of_videos=2"]
+
+    VEO_EXT --> SUBMIT_EXT["<b>veo-3.1-generate-preview</b><br/>+7s per extension, up to 148s"]
+
+    SUBMIT --> SAVE
+    SUBMIT_EXT --> SAVE
+
+    SAVE["WORK/VIDEOS/shot_XX_v1.mp4<br/>shot_XX_v2.mp4 + .txt"] --> QA2
+
+    QA2{"Video QA<br/>4 axes + grade A-F"}
+    QA2 -- "A/B/C keep" --> GRADE["WORK/VIDEOS/{grade}/"]
+    QA2 -- "D/F reject" --> PROMPT
+
+    GRADE --> NEXT{"more shots?"}
+    NEXT -- "Yes" --> CONT{"Continuity<br/>needed?"}
+    CONT -- "Yes" --> EXTRACT["extract_last_frame.py<br/>last frame → first frame<br/>for next shot"]
+    EXTRACT --> P1
+    CONT -- "No" --> P1
+    NEXT -- "No" --> POST["Post-production<br/>chunk · stitch · fade · audio"]
+    POST --> OUT["fa:fa-film Deliver"]

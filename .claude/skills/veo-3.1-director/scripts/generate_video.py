@@ -1,7 +1,7 @@
 """
 generate_video.py
 -----------------
-Generate video clips with Veo 3.1 via the Gemini / Vertex AI API.
+Generate video clips with Veo 3.1 via the Vertex AI API (google-genai SDK).
 
 Three generation modes:
     1. image_to_video       — first frame only (default)
@@ -9,38 +9,18 @@ Three generation modes:
     3. extend_video         — continue from the last second of a Veo-generated clip
                               (Veo 3.1 / 3.1 Fast only — NOT available on Lite)
 
+Environment setup (Vertex AI):
+    export GOOGLE_CLOUD_PROJECT=your-project-id
+    export GOOGLE_CLOUD_LOCATION=global
+    export GOOGLE_GENAI_USE_VERTEXAI=True
+
 Usage:
-    # Mode 1: image_to_video (first frame only)
     python generate_video.py \
-        --shot-id shot_01 \
-        --shot-list work/shot_list.json \
+        --beat work/beats/beat_intro.json \
         --out work/videos/ \
         --prompt-override "the family plays ball, then gravity shifts and they float"
 
-    # Mode 2: first + last frame continuity
-    python generate_video.py \
-        --shot-id shot_02 \
-        --shot-list work/shot_list.json \
-        --last-frame WORK/FRAMES/LAST/shot_01_last.png \
-        --out work/videos/ \
-        --prompt-override "gravity shifts and objects float upward"
-
-    # Mode 3: extend a previous Veo-generated video
-    python generate_video.py \
-        --shot-id shot_02 \
-        --shot-list work/shot_list.json \
-        --extend-video work/videos/shot_01.mp4 \
-        --out work/videos/ \
-        --prompt-override "the politician continues speaking, gesturing with right hand"
-
-    # Generate 4 variants per shot
-    python generate_video.py \
-        --shot-id shot_01 \
-        --shot-list work/shot_list.json \
-        --out work/videos/ \
-        --number-of-videos 4
-
-Requires: gcloud ADC for Vertex AI, or GEMINI_API_KEY for AI Studio.
+Requires: gcloud ADC for Vertex AI.
 Install: pip install google-genai
 """
 
@@ -63,35 +43,24 @@ import config as cfg
 
 load_dotenv()
 
+# Set Vertex AI env vars if not already set
+os.environ.setdefault("GOOGLE_CLOUD_PROJECT", os.environ.get("GCLOUD_PROJECT", "kraken-4aa67"))
+os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
+os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
+
 MODELS = {
-    "gemini": {"lite": "veo-3.1-lite-generate-preview", "full": "veo-3.1-generate-preview"},
-    "vertex": {"lite": "veo-3.1-lite-generate-001", "full": "veo-3.1-generate-001"},
+    "lite": "veo-3.1-lite-generate-001",
+    "full": "veo-3.1-generate-001",
 }
 
-
-def _resolve_model(backend: str, tier: str = "lite") -> str:
-    if backend == "auto":
-        backend = "gemini" if os.environ.get("GEMINI_API_KEY") else "vertex"
-    return MODELS[backend][tier]
 POLL_INTERVAL_S = 15
 MAX_WAIT_S = 600
 DEFAULT_NUMBER_OF_VIDEOS = 2
 
 
-def get_client(backend: str = "auto") -> genai.Client:
-    """Create a Gemini client.
-
-    backend: "gemini" forces AI Studio (API key), "vertex" forces Vertex AI,
-             "auto" picks gemini if GEMINI_API_KEY is set, else vertex.
-    """
-    if backend == "gemini" or (backend == "auto" and os.environ.get("GEMINI_API_KEY")):
-        api_key = os.environ.get("GEMINI_API_KEY")
-        if not api_key:
-            sys.exit("ERROR: --backend gemini requires GEMINI_API_KEY in env.")
-        return genai.Client(api_key=api_key)
-    project = os.environ.get("GCLOUD_PROJECT", "kraken-4aa67")
-    location = os.environ.get("GCLOUD_LOCATION", "us-central1")
-    return genai.Client(vertexai=True, project=project, location=location)
+def get_client() -> genai.Client:
+    """Create a Vertex AI client using env vars and gcloud ADC."""
+    return genai.Client()
 
 
 def load_image(path: str) -> types.Image:
@@ -124,17 +93,19 @@ def _poll_operation(client: genai.Client, operation) -> object:
 
 
 def _save_videos(operation, out_path: Path, shot_id: str,
-                 prompt: str, negative: str) -> list[Path]:
-    generated = operation.response.generated_videos
+                 prompt: str) -> list[Path]:
+    result = operation.result if hasattr(operation, 'result') and operation.result else operation.response
+    if isinstance(result, dict):
+        generated = result.get("generateVideoResponse", {}).get("generatedSamples", [])
+    else:
+        generated = getattr(result, 'generated_videos', None) or []
+
     if not generated:
         sys.exit("ERROR: no videos returned.")
 
     saved = []
     for i, gv in enumerate(generated):
-        if len(generated) == 1:
-            suffix = ""
-        else:
-            suffix = f"_v{i + 1}"
+        suffix = "" if len(generated) == 1 else f"_v{i + 1}"
 
         if out_path.is_dir():
             file_path = out_path / f"{shot_id}{suffix}.mp4"
@@ -144,14 +115,23 @@ def _save_videos(operation, out_path: Path, shot_id: str,
             file_path = out_path
 
         file_path.parent.mkdir(parents=True, exist_ok=True)
-        gv.video.save(str(file_path))
+
+        if isinstance(gv, dict):
+            video_data = gv.get("video", {})
+            import base64
+            b64 = video_data.get("bytesBase64Encoded", "")
+            if b64:
+                file_path.write_bytes(base64.b64decode(b64))
+            else:
+                sys.exit(f"ERROR: no video data in response for variant {i+1}")
+        else:
+            gv.video.save(str(file_path))
+
         saved.append(file_path)
 
         txt_path = file_path.with_suffix(".txt")
         with open(txt_path, "w", encoding="utf-8") as f:
             f.write(f"shot_id: {shot_id}\n---\nPROMPT:\n{prompt}\n")
-            if negative:
-                f.write(f"---\nNEGATIVE:\n{negative}\n")
         print(f"[veo] saved {file_path}")
 
     return saved
@@ -165,30 +145,22 @@ def image_to_video(
     out_path: Path,
     shot_id: str = "shot",
     duration_s: int = 8,
-    negative_prompt: str = "",
     number_of_videos: int = DEFAULT_NUMBER_OF_VIDEOS,
-    backend: str = "auto",
     model_override: str | None = None,
 ) -> list[Path]:
     """Generate video from a first frame image."""
-    client = get_client(backend)
-    negative = cfg.negative_prompt(negative_prompt)
-    model = model_override or _resolve_model(backend, "lite")
+    client = get_client()
+    model = model_override or MODELS["lite"]
 
     cfg_kwargs = {
         "aspect_ratio": cfg.ASPECT_RATIO,
         "duration_seconds": duration_s,
-        "resolution": cfg.RESOLUTION,
         "number_of_videos": number_of_videos,
+        "person_generation": "allow_all",
     }
-    actual_backend = "gemini" if os.environ.get("GEMINI_API_KEY") and backend != "vertex" else "vertex"
-    if actual_backend == "vertex":
-        cfg_kwargs["generate_audio"] = True
-    if negative:
-        cfg_kwargs["negative_prompt"] = negative
 
     print(f"[veo] image_to_video, {duration_s}s, {number_of_videos} video(s), submitting...")
-    print(f"[veo] backend: {actual_backend}, model: {model}")
+    print(f"[veo] model: {model}")
     print(f"[veo] prompt: {prompt}")
     print(f"[veo] first frame: {first_frame_path}")
 
@@ -199,7 +171,7 @@ def image_to_video(
         config=types.GenerateVideosConfig(**cfg_kwargs),
     )
     operation = _poll_operation(client, operation)
-    return _save_videos(operation, out_path, shot_id, prompt, negative)
+    return _save_videos(operation, out_path, shot_id, prompt)
 
 
 # ── Entry point 2: first + last frame (interpolation) ────────────────────
@@ -211,30 +183,22 @@ def first_and_last_frame_to_video(
     out_path: Path,
     shot_id: str = "shot",
     duration_s: int = 8,
-    negative_prompt: str = "",
     number_of_videos: int = DEFAULT_NUMBER_OF_VIDEOS,
-    backend: str = "auto",
 ) -> list[Path]:
     """Generate video interpolating between first and last frame images."""
-    client = get_client(backend)
-    negative = cfg.negative_prompt(negative_prompt)
-    model = _resolve_model(backend, "lite")
+    client = get_client()
+    model = MODELS["lite"]
 
     cfg_kwargs = {
         "aspect_ratio": cfg.ASPECT_RATIO,
         "duration_seconds": duration_s,
-        "resolution": cfg.RESOLUTION,
         "number_of_videos": number_of_videos,
         "last_frame": load_image(last_frame_path),
+        "person_generation": "allow_all",
     }
-    actual_backend = "gemini" if os.environ.get("GEMINI_API_KEY") and backend != "vertex" else "vertex"
-    if actual_backend == "vertex":
-        cfg_kwargs["generate_audio"] = True
-    if negative:
-        cfg_kwargs["negative_prompt"] = negative
 
     print(f"[veo] first+last frame, {duration_s}s, {number_of_videos} video(s), submitting...")
-    print(f"[veo] backend: {actual_backend}, model: {model}")
+    print(f"[veo] model: {model}")
     print(f"[veo] prompt: {prompt}")
     print(f"[veo] first frame: {first_frame_path}")
     print(f"[veo] last frame: {last_frame_path}")
@@ -246,7 +210,7 @@ def first_and_last_frame_to_video(
         config=types.GenerateVideosConfig(**cfg_kwargs),
     )
     operation = _poll_operation(client, operation)
-    return _save_videos(operation, out_path, shot_id, prompt, negative)
+    return _save_videos(operation, out_path, shot_id, prompt)
 
 
 # ── Entry point 3: extend a Veo-generated video ──────────────────────────
@@ -256,9 +220,7 @@ def extend_video(
     prompt: str,
     out_path: Path,
     shot_id: str = "shot",
-    negative_prompt: str = "",
     number_of_videos: int = DEFAULT_NUMBER_OF_VIDEOS,
-    backend: str = "auto",
 ) -> list[Path]:
     """Extend an existing Veo-generated video by ~7 seconds.
 
@@ -266,23 +228,17 @@ def extend_video(
     Veo reads the last 1 second (24 frames) of the source video and generates
     a continuation. Can be chained up to 20 times for ~148s total.
     """
-    client = get_client(backend)
-    negative = cfg.negative_prompt(negative_prompt)
-    model = _resolve_model(backend, "full")
+    client = get_client()
+    model = MODELS["full"]
 
     cfg_kwargs = {
         "aspect_ratio": cfg.ASPECT_RATIO,
-        "resolution": cfg.RESOLUTION,
         "number_of_videos": number_of_videos,
+        "person_generation": "allow_all",
     }
-    actual_backend = "gemini" if os.environ.get("GEMINI_API_KEY") and backend != "vertex" else "vertex"
-    if actual_backend == "vertex":
-        cfg_kwargs["generate_audio"] = True
-    if negative:
-        cfg_kwargs["negative_prompt"] = negative
 
     print(f"[veo] extend_video, {number_of_videos} video(s), submitting...")
-    print(f"[veo] backend: {actual_backend}, model: {model}")
+    print(f"[veo] model: {model}")
     print(f"[veo] prompt: {prompt}")
     print(f"[veo] source video: {video_path}")
 
@@ -293,12 +249,12 @@ def extend_video(
         config=types.GenerateVideosConfig(**cfg_kwargs),
     )
     operation = _poll_operation(client, operation)
-    return _save_videos(operation, out_path, shot_id, prompt, negative)
+    return _save_videos(operation, out_path, shot_id, prompt)
 
 
 # ── Legacy unified entry point (used by CLI) ─────────────────────────────
 
-def generate(shot: dict, project: dict, out_path: Path, backend: str = "auto",
+def generate(shot: dict, project: dict, out_path: Path,
              prompt_override: str | None = None,
              first_frame_override: str | None = None,
              last_frame_path: str | None = None,
@@ -313,13 +269,11 @@ def generate(shot: dict, project: dict, out_path: Path, backend: str = "auto",
 
     shot_id = shot.get("id", "shot")
     duration_s = shot.get("duration_s", 8)
-    negative = shot.get("negative_prompt", "")
 
     if extend_video_path:
         return extend_video(
             video_path=extend_video_path, prompt=prompt, out_path=out_path,
-            shot_id=shot_id, negative_prompt=negative,
-            number_of_videos=number_of_videos, backend=backend,
+            shot_id=shot_id, number_of_videos=number_of_videos,
         )
 
     if not image_path:
@@ -329,32 +283,27 @@ def generate(shot: dict, project: dict, out_path: Path, backend: str = "auto",
         return first_and_last_frame_to_video(
             first_frame_path=image_path, last_frame_path=last_frame_path,
             prompt=prompt, out_path=out_path, shot_id=shot_id,
-            duration_s=duration_s, negative_prompt=negative,
-            number_of_videos=number_of_videos, backend=backend,
+            duration_s=duration_s, number_of_videos=number_of_videos,
         )
 
     return image_to_video(
         first_frame_path=image_path, prompt=prompt, out_path=out_path,
-        shot_id=shot_id, duration_s=duration_s, negative_prompt=negative,
-        number_of_videos=number_of_videos, backend=backend,
-        model_override=model_override,
+        shot_id=shot_id, duration_s=duration_s,
+        number_of_videos=number_of_videos, model_override=model_override,
     )
 
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Generate video clips with Veo 3.1. Three modes: "
+        description="Generate video clips with Veo 3.1 via Vertex AI. Three modes: "
                     "image_to_video (default), first+last frame, extend video.")
-    ap.add_argument("--shot-id", required=True)
-    ap.add_argument("--shot-list", required=True)
+    ap.add_argument("--beat", required=True, help="Path to a beat JSON file")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--backend", choices=["gemini", "vertex", "auto"], default="auto",
-                    help="API backend: gemini (AI Studio), vertex (Vertex AI), auto (pick from env)")
     ap.add_argument("--model", default=None,
-                    help="Override Veo model (e.g. veo-3.1-generate-001 for full model with better dialogue)")
+                    help="Override Veo model (e.g. veo-3.1-generate-preview for full model)")
     ap.add_argument("--prompt-override", help="Use this prompt verbatim")
     ap.add_argument("--first-frame",
-                    help="Override the first-frame image path (instead of reading from shot_list)")
+                    help="Override the first-frame image path (instead of reading from beat file)")
     ap.add_argument("--last-frame",
                     help="Path to a last-frame image for first+last frame interpolation")
     ap.add_argument("--extend-video",
@@ -369,14 +318,10 @@ def main():
     if args.number_of_videos < 1 or args.number_of_videos > 4:
         sys.exit("ERROR: --number-of-videos must be between 1 and 4.")
 
-    with open(args.shot_list) as f:
-        data = json.load(f)
+    with open(args.beat) as f:
+        beat = json.load(f)
 
-    shot = next((s for s in data["shots"] if s["id"] == args.shot_id), None)
-    if not shot:
-        sys.exit(f"ERROR: shot_id '{args.shot_id}' not found.")
-
-    generate(shot, data["project"], Path(args.out), backend=args.backend,
+    generate(beat, {}, Path(args.out),
              prompt_override=args.prompt_override,
              first_frame_override=args.first_frame,
              last_frame_path=args.last_frame,

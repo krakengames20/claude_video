@@ -1,20 +1,38 @@
 {
   "permissions": {
     "allow": [
+      "Bash(py -3 .claude/skills/veo-3.1-director/scripts/generate_video.py *)",
+      "Bash(py -3 .claude/skills/veo-3.1-director/scripts/qa_video.py *)",
+      "Bash(py -3 .claude/skills/nano-banana-imagegen/scripts/qa_image.py *)",
+      "Bash(py -3 .claude/skills/nano-banana-imagegen/scripts/generate_frame.py *)",
+      "Bash(py -3 shared/extract_last_frame.py *)",
+      "Bash(py -3 shared/video_utils.py *)",
+      "Bash(py -3 -c *)",
       "Bash(python .claude/skills/*/scripts/*.py *)",
       "Bash(python shared/*.py *)",
       "Bash(ls *)",
       "Bash(git *)",
-      "Bash(.venv/Scripts/python.exe .claude/skills/nano-banana-imagegen/scripts/generate_frame.py --help)",
-      "Bash(.venv/Scripts/python.exe .claude/skills/veo-3.1-director/scripts/generate_video.py --help)",
+      "Bash(gcloud auth *)",
       "Read(//c/Users/alain/.claude/plans/**)",
       "Edit(/.claude/skills/veo-3.1-director/**)",
       "Edit(/.claude/skills/storyboard-designer/**)",
       "Edit(/.claude/skills/nano-banana-imagegen/**)",
-      "Edit(/.claude/skills/veo-chunker/**)"
+      "Edit(/.claude/skills/veo-chunker/**)",
+      "WebFetch(domain:docs.cloud.google.com)",
+      "WebSearch",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(py -3 -m pip index versions google-genai)",
+      "Bash(py -3 -m pip install --dry-run --upgrade google-genai)",
+      "Bash(py -3 -m pip install --upgrade google-genai)",
+      "Bash(py -3 shared/sort_graded.py --help)",
+      "Bash(py -3 shared/sort_graded.py work/videos/ --dry-run)",
+      "Edit(/.claude/skills/file-ops/**)"
     ],
     "additionalDirectories": [
-      "c:\\Users\\alain\\.claude\\plans"
+      "c:\\Users\\alain\\.claude\\plans",
+      "c:\\Users\\alain\\VIDEO_CLAUDE_CODE\\work\\videos\\F",
+      "c:\\Users\\alain\\VIDEO_CLAUDE_CODE\\.claude\\skills\\file-ops\\scripts"
     ]
   }
 }

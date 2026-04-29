@@ -40,23 +40,23 @@ RESOLUTION = "720p"     # "720p" or "1080p"
 
 STYLES = {
     "core_style": (
-        "your core art style description here — technique, texture, "
-        "brushwork, contrast, silhouette quality"
+        "sgraffito painterly, heavy impasto texture, textured brushwork "
+        "with visible knife strokes, sci-fi noir illustration"
     ),
     "palette": (
-        "your color palette description here — base colors, accent "
-        "colors, shadow treatment, metallic tones"
+        "rhodium silver and cold blue dominant, forge orange and violet "
+        "accents, harsh artificial whites, deep iron shadows"
     ),
     "lighting": (
-        "your lighting approach here — light sources, shadow quality, "
-        "atmospheric effects, contrast level"
+        "cold overhead institutional downlight, harsh fluorescent fill, "
+        "metallic reflections from rhodium surfaces, deep shadows under "
+        "brows and chins, no warm light sources"
     ),
 }
 
-# Terms appended to every negative prompt to prevent style drift.
-# TODO: List styles/elements you want to actively prevent.
 NEGATIVE_GLOBAL = (
-    "photorealistic, smooth digital rendering"
+    "photorealistic, smooth digital rendering, cartoon, anime, "
+    "warm sunlight, soft pastel colors"
 )
 
 
@@ -92,25 +92,51 @@ SHOT_TYPES = {
 # TODO: Replace with your project's characters.
 
 CHARACTERS = {
-    "char_protagonist": {
-        "name": "Protagonist",
+    "char_kess": {
+        "name": "Kess BravoSierra",
         "description": (
-            "a [age] [build] [gender] with [hair], [skin], wearing [clothing], "
-            "[distinguishing features]"
+            "a 42-year-old athletic man with light olive skin, short dark hair "
+            "graying at temples, warm green eyes, small scar on chin, wearing a "
+            "dark blue Deployed Admin uniform with silver trim and duty belt"
         ),
-        "accent_colors": "",
-        "input_reference": "input/characters/protagonist.png",
-        "reference_image": "work/frames/refs/char_protagonist.png",
+        "accent_colors": "deep cobalt blue and steel gray",
+        "input_reference": "input/characters/Kess_BravoSierra/Kess_BravoSierra_dramatic_sgraffito_looking_000.jpg",
+        "reference_image": "work/frames/refs/char_kess.png",
     },
-    "char_antagonist": {
-        "name": "Antagonist",
+    "char_alnico": {
+        "name": "Alnico",
         "description": (
-            "a [age] [build] [gender] with [hair], [skin], wearing [clothing], "
-            "[distinguishing features]"
+            "a tall willowy woman in her 50s with pale shimmering skin, silver-white "
+            "hair, unnaturally bright violet eyes, wearing flowing dark robes with "
+            "geometric patterns and metallic threading, GraviMancer spiral insignia "
+            "on shoulder"
         ),
-        "accent_colors": "",
-        "input_reference": "input/characters/antagonist.png",
-        "reference_image": "work/frames/refs/char_antagonist.png",
+        "accent_colors": "violet and silver shimmer",
+        "input_reference": "input/characters/Alnico/Alnico_dramatic_sgraffito_looking_000.jpg",
+        "reference_image": "work/frames/refs/char_alnico.png",
+    },
+    "char_tarus": {
+        "name": "Tarus",
+        "description": (
+            "a 53-year-old stocky powerful man with dark brown skin embedded with "
+            "metallic dust, calculating eyes, cybernetic left arm with rhodium-reinforced "
+            "industrial plating, wearing a Miners Guild jacket with rhodium threading "
+            "and heavy work boots"
+        ),
+        "accent_colors": "industrial iron and forge orange",
+        "input_reference": "input/characters/Tarus/Tarus_dramatic_sgraffito_looking_000.jpg",
+        "reference_image": "work/frames/refs/char_tarus.png",
+    },
+    "char_liliane": {
+        "name": "Liliane FoxKilo",
+        "description": (
+            "a slender woman appearing 37 with pale skin, dark brown hair in strict "
+            "bun, hazel eyes with warmth but weariness, FK-382 tattoo on wrist, wearing "
+            "a gray bureaucratic Desk Admin jacket with Governor's rhodium insignia pin"
+        ),
+        "accent_colors": "rhodium silver and cold blue",
+        "input_reference": "input/characters/Liliane_FoxKilo/Liliane_FoxKilo_dramatic_sgraffito_looking_000.jpg",
+        "reference_image": "work/frames/refs/char_liliane.png",
     },
 }
 
@@ -120,15 +146,56 @@ CHARACTERS = {
 # TODO: Replace with your project's locations.
 
 LOCATIONS = {
-    "location_main": {
-        "name": "Main Location",
+    "admin_hub": {
+        "name": "Administrative Hub",
         "description": (
-            "describe the primary setting — architecture, materials, "
-            "lighting conditions, atmosphere, scale"
+            "brutalist government buildings with rhodium accents, cold institutional "
+            "aesthetic, metal walls with geometric precision, harsh artificial lighting, "
+            "sterile controlled environment"
         ),
-        "accent_colors": "",
+        "accent_colors": "rhodium silver and cold blue",
         "reference_images": {
-            "cinematic": "input/locations/main_cinematic.png",
+            "cinematic": "input/locations/Admin_Hub/Admin_Hub_cinematic_001.jpg",
+            "tactical": "input/locations/Admin_Hub/Admin_Hub_tactical_001.jpg",
+            "wormseye": "input/locations/Admin_Hub/Admin_Hub_wormseye_001.jpg",
+        },
+    },
+    "dust_desert": {
+        "name": "Dust Desert",
+        "description": (
+            "vast arid desert landscape with metallic dust particles in the air, "
+            "harsh sunlight, barren terrain"
+        ),
+        "accent_colors": "ochre and dust brown",
+        "reference_images": {
+            "cinematic": "input/locations/Dust_Desert/Dust_Desert_cinematic_001.jpg",
+            "wormseye": "input/locations/Dust_Desert/Dust_Desert_wormseye_001.jpg",
+        },
+    },
+    "the_scar": {
+        "name": "The Scar",
+        "description": (
+            "massive geological formation, a deep rift or canyon with exposed mineral "
+            "deposits, dangerous and remote terrain"
+        ),
+        "accent_colors": "rust red and dark iron",
+        "reference_images": {
+            "cinematic": "input/locations/The_Scar/The_Scar_cinematic_001.jpg",
+            "tactical": "input/locations/The_Scar/The_Scar_tactical_001.jpg",
+            "wormseye": "input/locations/The_Scar/The_Scar_wormseye_001.jpg",
+        },
+    },
+    "trailblazer_camp": {
+        "name": "TrailBlazer Camp",
+        "description": (
+            "frontier settlement with organic construction, contrast to brutalist "
+            "Admin Hub, practical pioneering infrastructure"
+        ),
+        "accent_colors": "earth tones and worn metal",
+        "reference_images": {
+            "cinematic": "input/locations/TrailBlazer_Camp/TrailBlazer_Camp_cinematic_001.jpg",
+            "tactical": "input/locations/TrailBlazer_Camp/TrailBlazer_Camp_tactical_001.jpg",
+            "wormseye": "input/locations/TrailBlazer_Camp/TrailBlazer_Camp_wormseye_001.jpg",
         },
     },
 }

@@ -1,41 +1,33 @@
 """
 qa_video.py
 -----------
-Run a video QA pass on a generated Veo clip using Gemini 2.5 Flash's video
-understanding capability. Checks four reject axes:
-    1. Anatomical integrity
-    2. Lip-sync (only when dialogue_lip_sync_required)
-    3. Prompt adherence
-    4. Physics / continuity
+Grade a Veo video clip A-F using Gemini 2.5 Flash vision.
 
-Assigns a letter grade (A-F) and sorts the video into the corresponding
-grade subfolder under WORK/VIDEOS/{grade}/. All videos are always kept —
-the user inspects and deletes manually.
+Returns a letter grade and justification. Renames the video file with the
+grade prefix (e.g. shot_01_v1.mp4 -> A_shot_01_v1.mp4). Saves a QA report
+alongside the video. Does NOT move files — use sort_graded.py for that.
 
 Grade scale:
-    A — all axes pass, high quality, no issues
-    B — all axes pass, minor notes in evidence
-    C — one or more warns, no fails (keep=true, advisory notes)
-    D — exactly one axis fail
-    F — two or more axes fail
+    A — high quality, no issues
+    B — minor cosmetic notes, still a keeper
+    C — noticeable issues but usable
+    D — single major defect
+    F — multiple defects, unusable
 
 Usage:
     python qa_video.py \
-        --video work/videos/shot_01.mp4 \
-        --shot-id shot_01 \
-        --shot-list work/shot_list.json \
-        --report work/qa/shot_01_video.json
+        --video work/videos/shot_01_v1.mp4 \
+        --beat work/beats/beat_intro.json
 
-Requires: GEMINI_API_KEY
+Requires: GEMINI_API_KEY or gcloud ADC
 Install: pip install google-genai
 """
 
 import argparse
 import json
 import os
-import shutil
+import re
 import sys
-import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -45,6 +37,8 @@ from google.genai import types
 load_dotenv()
 
 MODEL = "gemini-2.5-flash"
+
+GRADE_PREFIX_RE = re.compile(r"^[A-F]_")
 
 
 def get_client() -> genai.Client:
@@ -56,76 +50,41 @@ def get_client() -> genai.Client:
     return genai.Client(vertexai=True, project=project, location=location)
 
 
-def build_qa_prompt(shot: dict) -> str:
-    lip_sync_required = shot.get("qa_expectations", {}).get("dialogue_lip_sync_required", False)
-    dialogue_line = shot.get("audio", {}).get("dialogue", "")
+def build_qa_prompt(beat: dict) -> str:
+    dialogue = beat.get("audio", {}).get("dialogue", "")
+    lip_sync = beat.get("qa_expectations", {}).get("dialogue_lip_sync_required", False)
 
-    lip_sync_section = (
-        f"LIP-SYNC REQUIRED: yes. Dialogue line: {dialogue_line}"
-        if lip_sync_required else
-        "LIP-SYNC REQUIRED: no. Skip the lip_sync check (set status 'n/a')."
-    )
+    # Read the actual video prompt if available — this is what Veo was told to do
+    video_prompt = beat.get("video_prompt", "")
 
-    return f"""You are a video quality-assurance reviewer. Watch the attached video and evaluate it against the shot specification. Return STRICT JSON ONLY. No prose outside JSON.
+    return f"""You are a video quality-assurance grader. Watch the attached video and assign a letter grade.
 
-SHOT INTENT: {shot.get("intent", "")}
-EXPECTED SUBJECT: {shot.get("subject", "")}
-EXPECTED ACTION: {shot.get("action", "")}
-EXPECTED CONTEXT: {shot.get("context", "")}
-EXPECTED STYLE: {shot.get("style_ambiance", "")}
-EXPECTED DURATION: {shot.get("duration_s", 0)} seconds
-EXPECTED AUDIO: {json.dumps(shot.get("audio", {}))}
+SHOT INTENT: {beat.get("intent", "")}
+VIDEO PROMPT USED: {video_prompt}
+EXPECTED SUBJECT: {beat.get("subject", "")}
+EXPECTED ACTION: {beat.get("action", "")}
+EXPECTED CONTEXT: {beat.get("context", "")}
+EXPECTED DURATION: {beat.get("duration_s", 0)} seconds
+DIALOGUE: {dialogue}
+LIP-SYNC REQUIRED: {"yes" if lip_sync else "no"}
 
-MUST-SHOW: {json.dumps(shot.get("qa_expectations", {}).get("must_show", []))}
-MUST-NOT-SHOW: {json.dumps(shot.get("qa_expectations", {}).get("must_not_show", []))}
+MUST-SHOW: {json.dumps(beat.get("qa_expectations", {}).get("must_show", []))}
+MUST-NOT-SHOW: {json.dumps(beat.get("qa_expectations", {}).get("must_not_show", []))}
 
-{lip_sync_section}
+Grade scale:
+- A: excellent execution, no defects, prompt-accurate
+- B: good execution, minor cosmetic notes (slight texture drift, small framing shift)
+- C: noticeable issues but usable (one anatomical glitch, partial prompt miss)
+- D: single major defect (bad lip-sync, wrong subject, limb deformation)
+- F: multiple major defects, unusable
 
-Evaluate these four axes. Any single axis failing means the clip is REJECTED.
-
-1. ANATOMICAL_INTEGRITY: hands, faces, limbs throughout the clip. Flag any morphing, extra fingers, drifting eyes, melting faces, or body-part glitches. Report timestamps (e.g. "00:02.5") of any defect.
-
-2. LIP_SYNC: if required, does mouth movement match the dialogue line? Report mismatches with timestamps. If not required, status = "n/a".
-
-3. PROMPT_ADHERENCE: is the expected subject doing the expected action in the expected setting and style? Flag missing elements or hallucinated extras. Check must-show items are present; must-not-show items are absent.
-
-4. PHYSICS_CONTINUITY: plausible motion, no teleporting objects, consistent lighting within the clip, no flicker or impossible transformations. Report timestamps of breaks.
-
-Return exactly this JSON shape:
-{{
-  "shot_id": "{shot["id"]}",
-  "overall": "pass|warn|fail",
-  "grade": "A|B|C|D|F",
-  "axes": {{
-    "anatomical_integrity": {{"status": "pass|warn|fail", "evidence": ["timestamp + description", ...]}},
-    "lip_sync": {{"status": "pass|warn|fail|n/a", "evidence": [...]}},
-    "prompt_adherence": {{"status": "pass|warn|fail", "evidence": [...]}},
-    "physics_continuity": {{"status": "pass|warn|fail", "evidence": [...]}}
-  }},
-  "keep": true|false,
-  "reject_reason": "One sentence naming the primary reason, empty if keep=true.",
-  "reprompt_suggestion": "Specific change to shot fields if reject. Empty if keep=true."
-}}
-
-Rules:
-- "keep" is true if no axis is fail. Warns are advisory and do NOT reject.
-- "overall" = "fail" if any axis is fail -> keep=false.
-- "overall" = "warn" if any axis is warn and none are fail -> keep=true, reject_reason is advisory only.
-- "overall" = "pass" if all axes pass (or n/a) -> keep=true.
-- Evidence must be concrete: timestamp + what you saw. Not vague.
-
-Grade scale (assign one letter):
-- A: all axes pass/n/a, high quality, clean execution, no issues at all.
-- B: all axes pass/n/a, but minor cosmetic notes (e.g. slight texture inconsistency, minor framing drift). Still a keeper.
-- C: one or more axes warn, no fails. Acceptable with caveats. Still a keeper.
-- D: exactly one axis fail. Below threshold, single major issue.
-- F: two or more axes fail. Unusable."""
+Check: anatomical integrity, lip-sync (if required), prompt adherence, physics/continuity.
+Return your grade and a short justification explaining what you saw."""
 
 
 def run_qa(video_path: Path, prompt: str) -> dict:
     client = get_client()
 
-    # Read video bytes directly instead of uploading (works on both AI Studio and Vertex)
     video_bytes = video_path.read_bytes()
     mime = "video/mp4" if video_path.suffix.lower() == ".mp4" else "video/webm"
 
@@ -138,7 +97,25 @@ def run_qa(video_path: Path, prompt: str) -> dict:
             ],
         ),
     ]
-    config = types.GenerateContentConfig(response_mime_type="application/json")
+
+    response_schema = {
+        "type": "object",
+        "properties": {
+            "grade": {
+                "type": "string",
+                "enum": ["A", "B", "C", "D", "F"],
+            },
+            "justification": {
+                "type": "string",
+            },
+        },
+        "required": ["grade", "justification"],
+    }
+
+    config = types.GenerateContentConfig(
+        response_mime_type="application/json",
+        response_schema=response_schema,
+    )
 
     response = client.models.generate_content(
         model=MODEL, contents=contents, config=config
@@ -151,79 +128,68 @@ def run_qa(video_path: Path, prompt: str) -> dict:
         return json.loads(cleaned)
 
 
-def sort_to_grade_folder(video_path: Path, grade: str) -> Path:
-    """Move the video into WORK/VIDEOS/{grade}/ subfolder.
+def strip_grade_prefix(name: str) -> str:
+    """Remove existing grade prefix like 'A_' from a filename."""
+    if GRADE_PREFIX_RE.match(name):
+        return name[2:]
+    return name
 
-    The grade letter becomes the subfolder name:
-        WORK/videos/shot_01_v1.mp4  ->  WORK/videos/A/shot_01_v1.mp4
 
-    The original is moved (not copied). Prompt .txt sidecar is moved too if present.
-    """
-    grade_dir = video_path.parent / grade.upper()
-    grade_dir.mkdir(parents=True, exist_ok=True)
-    dest = grade_dir / video_path.name
-    shutil.move(str(video_path), str(dest))
+def grade_rename(video_path: Path, grade: str) -> Path:
+    """Rename video file with grade prefix. Returns new path."""
+    clean_name = strip_grade_prefix(video_path.name)
+    new_name = f"{grade}_{clean_name}"
+    new_path = video_path.parent / new_name
+    if new_path != video_path:
+        video_path.rename(new_path)
+    # Also rename .txt prompt sidecar if present
     txt_sidecar = video_path.with_suffix(".txt")
     if txt_sidecar.exists():
-        shutil.move(str(txt_sidecar), str(grade_dir / txt_sidecar.name))
-    return dest
+        new_txt = new_path.with_suffix(".txt")
+        if new_txt != txt_sidecar:
+            txt_sidecar.rename(new_txt)
+    return new_path
+
+
+def save_qa_report(video_path: Path, report: dict) -> Path:
+    """Save QA report alongside the graded video."""
+    report_path = video_path.with_name(video_path.stem + "_QA.json")
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    return report_path
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--video", required=True)
-    ap.add_argument("--shot-id", required=True)
-    ap.add_argument("--shot-list", required=True)
-    ap.add_argument("--report", required=True)
+    ap = argparse.ArgumentParser(
+        description="Grade a video clip A-F. Renames file with grade prefix.")
+    ap.add_argument("--video", required=True, help="Path to the video file")
+    ap.add_argument("--beat", required=True, help="Path to the beat JSON file")
     args = ap.parse_args()
 
-    with open(args.shot_list) as f:
-        data = json.load(f)
-    shot = next((s for s in data["shots"] if s["id"] == args.shot_id), None)
-    if not shot:
-        sys.exit(f"ERROR: shot_id '{args.shot_id}' not found.")
+    with open(args.beat) as f:
+        beat = json.load(f)
 
-    prompt = build_qa_prompt(shot)
-    report = run_qa(Path(args.video), prompt)
+    video_path = Path(args.video)
+    if not video_path.exists():
+        sys.exit(f"ERROR: video not found: {args.video}")
 
-    # Compute grade from axes if the model didn't return one
-    if "grade" not in report:
-        statuses = [
-            report.get("axes", {}).get(ax, {}).get("status", "pass")
-            for ax in ["anatomical_integrity", "lip_sync", "prompt_adherence", "physics_continuity"]
-        ]
-        fail_count = sum(1 for s in statuses if s == "fail")
-        warn_count = sum(1 for s in statuses if s == "warn")
-        if fail_count >= 2:
-            report["grade"] = "F"
-        elif fail_count == 1:
-            report["grade"] = "D"
-        elif warn_count > 0:
-            report["grade"] = "C"
-        else:
-            # All pass — model should have picked A or B. Default to B.
-            report["grade"] = "B"
+    prompt = build_qa_prompt(beat)
+    report = run_qa(video_path, prompt)
 
     grade = report.get("grade", "C")
 
-    # Sort video into grade folder
-    video_path = Path(args.video)
-    if video_path.exists():
-        graded_path = sort_to_grade_folder(video_path, grade)
-        report["graded_path"] = str(graded_path)
-        print(f"[qa_video] sorted to {graded_path}")
+    # Rename with grade prefix
+    graded_path = grade_rename(video_path, grade)
+    report["graded_path"] = str(graded_path)
 
-    out = Path(args.report)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with open(out, "w") as f:
-        json.dump(report, f, indent=2)
+    # Save QA report alongside
+    report_path = save_qa_report(graded_path, report)
 
-    keep = report.get("keep", False)
-    status = f"KEEP (grade {grade})" if keep else f"{report.get('overall', '?').upper()} (grade {grade})"
-    print(f"[qa_video] shot {args.shot_id}: {status} -> {out}")
-    if not keep:
-        print(f"[qa_video] reason: {report.get('reject_reason', '')}")
-        print(f"[qa_video] suggestion: {report.get('reprompt_suggestion', '')}")
+    print(f"[qa] {grade} {graded_path.name}")
+    print(f"[qa] {report.get('justification', '')}")
+    print(f"[qa] report: {report_path}")
+
+    if grade in ("D", "F"):
         sys.exit(1)
 
 

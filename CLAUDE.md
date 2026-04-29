@@ -16,12 +16,12 @@ Follow this sequence. Each step calls a specific skill.
    - **`first_and_last_frame`** — first + last frame interpolation. Use when you need precise control over where the shot ends.
    - **`extend_video`** — continue from the last second of a Veo-generated clip. Use for seamless speech/action continuity across 8s boundaries. Only available on full Veo 3.1 (not Lite).
    
-   **Continuity chaining:** When consecutive shots need seamless transitions (e.g., a 30s speech chunked into 8s clips), extract the last frame of shot N (`shared/extract_last_frame.py`) and use it as the first frame of shot N+1. This works on all models including Lite.
+   **Continuity chaining:** When consecutive shots need seamless transitions (e.g., a 30s speech chunked into 8s clips), extract the last frame of shot N (`.claude/skills/file-ops/scripts/extract_last_frame.py`) and use it as the first frame of shot N+1. This works on all models including Lite.
    
    Before prompting, look at the frame, understand what's in it, and ask the user for prompt direction. Craft simple literal prompts (see Veo prompting rules in `.claude/skills/veo-3.1-director/SKILL.md`). Default generates 2 video variants per shot (`number_of_videos=2`). Run video QA after each batch. Filter out defective clips and flag them for re-prompt.
 7. **Deliver.** Present keeper clips with their shot IDs and the reject list with reasons.
 
-A single JSON file, `shot_list.json`, flows through every step. See `shared/shot-list-schema.json`. Read it before touching the pipeline.
+Each beat is a standalone JSON file under `work/beats/`. Project-wide config (style bible, character bible) lives in `work/project.json`.
 
 ## Tone rules (non-negotiable)
 
@@ -57,7 +57,7 @@ Nothing moves forward without passing QA.
 
 After image generation, run `.claude/skills/nano-banana-imagegen/scripts/qa_image.py`. If any frame fails composition, regenerate before calling Veo.
 
-After video generation, run `.claude/skills/veo-3.1-director/scripts/qa_video.py`. Four axes: anatomical defects, lip-sync, prompt adherence, physics/continuity. Any axis = `fail` rejects the clip. Warns are advisory (keep=true). Videos are graded A-F and sorted into `work/videos/{grade}/` folders. All videos are always kept — the user deletes manually.
+After video generation, run `.claude/skills/veo-3.1-director/scripts/qa_video.py`. Videos are graded A-F with grade prepended to the filename (e.g., `B_shot_01.mp4`). QA report saved alongside as `B_shot_01_QA.json`. Run `.claude/skills/file-ops/scripts/sort_graded.py` to batch-sort into grade subfolders on demand. All videos are always kept — the user deletes manually.
 
 ## Core prompting pillars (non-negotiable)
 
@@ -89,10 +89,6 @@ export GEMINI_API_KEY="..."
 gcloud auth application-default login
 ```
 
-## Post-production utilities
-
-`shared/video_utils.py` provides chunk, stitch, fade, and audio-overlay. `shared/generate_audio.py` generates SFX and dialogue via ElevenLabs. See `.claude/skills/veo-3.1-director/SKILL.md` for usage.
-
 ## File layout you manage
 
 ```
@@ -101,20 +97,20 @@ input/                                  # user-provided reference material (chec
   locations/                            # location reference photos/art
 
 work/                                   # all generated outputs go here
-  shot_list.json                        # the one source of truth
+  project.json                          # project-wide config (style bible, character bible)
+  beats/
+    beat_<name>.json                    # per-beat files (image + video fields)
   frames/
-    shot_XX_first.png + .txt            # storyboard frames + prompt log
+    beat_<name>_first.png + .txt        # storyboard frames + prompt log
     refs/
       char_<id>.png                     # AI-generated character reference portraits
     last/
-      shot_XX_last.png                  # extracted last frames for continuity
+      beat_<name>_last.png              # extracted last frames for continuity
   videos/
-    shot_XX_v1.mp4 + .txt              # Veo outputs + prompt log (v1/v2 when multiple variants)
-    A/ B/ C/ D/ F/                      # QA grade folders (A=best, F=worst; all kept)
+    beat_<name>.mp4 + .txt              # Veo outputs + prompt log
+    A/ B/ C/ D/ F/                      # QA grade folders (sorted on demand)
   qa/
-    shot_XX_image.json                  # image QA reports
-    shot_XX_video.json                  # video QA reports
-  audio/                                # ElevenLabs SFX and dialogue
+    beat_<name>_image.json              # image QA reports
 ```
 
 Write frames and videos under the `work/` folder. Do not scatter files. Check `input/` for user-provided character and location references before storyboarding.
@@ -128,9 +124,9 @@ Key flow: Human brief → frames → image QA → human approval → Claude craf
 ## References
 
 - `shared/pipeline_flow_simple.mmd` — visual pipeline flow (Mermaid)
-- `shared/shot-list-schema.json` — the data contract
 - `shared/config.py` — style keywords, characters, locations lexicon
 - `.claude/skills/storyboard-designer/SKILL.md` — beat frameworks + shot intents
 - `.claude/skills/veo-chunker/SKILL.md` — Veo constraint fitting
 - `.claude/skills/nano-banana-imagegen/SKILL.md` — image prompting + QA
 - `.claude/skills/veo-3.1-director/SKILL.md` — Veo prompting + QA
+- `.claude/skills/file-ops/SKILL.md` — sort graded, extract frames, video post-production

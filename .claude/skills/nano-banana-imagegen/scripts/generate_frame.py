@@ -5,14 +5,14 @@ Generate a single storyboard frame using Gemini 2.5 Flash Image (Nano Banana).
 
 Usage:
     python generate_frame.py \
-        --shot-id shot_01 \
-        --shot-list work/shot_list.json \
-        --out work/frames/shot_01_first.png
+        --beat work/beats/beat_intro.json \
+        --project work/project.json \
+        --out work/frames/beat_intro_first.png
 
 Or, for a character reference image (no shot context, just a character entry):
     python generate_frame.py \
         --character-id char_001 \
-        --shot-list work/shot_list.json \
+        --project work/project.json \
         --out work/frames/refs/char_001.png
 
 Requires: GEMINI_API_KEY in the environment.
@@ -131,35 +131,36 @@ def generate(prompt: str, out_path: Path, reference_images: list[Path] | None = 
             parts.append(types.Part.from_bytes(data=img_path.read_bytes(), mime_type=mime))
     parts.append(types.Part.from_text(text=prompt))
 
+    config_kwargs = {
+        "response_modalities": ["IMAGE", "TEXT"],
+    }
+    if hasattr(types, "ImageConfig"):
+        config_kwargs["image_config"] = types.ImageConfig(aspect_ratio=aspect_ratio)
+
     response = client.models.generate_content(
         model=MODEL,
         contents=[types.Content(role="user", parts=parts)],
-        config=types.GenerateContentConfig(
-            response_modalities=["IMAGE", "TEXT"],
-            image_config=types.ImageConfig(aspect_ratio=aspect_ratio),
-        ),
+        config=types.GenerateContentConfig(**config_kwargs),
     )
 
     saved = False
-    if not response.parts:
+    parts = getattr(response, 'parts', None)
+    if parts is None and response.candidates:
+        parts = response.candidates[0].content.parts
+    if not parts:
         sys.exit("ERROR: no response from Nano Banana (empty parts — may be a safety filter).")
-    for part in response.parts:
+    for part in parts:
         if part.text is not None:
             print(f"[nano-banana:text] {part.text}")
         elif part.inline_data is not None:
-            img = part.as_image()
-            img.save(str(out_path))
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_bytes(part.inline_data.data)
             print(f"[nano-banana] saved {out_path}")
             saved = True
             break
 
     if not saved:
         sys.exit("ERROR: no image returned from Nano Banana.")
-
-
-def load_shot_list(path: Path) -> dict:
-    with open(path) as f:
-        return json.load(f)
 
 
 def resolve_shot_character_refs(shot: dict, character_bible: list) -> list[Path]:
@@ -184,10 +185,15 @@ def resolve_shot_character_refs(shot: dict, character_bible: list) -> list[Path]
     return refs
 
 
+def load_project(path: Path) -> dict:
+    with open(path) as f:
+        return json.load(f)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--shot-list", required=True, help="Path to shot_list.json")
-    ap.add_argument("--shot-id", help="Shot ID to generate a frame for")
+    ap.add_argument("--beat", help="Path to a beat JSON file")
+    ap.add_argument("--project", required=True, help="Path to project.json")
     ap.add_argument("--character-id", help="Character ID for a reference portrait")
     ap.add_argument("--out", required=True, help="Output PNG path")
     ap.add_argument("--prompt-override", help="Use this prompt verbatim (skip builder)")
@@ -199,16 +205,16 @@ def main():
                     help="Disable automatic character ref resolution from shot subject")
     args = ap.parse_args()
 
-    if not (args.shot_id or args.character_id or args.prompt_override):
-        sys.exit("ERROR: pass one of --shot-id, --character-id, or --prompt-override.")
+    if not (args.beat or args.character_id or args.prompt_override):
+        sys.exit("ERROR: pass one of --beat, --character-id, or --prompt-override.")
 
-    data = load_shot_list(Path(args.shot_list))
-    style_bible = data.get("project", {}).get("style_bible", {})
-    character_bible = data.get("project", {}).get("character_bible", [])
+    project = load_project(Path(args.project))
+    style_bible = project.get("style_bible", {})
+    character_bible = project.get("character_bible", [])
 
     # Collect style reference images from CLI and/or project config
     ref_images = [Path(p) for p in args.style_ref]
-    project_style_ref = data.get("project", {}).get("style_reference_image")
+    project_style_ref = project.get("style_reference_image")
     if project_style_ref and not ref_images:
         ref_images = [Path(project_style_ref)]
 
@@ -226,14 +232,13 @@ def main():
             sys.exit(f"ERROR: character_id '{args.character_id}' not found.")
         prompt = build_character_prompt(character, style_bible)
     else:
-        shot = next((s for s in data["shots"] if s["id"] == args.shot_id), None)
-        if not shot:
-            sys.exit(f"ERROR: shot_id '{args.shot_id}' not found.")
-        prompt = build_shot_prompt(shot, style_bible)
+        with open(args.beat) as f:
+            beat = json.load(f)
+        prompt = build_shot_prompt(beat, style_bible)
 
-        # Auto-resolve character refs from the shot's subject if not provided
+        # Auto-resolve character refs from the beat's subject if not provided
         if not char_refs and not args.no_auto_char_refs:
-            char_refs = resolve_shot_character_refs(shot, character_bible)
+            char_refs = resolve_shot_character_refs(beat, character_bible)
 
     # Build the prompt prefix based on what references we have
     if ref_images or char_refs:
