@@ -10,6 +10,7 @@ work/**/*.txt
 # Secrets & environment
 .env
 .env.*
+!.env.example
 
 # Python
 __pycache__/

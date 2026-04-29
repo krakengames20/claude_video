@@ -2,5 +2,3 @@ google-genai
 python-dotenv
 pillow
 opencv-python
-moviepy
-elevenlabs
