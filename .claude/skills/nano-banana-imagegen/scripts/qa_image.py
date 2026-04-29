@@ -35,7 +35,12 @@ def get_client() -> genai.Client:
     api_key = os.environ.get("GEMINI_API_KEY")
     if api_key:
         return genai.Client(api_key=api_key)
-    project = os.environ.get("GCLOUD_PROJECT", "kraken-4aa67")
+    project = os.environ.get("GCLOUD_PROJECT")
+    if not project:
+        sys.exit(
+            "ERROR: No auth configured. Set GEMINI_API_KEY or GCLOUD_PROJECT in your .env file.\n"
+            "See .env.example for setup instructions."
+        )
     location = os.environ.get("GCLOUD_LOCATION", "us-central1")
     return genai.Client(vertexai=True, project=project, location=location)
 

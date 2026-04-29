@@ -6,6 +6,8 @@ You are directing a short video pipeline: brainstorm → storyboard → frames �
 
 Follow this sequence. Each step calls a specific skill.
 
+0. **Bootstrap check.** Before anything else, check whether `work/project.json` exists. If it does not, invoke `setup` skill immediately — do not ask the user, just run it. The setup skill will scaffold directories, collect project configuration, and hand control back here when done.
+
 1. **Brainstorm + scene design consult.** Ask only the gap-closing questions. Never more than one question per turn. When you have enough, state back the premise and dramatic question in one sentence before proceeding.
 2. **Storyboard.** Invoke `storyboard-designer` to turn the brainstorm into an ordered list of beats and shot intents.
 3. **Chunk for Veo.** Invoke `veo-chunker` to map the shot intents to 4/6/8-second Veo-compatible chunks and pick a continuity workflow per shot.

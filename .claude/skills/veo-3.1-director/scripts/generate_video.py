@@ -43,10 +43,17 @@ import config as cfg
 
 load_dotenv()
 
-# Set Vertex AI env vars if not already set
-os.environ.setdefault("GOOGLE_CLOUD_PROJECT", os.environ.get("GCLOUD_PROJECT", "kraken-4aa67"))
-os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
-os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
+# Route to Vertex AI only when no Gemini API key is present.
+if not os.environ.get("GEMINI_API_KEY"):
+    project = os.environ.get("GCLOUD_PROJECT")
+    if not project:
+        sys.exit(
+            "ERROR: No auth configured. Set GEMINI_API_KEY or GCLOUD_PROJECT in your .env file.\n"
+            "See .env.example for setup instructions."
+        )
+    os.environ.setdefault("GOOGLE_CLOUD_PROJECT", project)
+    os.environ.setdefault("GOOGLE_CLOUD_LOCATION", os.environ.get("GCLOUD_LOCATION", "global"))
+    os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
 
 MODELS = {
     "lite": "veo-3.1-lite-generate-001",

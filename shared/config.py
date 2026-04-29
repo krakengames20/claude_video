@@ -8,60 +8,60 @@ descriptions, location descriptions, and reference image paths. Both
 Nano Banana (image) and Veo 3.1 (video) scripts import from here to
 auto-augment prompts during generation.
 
-Customize the dictionaries below for your project. The helper functions
-at the bottom are reusable across projects — don't modify those.
+HOW TO USE THIS FILE:
+  Run the /setup skill to have Claude guide you through filling this in.
+  Or edit manually: replace every TODO block with your project's content.
+  The helper functions at the bottom are reusable — don't modify those.
 
 Sections:
     STYLES          - named style keyword -> full description
     NEGATIVE_GLOBAL - terms appended to every negative prompt
-    SHOT_TYPES      - camera/composition presets from STYLESHEET.md
+    SHOT_TYPES      - camera/composition presets
     CHARACTERS      - canonical character descriptions + ref image paths
     LOCATIONS       - canonical location descriptions + ref image paths
-
-Helper functions:
-    style_prompt()      - expand style keys into prompt text
-    negative_prompt()   - merge shot negative with global negative
-    character()         - look up character by ID
-    location()          - look up location by ID
-    augment_prompt()    - full auto-augmentation pipeline
 """
 
 from pathlib import Path
 
-# ── Project Defaults ────────────────────────────────────────────────────────
+# ── Project Defaults ─────────────────────────────────────────────────────────
 # Change these once here — both Nano Banana and Veo scripts read from config.
 
 ASPECT_RATIO = "16:9"   # "16:9" or "9:16"
 RESOLUTION = "720p"     # "720p" or "1080p"
 
-# ── Style Keywords ──────────────────────────────────────────────────────────
+# ── Style Keywords ────────────────────────────────────────────────────────────
 # Named style terms that expand to full descriptions when referenced in prompts.
 # TODO: Replace with your project's visual style vocabulary.
+# Each key maps to a phrase appended to every generated prompt.
 
 STYLES = {
     "core_style": (
-        "sgraffito painterly, heavy impasto texture, textured brushwork "
-        "with visible knife strokes, sci-fi noir illustration"
+        # TODO: describe your rendering technique and aesthetic,
+        # e.g. "oil painting, impasto texture, expressive brushwork"
+        "TODO: your core art style description"
     ),
     "palette": (
-        "rhodium silver and cold blue dominant, forge orange and violet "
-        "accents, harsh artificial whites, deep iron shadows"
+        # TODO: describe your color palette,
+        # e.g. "deep teals and warm ambers, high contrast, desaturated shadows"
+        "TODO: your color palette description"
     ),
     "lighting": (
-        "cold overhead institutional downlight, harsh fluorescent fill, "
-        "metallic reflections from rhodium surfaces, deep shadows under "
-        "brows and chins, no warm light sources"
+        # TODO: describe your lighting approach,
+        # e.g. "soft directional daylight, long shadows, golden hour warmth"
+        "TODO: your lighting description"
     ),
 }
 
 NEGATIVE_GLOBAL = (
-    "photorealistic, smooth digital rendering, cartoon, anime, "
-    "warm sunlight, soft pastel colors"
+    # TODO: list rendering styles you want to exclude from every image,
+    # e.g. "photorealistic, CGI, cartoon, anime, watercolor"
+    "TODO: global negative style terms"
 )
 
 
-# ── Shot Type Templates ─────────────────────────────────────────────────────
-# Camera/composition presets extracted from STYLESHEET.md.
+# ── Shot Type Templates ───────────────────────────────────────────────────────
+# Camera/composition presets. Add or remove entries to match your style guide.
+# TODO: Replace with your project's shot types from STYLESHEET.md.
 
 SHOT_TYPES = {
     "wide_establishing": {
@@ -82,127 +82,52 @@ SHOT_TYPES = {
         ),
         "purpose": "emotional beats, reactions, detail emphasis",
     },
+    # TODO: add more shot types as needed
 }
 
 
-# ── Characters ──────────────────────────────────────────────────────────────
-# Canonical character descriptions. "description" is the locked text to use
-# verbatim in prompts. "reference_image" is the path to the identity-anchor
-# portrait under work/frames/refs/.
-# TODO: Replace with your project's characters.
+# ── Characters ────────────────────────────────────────────────────────────────
+# Canonical character descriptions. "description" is the locked text used
+# verbatim in prompts. "reference_image" is the generated portrait path
+# under work/frames/refs/.
+# TODO: Replace with your project's characters. Use one entry per character.
 
 CHARACTERS = {
-    "char_kess": {
-        "name": "Kess BravoSierra",
-        "description": (
-            "a 42-year-old athletic man with light olive skin, short dark hair "
-            "graying at temples, warm green eyes, small scar on chin, wearing a "
-            "dark blue Deployed Admin uniform with silver trim and duty belt"
-        ),
-        "accent_colors": "deep cobalt blue and steel gray",
-        "input_reference": "input/characters/Kess_BravoSierra/Kess_BravoSierra_dramatic_sgraffito_looking_000.jpg",
-        "reference_image": "work/frames/refs/char_kess.png",
-    },
-    "char_alnico": {
-        "name": "Alnico",
-        "description": (
-            "a tall willowy woman in her 50s with pale shimmering skin, silver-white "
-            "hair, unnaturally bright violet eyes, wearing flowing dark robes with "
-            "geometric patterns and metallic threading, GraviMancer spiral insignia "
-            "on shoulder"
-        ),
-        "accent_colors": "violet and silver shimmer",
-        "input_reference": "input/characters/Alnico/Alnico_dramatic_sgraffito_looking_000.jpg",
-        "reference_image": "work/frames/refs/char_alnico.png",
-    },
-    "char_tarus": {
-        "name": "Tarus",
-        "description": (
-            "a 53-year-old stocky powerful man with dark brown skin embedded with "
-            "metallic dust, calculating eyes, cybernetic left arm with rhodium-reinforced "
-            "industrial plating, wearing a Miners Guild jacket with rhodium threading "
-            "and heavy work boots"
-        ),
-        "accent_colors": "industrial iron and forge orange",
-        "input_reference": "input/characters/Tarus/Tarus_dramatic_sgraffito_looking_000.jpg",
-        "reference_image": "work/frames/refs/char_tarus.png",
-    },
-    "char_liliane": {
-        "name": "Liliane FoxKilo",
-        "description": (
-            "a slender woman appearing 37 with pale skin, dark brown hair in strict "
-            "bun, hazel eyes with warmth but weariness, FK-382 tattoo on wrist, wearing "
-            "a gray bureaucratic Desk Admin jacket with Governor's rhodium insignia pin"
-        ),
-        "accent_colors": "rhodium silver and cold blue",
-        "input_reference": "input/characters/Liliane_FoxKilo/Liliane_FoxKilo_dramatic_sgraffito_looking_000.jpg",
-        "reference_image": "work/frames/refs/char_liliane.png",
-    },
+    # "char_hero": {
+    #     "name": "Hero Name",
+    #     "description": (
+    #         "a [age]-year-old [build] with [skin tone], [hair], [eyes], "
+    #         "wearing [signature outfit]"
+    #     ),
+    #     "accent_colors": "TODO: character's signature colors",
+    #     "input_reference": "input/characters/HeroName/hero_reference.jpg",
+    #     "reference_image": "work/frames/refs/char_hero.png",
+    # },
 }
 
 
-# ── Locations ───────────────────────────────────────────────────────────────
+# ── Locations ─────────────────────────────────────────────────────────────────
 # Canonical location descriptions and reference images.
-# TODO: Replace with your project's locations.
+# TODO: Replace with your project's locations. Use one entry per location.
 
 LOCATIONS = {
-    "admin_hub": {
-        "name": "Administrative Hub",
-        "description": (
-            "brutalist government buildings with rhodium accents, cold institutional "
-            "aesthetic, metal walls with geometric precision, harsh artificial lighting, "
-            "sterile controlled environment"
-        ),
-        "accent_colors": "rhodium silver and cold blue",
-        "reference_images": {
-            "cinematic": "input/locations/Admin_Hub/Admin_Hub_cinematic_001.jpg",
-            "tactical": "input/locations/Admin_Hub/Admin_Hub_tactical_001.jpg",
-            "wormseye": "input/locations/Admin_Hub/Admin_Hub_wormseye_001.jpg",
-        },
-    },
-    "dust_desert": {
-        "name": "Dust Desert",
-        "description": (
-            "vast arid desert landscape with metallic dust particles in the air, "
-            "harsh sunlight, barren terrain"
-        ),
-        "accent_colors": "ochre and dust brown",
-        "reference_images": {
-            "cinematic": "input/locations/Dust_Desert/Dust_Desert_cinematic_001.jpg",
-            "wormseye": "input/locations/Dust_Desert/Dust_Desert_wormseye_001.jpg",
-        },
-    },
-    "the_scar": {
-        "name": "The Scar",
-        "description": (
-            "massive geological formation, a deep rift or canyon with exposed mineral "
-            "deposits, dangerous and remote terrain"
-        ),
-        "accent_colors": "rust red and dark iron",
-        "reference_images": {
-            "cinematic": "input/locations/The_Scar/The_Scar_cinematic_001.jpg",
-            "tactical": "input/locations/The_Scar/The_Scar_tactical_001.jpg",
-            "wormseye": "input/locations/The_Scar/The_Scar_wormseye_001.jpg",
-        },
-    },
-    "trailblazer_camp": {
-        "name": "TrailBlazer Camp",
-        "description": (
-            "frontier settlement with organic construction, contrast to brutalist "
-            "Admin Hub, practical pioneering infrastructure"
-        ),
-        "accent_colors": "earth tones and worn metal",
-        "reference_images": {
-            "cinematic": "input/locations/TrailBlazer_Camp/TrailBlazer_Camp_cinematic_001.jpg",
-            "tactical": "input/locations/TrailBlazer_Camp/TrailBlazer_Camp_tactical_001.jpg",
-            "wormseye": "input/locations/TrailBlazer_Camp/TrailBlazer_Camp_wormseye_001.jpg",
-        },
-    },
+    # "location_main": {
+    #     "name": "Location Name",
+    #     "description": (
+    #         "TODO: visual description of the location's architecture, "
+    #         "atmosphere, and defining features"
+    #     ),
+    #     "accent_colors": "TODO: location's dominant colors",
+    #     "reference_images": {
+    #         "cinematic": "input/locations/LocationName/cinematic_001.jpg",
+    #         "tactical": "input/locations/LocationName/tactical_001.jpg",
+    #     },
+    # },
 }
 
 
-# ── Helper Functions ────────────────────────────────────────────────────────
-# These are reusable across projects. No need to modify.
+# ── Helper Functions ──────────────────────────────────────────────────────────
+# Reusable across projects. Do not modify.
 
 def style_prompt(keys: list[str] | None = None) -> str:
     """Build a style prompt string from named style keys.
@@ -255,11 +180,12 @@ def location_ref_image(loc_id: str, view: str = "cinematic") -> Path | None:
 def augment_prompt(prompt: str, style_keys: list[str] | None = None) -> str:
     """Auto-augment a prompt with style terms from the config.
 
-    Appends the style suffix to the end of the prompt if not already present.
-    Skips augmentation if core style terms are already in the prompt.
+    Skips augmentation if STYLES still contain TODO placeholders.
     """
     suffix = style_prompt(style_keys)
+    if not suffix or "TODO" in suffix:
+        return prompt
     first_style_key = list(STYLES.keys())[0] if STYLES else ""
-    if first_style_key and first_style_key in prompt.lower():
+    if first_style_key and STYLES.get(first_style_key, "")[:20].lower() in prompt.lower():
         return prompt
     return prompt.rstrip(".") + ". " + suffix + "."

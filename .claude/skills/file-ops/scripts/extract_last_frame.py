@@ -99,7 +99,7 @@ def main():
     ap.add_argument("--shot-id", help="Shot ID — auto-finds video in WORK/VIDEOS/")
     ap.add_argument("--video-dir", help="Directory of videos for batch extraction")
     ap.add_argument("--out", help="Output PNG path (single mode)")
-    ap.add_argument("--out-dir", help="Output directory (batch mode)", default="WORK/FRAMES/LAST")
+    ap.add_argument("--out-dir", help="Output directory (batch mode)", default="work/frames/last")
     ap.add_argument("--offset", type=int, default=0,
                     help="Frames to step back from the end (default 0 = last frame)")
 
@@ -119,7 +119,7 @@ def main():
 
     elif args.shot_id:
         # Shot ID mode — find video automatically
-        video_dir = Path("WORK/VIDEOS")
+        video_dir = Path("work/videos")
         video_path = find_video(args.shot_id, video_dir)
         if not video_path:
             sys.exit(f"ERROR: no video found for {args.shot_id} in {video_dir}")

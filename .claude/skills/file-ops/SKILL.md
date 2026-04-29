@@ -1,3 +1,8 @@
+---
+name: file-ops
+description: Pipeline file management utilities for sorting QA-graded video outputs and extracting last frames for continuity chaining. Use when graded videos need sorting into subfolders, when extracting the last frame of a clip to seed the next shot, or when the user says "sort videos", "extract last frame", or "continuity chain".
+---
+
 # file-ops
 
 Pipeline file management utilities: sorting QA-graded outputs and extracting frames for continuity chaining.
