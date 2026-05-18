@@ -24,7 +24,7 @@ def get_client() -> genai.Client:
     api_key = os.environ.get("GEMINI_API_KEY")
     if api_key:
         return genai.Client(api_key=api_key)
-    project = os.environ.get("GCLOUD_PROJECT", "kraken-4aa67")
+    project = os.environ.get("GCLOUD_PROJECT")
     location = os.environ.get("GCLOUD_LOCATION", "us-central1")
     return genai.Client(vertexai=True, project=project, location=location)
 
