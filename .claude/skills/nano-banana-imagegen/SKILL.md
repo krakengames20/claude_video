@@ -1,6 +1,11 @@
 ---
 name: nano-banana-imagegen
-description: Generate and QA storyboard frames using Nano Banana Pro (gemini-3-pro-image-preview). Use when a shot needs a first-frame or reference image before Veo video generation. Always pass style reference + character reference images as multi-modal input. Always run image QA after generation.
+description: Generate and QA storyboard frames using Nano Banana Pro (gemini-3-pro-image-preview). Use when a shot needs a first-frame or reference image before Veo video generation. Always pass style reference + character reference images as multi-modal input. Always run image QA after generation. Designed to be invokable by a subagent so per-shot generation + QA loops stay out of the main conversation.
+license: MIT
+compatibility: "Python 3.10+. Requires google-genai, pillow, python-dotenv. Auth: GEMINI_API_KEY or `gcloud auth application-default login` (Vertex AI). Model: gemini-3-pro-image-preview."
+metadata:
+  author: VIDEO_CLAUDE_CODE
+  version: 0.1.0
 ---
 
 # nano-banana-imagegen

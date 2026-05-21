@@ -7,22 +7,22 @@ Used to seed the next shot's first-frame for scene continuity
 
 Usage:
     # Single video
-    python .claude/skills/file-ops/scripts/extract_last_frame.py \
+    python .claude/skills/video-pipeline-file-ops/scripts/extract_last_frame.py \
         --video WORK/VIDEOS/shot_01.mp4 \
         --out WORK/FRAMES/LAST/shot_01_last.png
 
     # Auto: extract from a shot ID, finds video in WORK/VIDEOS/ tree
-    python .claude/skills/file-ops/scripts/extract_last_frame.py \
+    python .claude/skills/video-pipeline-file-ops/scripts/extract_last_frame.py \
         --shot-id shot_01 \
         --out WORK/FRAMES/LAST/shot_01_last.png
 
     # Batch: all videos in a directory
-    python .claude/skills/file-ops/scripts/extract_last_frame.py \
+    python .claude/skills/video-pipeline-file-ops/scripts/extract_last_frame.py \
         --video-dir WORK/VIDEOS \
         --out-dir WORK/FRAMES/LAST
 
     # Step back N frames from the end (default 0 = true last frame)
-    python .claude/skills/file-ops/scripts/extract_last_frame.py \
+    python .claude/skills/video-pipeline-file-ops/scripts/extract_last_frame.py \
         --video WORK/VIDEOS/shot_01.mp4 \
         --offset 2 \
         --out WORK/FRAMES/LAST/shot_01_last.png

@@ -1,13 +1,36 @@
 ---
-name: veo-3.1-director
-description: Generate video clips with Veo 3.1 via the Gemini API, and QA each clip for defects. Three generation modes — image_to_video, first+last frame interpolation, and video extension. Claude analyzes the frame, the user provides prompt direction, and Claude crafts a simple literal prompt. No auto-augmentation, no complex workflows.
+name: veo-3-1-director
+description: Generate video clips with Veo 3.1 via the Gemini API or Vertex AI, and QA each clip for defects. Three generation modes — image_to_video, first+last frame interpolation, and video extension. Claude analyzes the frame, the user provides prompt direction, and Claude crafts a simple literal prompt. No auto-augmentation, no complex workflows.
+license: MIT
+compatibility: "Python 3.10+. Requires google-genai and python-dotenv. Auth: GEMINI_API_KEY or `gcloud auth application-default login` (Vertex AI). Veo 3.1 Lite available on both backends; video extension (mode 3) requires the full Veo 3.1 model on Vertex AI."
+metadata:
+  author: VIDEO_CLAUDE_CODE
+  version: 0.1.0
 ---
 
-# veo-3.1-director
+# veo-3-1-director
 
 ## Role in the pipeline
 
 Takes approved storyboard frames and produces video clips. Each clip is QA'd against a four-axis defect rubric. Never proceed to video generation without explicit user sign-off on the storyboard frames.
+
+## Prerequisite: subagent-driven planning and image generation
+
+Generating a storyboard and its frames is context-heavy: every shot's prompt, every reference image attached, every QA report. Doing this in the main conversation buries the user under intermediate output and burns context the director step still needs.
+
+**Before any video is generated, you MUST ask the user once:**
+
+> "I'd like to spin up subagents to handle storyboard planning and per-shot image generation + QA in isolation. Each subagent works on one beat (or a small group), reports back only the approved frame path. Is that ok?"
+
+If the user agrees, dispatch the work:
+
+- One subagent per beat (or grouped by scene) for `storyboard-designer` + `nano-banana-imagegen`.
+- Each subagent runs its own image QA loop using `qa_image.py` and only returns the final approved frame path + QA report path.
+- Aggregate the returned frame paths in the main conversation and present them at the **human approval gate** before invoking this skill.
+
+If the user declines, run everything in the main conversation and accept the context cost.
+
+Do not silently skip this question — the user needs to consent to the parallel dispatch because subagent runs are billed and visible in the session log.
 
 ## Three generation modes
 
@@ -16,7 +39,7 @@ Takes approved storyboard frames and produces video clips. Each clip is QA'd aga
 First frame only. The base image sets the scene; the prompt describes what happens next.
 
 ```bash
-python .claude/skills/veo-3.1-director/scripts/generate_video.py \
+python .claude/skills/veo-3-1-director/scripts/generate_video.py \
     --shot-id shot_01 \
     --shot-list work/shot_list.json \
     --out work/videos/ \
@@ -29,7 +52,7 @@ python .claude/skills/veo-3.1-director/scripts/generate_video.py \
 Both first and last frame images. Veo interpolates the motion between them. Use when you need precise control over where the shot ends — e.g., a character must reach a specific position.
 
 ```bash
-python .claude/skills/veo-3.1-director/scripts/generate_video.py \
+python .claude/skills/veo-3-1-director/scripts/generate_video.py \
     --shot-id shot_02 \
     --shot-list work/shot_list.json \
     --last-frame work/frames/last/shot_01_last.png \
@@ -45,7 +68,7 @@ Continue from the last second of a Veo-generated video. Veo reads the final 24 f
 **Only available on Veo 3.1 / 3.1 Fast — NOT on Veo 3.1 Lite.** The script automatically uses the full model (`veo-3.1-generate-preview`) for extension, regardless of the default model setting.
 
 ```bash
-python .claude/skills/veo-3.1-director/scripts/generate_video.py \
+python .claude/skills/veo-3-1-director/scripts/generate_video.py \
     --shot-id shot_02 \
     --shot-list work/shot_list.json \
     --extend-video work/videos/shot_01.mp4 \
@@ -59,7 +82,7 @@ python .claude/skills/veo-3.1-director/scripts/generate_video.py \
 For seamless transitions on Veo 3.1 Lite (which lacks video extension), use the last-frame extraction workflow:
 
 1. Generate shot N with `image_to_video`
-2. Extract the last frame: `python .claude/skills/file-ops/scripts/extract_last_frame.py --video work/videos/shot_N.mp4 --out work/frames/last/shot_N_last.png`
+2. Extract the last frame: `python .claude/skills/video-pipeline-file-ops/scripts/extract_last_frame.py --video work/videos/shot_N.mp4 --out work/frames/last/shot_N_last.png`
 3. Use that extracted frame as the FIRST frame of shot N+1 (set `continuity.first_frame_image` in the shot list)
 4. Optionally also provide a `--last-frame` for even tighter control
 
@@ -156,7 +179,7 @@ Each gets a matching `.txt` prompt file. When `number_of_videos=1`, no suffix is
 
 ## Video QA rubric — the four reject axes
 
-Run `.claude/skills/veo-3.1-director/scripts/qa_video.py` after every clip. Four axes:
+Run `.claude/skills/veo-3-1-director/scripts/qa_video.py` after every clip. Four axes:
 
 1. **Anatomical integrity.** Hands, faces, limbs. No morphing, extra fingers, face melting.
 2. **Lip-sync.** Only when dialogue is present. Mouth movement must match speech.
@@ -167,7 +190,7 @@ Any axis = `fail` → clip rejected. Axis = `warn` → surface to user, don't au
 
 ## QA grading
 
-Videos are graded A-F and copied to `work/videos/{grade}/`:
+Videos are graded A-F. `qa_video.py` renames the file in place with the grade as a **suffix**, then `video-pipeline-file-ops/sort_graded.py` can move them into `work/videos/{grade}/` on demand.
 
 | Grade | Criteria | keep |
 |-------|----------|------|
@@ -178,6 +201,20 @@ Videos are graded A-F and copied to `work/videos/{grade}/`:
 | F | Two+ fails | false |
 
 **All videos are always kept.** The user inspects and deletes manually.
+
+### Naming convention (important)
+
+Grade is appended at the **end** of the filename, never the front:
+
+```
+shot_01_v1.mp4       (before QA)
+shot_01_v1_A.mp4     (after QA)
+shot_01_v1_A_QA.json (sidecar)
+```
+
+The shot index (`shot_01`, `shot_02`, ...) is the position in the beat track. Keeping it as the leading token preserves narrative order under natural / alphabetical sort in any file browser, video-editor bin, or directory iterator. A grade prefix would re-sort the directory by quality and destroy that order.
+
+Do not rename graded files to put the grade in front. `sort_graded.py` and downstream tooling rely on the suffix pattern `*_{A-F}.mp4`.
 
 ## Prompt logging
 

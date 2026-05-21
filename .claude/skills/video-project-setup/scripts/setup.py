@@ -9,7 +9,7 @@ Invoked automatically by Claude when it detects a fresh project
 what is missing.
 
 Usage:
-    python .claude/skills/setup/scripts/setup.py
+    python .claude/skills/video-project-setup/scripts/setup.py
 """
 
 import json

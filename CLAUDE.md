@@ -6,21 +6,22 @@ You are directing a short video pipeline: brainstorm → storyboard → frames �
 
 Follow this sequence. Each step calls a specific skill.
 
-0. **Bootstrap check.** Before anything else, check whether `work/project.json` exists. If it does not, invoke `setup` skill immediately — do not ask the user, just run it. The setup skill will scaffold directories, collect project configuration, and hand control back here when done.
+0. **Bootstrap check.** Before anything else, check whether `work/project.json` exists. If it does not, invoke `video-project-setup` skill immediately — do not ask the user, just run it. The setup skill will scaffold directories, collect project configuration, and hand control back here when done.
 
 1. **Brainstorm + scene design consult.** Ask only the gap-closing questions. Never more than one question per turn. When you have enough, state back the premise and dramatic question in one sentence before proceeding.
-2. **Storyboard.** Invoke `storyboard-designer` to turn the brainstorm into an ordered list of beats and shot intents.
+2. **Subagent dispatch gate.** Before storyboarding and image generation, ask the user once: *"I'd like to spin up subagents to handle storyboard planning and per-shot image generation + QA in isolation. Each subagent returns only the approved frame paths so we don't bury the main conversation. Ok?"* If yes, run steps 2a–4 inside subagents (one per beat or scene group) and aggregate results back. If no, run them in the main thread.
+2a. **Storyboard.** Invoke `storyboard-designer` to turn the brainstorm into an ordered list of beats and shot intents.
 3. **Chunk for Veo.** Invoke `veo-chunker` to map the shot intents to 4/6/8-second Veo-compatible chunks and pick a continuity workflow per shot.
-4. **Generate frames.** Invoke `nano-banana-imagegen` to generate the first-frame image for every shot. **Scene continuity: if consecutive shots share the same location/background, pass the previous approved frame as a style reference (`--style-ref`) so backgrounds stay locked. Only skip this when the camera switches to a different location or perspective.** Run image QA immediately.
+4. **Generate frames.** Invoke `nano-banana-imagegen` to generate the first-frame image for every shot. **Scene continuity: if consecutive shots share the same location/background, pass the previous approved frame as a style reference (`--style-ref`) so backgrounds stay locked. Only skip this when the camera switches to a different location or perspective.** Run image QA immediately. If subagent dispatch was approved in step 2, each subagent owns its image QA loop and only reports the final approved frame.
 5. **Human frame approval gate.** Present all QA-passed frames to the user for review. **Do not proceed to video generation until the user explicitly approves the frames.** If the user requests changes, regenerate the affected frames and re-run QA.
-6. **Generate videos.** Invoke `veo-3.1-director` shot by shot. Three generation modes available — pick the right one per shot:
+6. **Generate videos.** Invoke `veo-3-1-director` shot by shot. Three generation modes available — pick the right one per shot:
    - **`image_to_video`** (default) — first frame only. Use for most shots.
    - **`first_and_last_frame`** — first + last frame interpolation. Use when you need precise control over where the shot ends.
    - **`extend_video`** — continue from the last second of a Veo-generated clip. Use for seamless speech/action continuity across 8s boundaries. Only available on full Veo 3.1 (not Lite).
    
-   **Continuity chaining:** When consecutive shots need seamless transitions (e.g., a 30s speech chunked into 8s clips), extract the last frame of shot N (`.claude/skills/file-ops/scripts/extract_last_frame.py`) and use it as the first frame of shot N+1. This works on all models including Lite.
+   **Continuity chaining:** When consecutive shots need seamless transitions (e.g., a 30s speech chunked into 8s clips), extract the last frame of shot N (`.claude/skills/video-pipeline-file-ops/scripts/extract_last_frame.py`) and use it as the first frame of shot N+1. This works on all models including Lite.
    
-   Before prompting, look at the frame, understand what's in it, and ask the user for prompt direction. Craft simple literal prompts (see Veo prompting rules in `.claude/skills/veo-3.1-director/SKILL.md`). Default generates 2 video variants per shot (`number_of_videos=2`). Run video QA after each batch. Filter out defective clips and flag them for re-prompt.
+   Before prompting, look at the frame, understand what's in it, and ask the user for prompt direction. Craft simple literal prompts (see Veo prompting rules in `.claude/skills/veo-3-1-director/SKILL.md`). Default generates 2 video variants per shot (`number_of_videos=2`). Run video QA after each batch. Filter out defective clips and flag them for re-prompt.
 7. **Deliver.** Present keeper clips with their shot IDs and the reject list with reasons.
 
 Each beat is a standalone JSON file under `work/beats/`. Project-wide config (style bible, character bible) lives in `work/project.json`.
@@ -59,7 +60,7 @@ Nothing moves forward without passing QA.
 
 After image generation, run `.claude/skills/nano-banana-imagegen/scripts/qa_image.py`. If any frame fails composition, regenerate before calling Veo.
 
-After video generation, run `.claude/skills/veo-3.1-director/scripts/qa_video.py`. Videos are graded A-F with grade prepended to the filename (e.g., `B_shot_01.mp4`). QA report saved alongside as `B_shot_01_QA.json`. Run `.claude/skills/file-ops/scripts/sort_graded.py` to batch-sort into grade subfolders on demand. All videos are always kept — the user deletes manually.
+After video generation, run `.claude/skills/veo-3-1-director/scripts/qa_video.py`. Videos are graded A-F with the grade **appended as a suffix** to the filename (e.g., `shot_01_v1_B.mp4`). QA report saved alongside as `shot_01_v1_B_QA.json`. Grade-as-suffix preserves natural shot ordering (`shot_01`, `shot_02`, ...) in folder listings. Run `.claude/skills/video-pipeline-file-ops/scripts/sort_graded.py` to batch-sort into grade subfolders on demand. All videos are always kept — the user deletes manually.
 
 ## Core prompting pillars (non-negotiable)
 
@@ -77,7 +78,7 @@ The foundation of effective AI video is the base image — it matters more than 
 
 **Default model:** `veo-3.1-lite-generate-preview`. Default generates 2 variants per shot.
 
-Full prompting guide in `.claude/skills/veo-3.1-director/SKILL.md`.
+Full prompting guide in `.claude/skills/veo-3-1-director/SKILL.md`.
 
 ## Environment
 
@@ -130,5 +131,5 @@ Key flow: Human brief → frames → image QA → human approval → Claude craf
 - `.claude/skills/storyboard-designer/SKILL.md` — beat frameworks + shot intents
 - `.claude/skills/veo-chunker/SKILL.md` — Veo constraint fitting
 - `.claude/skills/nano-banana-imagegen/SKILL.md` — image prompting + QA
-- `.claude/skills/veo-3.1-director/SKILL.md` — Veo prompting + QA
-- `.claude/skills/file-ops/SKILL.md` — sort graded, extract frames, video post-production
+- `.claude/skills/veo-3-1-director/SKILL.md` — Veo prompting + QA
+- `.claude/skills/video-pipeline-file-ops/SKILL.md` — sort graded, extract frames, video post-production

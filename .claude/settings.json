@@ -1,9 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python3 .claude/skills/setup/scripts/setup.py*)",
-      "Bash(python3 .claude/skills/veo-3.1-director/scripts/generate_video.py *)",
-      "Bash(python3 .claude/skills/veo-3.1-director/scripts/qa_video.py *)",
+      "Bash(python3 .claude/skills/video-project-setup/scripts/setup.py*)",
+      "Bash(python3 .claude/skills/veo-3-1-director/scripts/generate_video.py *)",
+      "Bash(python3 .claude/skills/veo-3-1-director/scripts/qa_video.py *)",
       "Bash(python3 .claude/skills/nano-banana-imagegen/scripts/qa_image.py *)",
       "Bash(python3 .claude/skills/nano-banana-imagegen/scripts/generate_frame.py *)",
       "Bash(python3 .claude/skills/*/scripts/*.py *)",

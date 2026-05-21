@@ -1,6 +1,11 @@
 ---
 name: storyboard-designer
 description: Turn a brainstorm into a structured shot list. Use when the user has a video premise and needs it broken into beats and shot intents before frames or videos are generated. Triggers include "storyboard this", "plan shots for", "break my idea into scenes", or any handoff from a brainstorming conversation to concrete production.
+license: MIT
+compatibility: "Python 3.10+. No external API calls. Part of the Veo storyboard skill pack — outputs feed veo-chunker, nano-banana-imagegen, and veo-3-1-director."
+metadata:
+  author: VIDEO_CLAUDE_CODE
+  version: 0.1.0
 ---
 
 # storyboard-designer

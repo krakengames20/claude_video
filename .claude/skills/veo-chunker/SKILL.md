@@ -1,6 +1,11 @@
 ---
 name: veo-chunker
 description: Fit a storyboard to Veo 3.1's runtime constraints. Use after storyboard-designer has produced a shot list, before any video is generated. Picks the correct Veo workflow per shot (image-to-video, first-and-last-frame, or ingredients-to-video) and locks durations to 4, 6, or 8 seconds. Every workflow requires at least one reference image. Triggers include "chunk this for Veo", "prepare shots for video gen", or as an automatic step after storyboarding.
+license: MIT
+compatibility: "Python 3.10+. No external API calls. Reads storyboard output and produces shot intents consumable by nano-banana-imagegen and veo-3-1-director."
+metadata:
+  author: VIDEO_CLAUDE_CODE
+  version: 0.1.0
 ---
 
 # veo-chunker

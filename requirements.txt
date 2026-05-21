@@ -1,4 +1,5 @@
-google-genai
-python-dotenv
-pillow
-opencv-python
+google-genai>=0.3.0
+python-dotenv>=1.0.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+

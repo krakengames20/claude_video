@@ -1,12 +1,17 @@
 """
-sort_graded.py — Move grade-prefixed videos into grade subfolders.
+sort_graded.py — Move grade-suffixed videos into grade subfolders.
 
-Reads a directory for files matching {A-F}_*.mp4, moves each into
-a {grade}/ subfolder. Also moves matching .txt and _QA.json sidecars.
+Reads a directory for files matching *_{A-F}.mp4 (grade suffix written
+by qa_video.py), moves each into a {grade}/ subfolder. Also moves
+matching .txt and _QA.json sidecars.
+
+The grade is a SUFFIX (not a prefix) so natural alphabetical sorting in
+the source directory preserves shot order (shot_01, shot_02, ...) before
+files are moved into per-grade folders.
 
 Usage:
-    python .claude/skills/file-ops/scripts/sort_graded.py work/videos/
-    python .claude/skills/file-ops/scripts/sort_graded.py work/videos/ --dry-run
+    python .claude/skills/video-pipeline-file-ops/scripts/sort_graded.py work/videos/
+    python .claude/skills/video-pipeline-file-ops/scripts/sort_graded.py work/videos/ --dry-run
 """
 
 import argparse
@@ -15,16 +20,16 @@ import shutil
 import sys
 from pathlib import Path
 
-GRADE_RE = re.compile(r"^([A-F])_(.+\.mp4)$")
+GRADE_RE = re.compile(r"^(.+)_([A-F])\.mp4$")
 
 
 def sort_graded(directory: Path, dry_run: bool = False) -> int:
     moved = 0
-    for mp4 in sorted(directory.glob("[A-F]_*.mp4")):
+    for mp4 in sorted(directory.glob("*_[A-F].mp4")):
         m = GRADE_RE.match(mp4.name)
         if not m:
             continue
-        grade = m.group(1)
+        grade = m.group(2)
         grade_dir = directory / grade
         if not dry_run:
             grade_dir.mkdir(exist_ok=True)
@@ -48,7 +53,7 @@ def sort_graded(directory: Path, dry_run: bool = False) -> int:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Sort grade-prefixed videos into subfolders.")
+    ap = argparse.ArgumentParser(description="Sort grade-suffixed videos into per-grade subfolders.")
     ap.add_argument("directory", help="Directory containing graded videos")
     ap.add_argument("--dry-run", action="store_true", help="Show what would be moved without moving")
     args = ap.parse_args()

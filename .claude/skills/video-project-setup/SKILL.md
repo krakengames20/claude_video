@@ -1,9 +1,14 @@
 ---
-name: setup
-description: Initialize a new video project. Scaffolds the input/ and work/ directory trees, creates work/project.json, and guides project configuration. Use when the project has not been initialized (work/project.json does not exist), or when the user says "set up project", "initialize project", "start new project", "configure project", or "new project".
+name: video-project-setup
+description: Initialize a new video project for the Veo storyboard pack. Scaffolds the input/ and work/ directory trees, creates work/project.json, and guides project configuration. Use when the project has not been initialized (work/project.json does not exist), or when the user says "set up video project", "initialize video project", "start new video project", or "new video project".
+license: MIT
+compatibility: "Python 3.10+. No external API calls. Part of the Veo storyboard skill pack — paired with storyboard-designer, veo-chunker, nano-banana-imagegen, veo-3-1-director, video-pipeline-file-ops."
+metadata:
+  author: VIDEO_CLAUDE_CODE
+  version: 0.1.0
 ---
 
-# setup
+# video-project-setup
 
 ## When to run
 
@@ -12,7 +17,7 @@ Run this skill automatically if `work/project.json` does not exist. Do not wait 
 ## Step 1: Scaffold the file system
 
 ```bash
-python .claude/skills/setup/scripts/setup.py
+python .claude/skills/video-project-setup/scripts/setup.py
 ```
 
 This creates all required directories and writes starter template files. It is safe to re-run — it only creates what is missing.

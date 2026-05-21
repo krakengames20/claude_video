@@ -4,8 +4,10 @@ qa_video.py
 Grade a Veo video clip A-F using Gemini 2.5 Flash vision.
 
 Returns a letter grade and justification. Renames the video file with the
-grade prefix (e.g. shot_01_v1.mp4 -> A_shot_01_v1.mp4). Saves a QA report
-alongside the video. Does NOT move files — use sort_graded.py for that.
+grade as a SUFFIX (e.g. shot_01_v1.mp4 -> shot_01_v1_A.mp4) so natural
+shot ordering (shot_01, shot_02, ...) is preserved when sorting filenames
+alphabetically. Saves a QA report alongside the video. Does NOT move
+files — use sort_graded.py for that.
 
 Grade scale:
     A — high quality, no issues
@@ -38,7 +40,7 @@ load_dotenv()
 
 MODEL = "gemini-2.5-flash"
 
-GRADE_PREFIX_RE = re.compile(r"^[A-F]_")
+GRADE_SUFFIX_RE = re.compile(r"_([A-F])$")
 
 
 def get_client() -> genai.Client:
@@ -133,17 +135,24 @@ def run_qa(video_path: Path, prompt: str) -> dict:
         return json.loads(cleaned)
 
 
-def strip_grade_prefix(name: str) -> str:
-    """Remove existing grade prefix like 'A_' from a filename."""
-    if GRADE_PREFIX_RE.match(name):
-        return name[2:]
-    return name
+def strip_grade_suffix(stem: str) -> str:
+    """Remove existing grade suffix like '_A' from a filename stem."""
+    m = GRADE_SUFFIX_RE.search(stem)
+    if m:
+        return stem[: m.start()]
+    return stem
 
 
 def grade_rename(video_path: Path, grade: str) -> Path:
-    """Rename video file with grade prefix. Returns new path."""
-    clean_name = strip_grade_prefix(video_path.name)
-    new_name = f"{grade}_{clean_name}"
+    """Rename video file with grade as a suffix. Returns new path.
+
+    Example: shot_01_v1.mp4 -> shot_01_v1_A.mp4
+
+    Suffix (not prefix) is used so natural alphabetical sorting preserves
+    the shot order (shot_01, shot_02, ...) in folder listings.
+    """
+    clean_stem = strip_grade_suffix(video_path.stem)
+    new_name = f"{clean_stem}_{grade}{video_path.suffix}"
     new_path = video_path.parent / new_name
     if new_path != video_path:
         video_path.rename(new_path)
@@ -166,7 +175,7 @@ def save_qa_report(video_path: Path, report: dict) -> Path:
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Grade a video clip A-F. Renames file with grade prefix.")
+        description="Grade a video clip A-F. Renames file with grade suffix (e.g. shot_01_v1_A.mp4).")
     ap.add_argument("--video", required=True, help="Path to the video file")
     ap.add_argument("--beat", required=True, help="Path to the beat JSON file")
     args = ap.parse_args()
