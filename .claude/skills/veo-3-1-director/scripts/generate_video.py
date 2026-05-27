@@ -56,8 +56,8 @@ if not os.environ.get("GEMINI_API_KEY"):
     os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
 
 MODELS = {
-    "lite": "veo-3.1-lite-generate-001",
-    "full": "veo-3.1-generate-001",
+    "lite": os.environ.get("VEO_MODEL_LITE", "veo-3.1-lite-generate-001"),
+    "full": os.environ.get("VEO_MODEL_FULL", "veo-3.1-generate-001"),
 }
 
 POLL_INTERVAL_S = 15
@@ -191,10 +191,11 @@ def first_and_last_frame_to_video(
     shot_id: str = "shot",
     duration_s: int = 8,
     number_of_videos: int = DEFAULT_NUMBER_OF_VIDEOS,
+    model_override: str | None = None,
 ) -> list[Path]:
     """Generate video interpolating between first and last frame images."""
     client = get_client()
-    model = MODELS["lite"]
+    model = model_override or MODELS["lite"]
 
     cfg_kwargs = {
         "aspect_ratio": cfg.ASPECT_RATIO,
@@ -291,6 +292,7 @@ def generate(shot: dict, project: dict, out_path: Path,
             first_frame_path=image_path, last_frame_path=last_frame_path,
             prompt=prompt, out_path=out_path, shot_id=shot_id,
             duration_s=duration_s, number_of_videos=number_of_videos,
+            model_override=model_override,
         )
 
     return image_to_video(

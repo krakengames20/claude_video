@@ -76,7 +76,9 @@ The foundation of effective AI video is the base image — it matters more than 
 
 **Don't auto-augment video prompts.** No `cfg.augment_prompt()` for video — the style lives in the image. **Don't describe the image back to Veo** — it can see it; describe what happens next.
 
-**Default model:** `veo-3.1-lite-generate-preview`. Default generates 2 variants per shot.
+8. **No non-diegetic audio.** Videos must have NO background music, drone, or atmospheric sound that is not directly produced by something visible in the scene. Only scene-dependent audio is acceptable — footsteps on gravel, wind through a vent, machinery hum from a visible machine. If a sound wouldn't exist in-world at that moment, it must not be in the prompt. Explicitly add "no background music" or "silence except [scene sound]" to prompts when needed.
+
+**Default model:** `veo-3.1-lite-generate-preview`. Default generates 2 variants per shot. Override via `VEO_MODEL_LITE` / `VEO_MODEL_FULL` env vars or `--model` CLI flag.
 
 Full prompting guide in `.claude/skills/veo-3-1-director/SKILL.md`.
 
@@ -123,6 +125,21 @@ Write frames and videos under the `work/` folder. Do not scatter files. Check `i
 See `shared/pipeline_flow_simple.mmd` for the full Mermaid diagram.
 
 Key flow: Human brief → frames → image QA → human approval → Claude crafts literal prompt → choose generation mode → Veo generates 2 variants → video QA (grade A-F) → continuity extraction if needed → next shot or deliver.
+
+## Subagent context requirements (non-negotiable)
+
+When dispatching work to subagents (provisioned per-scene under `.claude/agents/`), ensure:
+
+**Pass prompting best practices.** Every subagent that generates images or videos must receive the core prompting pillars from this file (section above). Include them in the subagent's system prompt or point the subagent to this CLAUDE.md. Do not assume subagents inherit these rules — they start with no context. Specifically, each subagent must know: be a director (physical actions, not abstractions), keep it simple (1-2 characters/actions), prioritize slow movements, reiterate key details, repeat critical constraints, and enforce the no-non-diegetic-audio rule.
+
+**Point subagents to the right skills.** Each subagent must know which skills it can invoke and where to find their documentation:
+- Image generation: `.claude/skills/nano-banana-imagegen/SKILL.md`
+- Video generation: `.claude/skills/veo-3-1-director/SKILL.md`
+- Veo chunking: `.claude/skills/veo-chunker/SKILL.md`
+- File ops (last-frame extraction, grade sorting): `.claude/skills/video-pipeline-file-ops/SKILL.md`
+- Style and character references: `shared/config.py` and `.claude/skills/metal-moon/SKILL.md` (if applicable to the project)
+
+Do not leave subagents to guess which tools exist. The subagent provisioning skill (`help-create-custom-subagents`) writes the initial agent files, but the orchestrator must verify each agent file references the skill paths above before dispatching scene work.
 
 ## References
 
